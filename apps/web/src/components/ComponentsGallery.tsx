@@ -1,97 +1,198 @@
 import * as React from "react";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Alert,
-  AnnunciatorPanel,
-  Avatar,
   Badge,
   Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Checkbox,
   CodeBlock,
-  DetentFader,
-  DialPad,
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-  EncoderBank,
   Input,
-  Kbd,
-  Label,
-  LedIndicator,
-  OscilloscopeCanvas,
-  PatchCableBoard,
-  Progress,
-  RadioGroup,
-  RadioGroupItem,
-  RotaryKnob,
-  Select,
-  Separator,
-  SevenSegmentDisplay,
-  Slider,
-  SpectrumAnalyzer,
-  Spinner,
-  StepSequencer,
-  Switch,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  ToggleGroup,
-  ToggleGroupItem,
-  ToggleGuardSwitch,
-  VuMeter,
   useDialToast,
-  type EncoderParam,
-  type PatchConnection,
-  type PatchPort,
 } from "dial-ui";
-import { DIAL_ICONS, DIAL_ICON_NAMES, SearchIcon } from "dial-ui/icons";
+import {
+  CheckIcon,
+  CodeIcon,
+  CopyIcon,
+  DIAL_ICONS,
+  DIAL_ICON_NAMES,
+  ExternalLinkIcon,
+  SearchIcon,
+  SparkIcon,
+  TerminalIcon,
+} from "dial-ui/icons";
+import { ALL_SHOWCASE_ITEMS, type CatalogCategory, type ShowcaseEntry } from "../catalog";
 import type { CopyDict, Lang } from "../i18n";
 
-const DEMO_PORTS: PatchPort[] = [
-  { id: "vco-out", label: "OUT", module: "VCO", kind: "out", x: 16, y: 32 },
-  { id: "lfo-out", label: "CV", module: "LFO", kind: "out", x: 16, y: 74 },
-  { id: "vcf-in", label: "IN", module: "VCF", kind: "in", x: 50, y: 32 },
-  { id: "vcf-out", label: "OUT", module: "VCF", kind: "out", x: 50, y: 74 },
-  { id: "vca-in", label: "IN", module: "OUT", kind: "in", x: 84, y: 50 },
-];
+type FilterTab = "all" | CatalogCategory | "icons";
+
+function readInitialFilter(): { cat: FilterTab; q: string } {
+  if (typeof window === "undefined") return { cat: "all", q: "" };
+  const params = new URLSearchParams(window.location.search);
+  const rawCat = params.get("cat") as FilterTab | null;
+  const valid: FilterTab[] = [
+    "all",
+    "base-form",
+    "overlay-nav",
+    "hardware",
+    "data-ops",
+    "ai-dev",
+    "workspace-saas",
+    "icons",
+  ];
+  return {
+    cat: rawCat && valid.includes(rawCat) ? rawCat : "all",
+    q: params.get("q") ?? "",
+  };
+}
+
+function ShowcaseCard({
+  item,
+  lang,
+  onInspect,
+}: {
+  item: ShowcaseEntry;
+  lang: Lang;
+  onInspect: (entry: ShowcaseEntry) => void;
+}) {
+  const { notify } = useDialToast();
+  const [showCode, setShowCode] = React.useState(false);
+  const [copiedCli, setCopiedCli] = React.useState(false);
+
+  const cliCmd = `npx @dial-ui/cli add ${item.slug}`;
+
+  const copyCli = () => {
+    void navigator.clipboard?.writeText(cliCmd).catch(() => {});
+    setCopiedCli(true);
+    notify({
+      title: lang === "vi" ? "ĐÃ SAO CHÉP LỆNH CLI" : "CLI COMMAND COPIED",
+      description: cliCmd,
+      tone: "info",
+    });
+    window.setTimeout(() => setCopiedCli(false), 1400);
+  };
+
+  return (
+    <article
+      className={`dial-panel flex min-w-0 flex-col justify-between gap-3.5 overflow-hidden p-4 ${
+        item.wide ? "lg:col-span-2" : ""
+      }`}
+    >
+      {/* Card Header */}
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--dial-border)] pb-2.5">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-[family-name:var(--dial-font-display)] text-base font-bold text-[var(--dial-fg)]">
+              {item.title}
+            </h3>
+            <Badge variant={item.type === "block" ? "accent" : "default"}>
+              {item.type === "block" ? "BLOCK" : "UI"}
+            </Badge>
+            <code className="rounded bg-[var(--dial-recessed)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+              {item.slug}
+            </code>
+          </div>
+          <p className="mt-1 text-xs text-[var(--dial-muted)] leading-relaxed">
+            {lang === "vi" ? item.descVi : item.descEn}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onInspect(item)}
+          className="dial-tactile dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+        >
+          <ExternalLinkIcon size={11} />
+          {lang === "vi" ? "SOI" : "INSPECT"}
+        </button>
+      </div>
+
+      {/* Live Interactive Preview Stage */}
+      <div className="min-w-0 flex-1 py-1">{item.render(lang)}</div>
+
+      {/* Collapsible JSX Code */}
+      {showCode && <CodeBlock filename={`${item.slug}.tsx`} code={item.jsx} />}
+
+      {/* Card Action Footer */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--dial-border)] pt-2.5">
+        <button
+          type="button"
+          onClick={copyCli}
+          className="dial-recessed dial-focus-ring inline-flex max-w-full cursor-pointer items-center gap-1.5 truncate px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+        >
+          {copiedCli ? (
+            <CheckIcon size={11} className="shrink-0 text-[var(--dial-success)]" />
+          ) : (
+            <TerminalIcon size={11} className="shrink-0 text-[var(--dial-accent)]" />
+          )}
+          <span className="truncate">{cliCmd}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowCode((v) => !v)}
+          className="dial-tactile dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+        >
+          <CodeIcon size={11} />
+          {showCode
+            ? lang === "vi"
+              ? "ẨN JSX"
+              : "HIDE JSX"
+            : lang === "vi"
+              ? "XEM JSX"
+              : "CODE JSX"}
+        </button>
+      </div>
+    </article>
+  );
+}
 
 export function ComponentsGallery({
   copy,
   lang,
+  onOpenStudios,
+  onOpenTemplates,
 }: {
   copy: CopyDict["components"];
   lang: Lang;
+  onOpenStudios?: () => void;
+  onOpenTemplates?: () => void;
 }) {
   const { notify } = useDialToast();
-  const [knobA, setKnobA] = React.useState(62);
-  const [faderA, setFaderA] = React.useState(70);
-  const [faderB, setFaderB] = React.useState(52);
-  const [guardOn, setGuardOn] = React.useState(false);
-  const [padVal, setPadVal] = React.useState("440.0");
+  const initial = React.useMemo(() => readInitialFilter(), []);
+  const [filter, setFilter] = React.useState<FilterTab>(initial.cat);
+  const [query, setQuery] = React.useState(initial.q);
   const [iconQuery, setIconQuery] = React.useState("");
-  const [connections, setConnections] = React.useState<PatchConnection[]>([
-    { id: "vco-out->vcf-in", from: "vco-out", to: "vcf-in", color: "#f2541b" },
-    { id: "vcf-out->vca-in", from: "vcf-out", to: "vca-in", color: "#22d3ee" },
-  ]);
-  const [encoders, setEncoders] = React.useState<EncoderParam[]>([
-    { id: "drive", label: "DRIVE", value: 42, min: 0, max: 100, unit: "%", color: "accent" },
-    { id: "tone", label: "TONE", value: 68, min: 0, max: 100, unit: "%", color: "accent-2" },
-    { id: "mix", label: "WET", value: 35, min: 0, max: 100, unit: "%", color: "accent-3" },
-    { id: "out", label: "OUT", value: 84, min: 0, max: 100, unit: "%", color: "accent-4" },
-  ]);
+  const [inspected, setInspected] = React.useState<ShowcaseEntry | null>(null);
+
+  const counts = React.useMemo(() => {
+    const map: Record<CatalogCategory, number> = {
+      "base-form": 0,
+      "overlay-nav": 0,
+      hardware: 0,
+      "data-ops": 0,
+      "ai-dev": 0,
+      "workspace-saas": 0,
+    };
+    for (const item of ALL_SHOWCASE_ITEMS) {
+      map[item.category] += 1;
+    }
+    return map;
+  }, []);
+
+  const filteredItems = React.useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ALL_SHOWCASE_ITEMS.filter((item) => {
+      if (filter !== "all" && filter !== "icons" && item.category !== filter) {
+        return false;
+      }
+      if (!q) return true;
+      return `${item.title} ${item.slug} ${item.descEn} ${item.descVi} ${item.category}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [filter, query]);
 
   const filteredIcons = React.useMemo(() => {
     const q = iconQuery.trim().toLowerCase();
@@ -99,356 +200,252 @@ export function ComponentsGallery({
     return DIAL_ICON_NAMES.filter((name) => name.toLowerCase().includes(q));
   }, [iconQuery]);
 
+  const tabs: Array<{ id: FilterTab; label: string; count: number }> = [
+    { id: "all", label: lang === "vi" ? "Tất cả" : "All", count: ALL_SHOWCASE_ITEMS.length },
+    {
+      id: "base-form",
+      label: lang === "vi" ? "Base UI & Form" : "Base UI & Form",
+      count: counts["base-form"],
+    },
+    {
+      id: "overlay-nav",
+      label: lang === "vi" ? "Overlay & Điều hướng" : "Overlay & Navigation",
+      count: counts["overlay-nav"],
+    },
+    {
+      id: "hardware",
+      label: lang === "vi" ? "Hardware Đặc trưng" : "Signature Hardware",
+      count: counts.hardware,
+    },
+    {
+      id: "data-ops",
+      label: lang === "vi" ? "Dữ liệu & Ops" : "Data & Ops",
+      count: counts["data-ops"],
+    },
+    { id: "ai-dev", label: "AI & Dev", count: counts["ai-dev"] },
+    { id: "workspace-saas", label: "Workspace & SaaS", count: counts["workspace-saas"] },
+    {
+      id: "icons",
+      label: lang === "vi" ? "Icon Vector" : "Vector Icons",
+      count: DIAL_ICON_NAMES.length,
+    },
+  ];
+
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <span className="dial-etched">{copy.eyebrow}</span>
-        <h2 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
-          {copy.title}
-        </h2>
-        <p className="max-w-2xl text-sm text-[var(--dial-muted)] leading-relaxed">
-          {copy.subtitle}
-        </p>
-      </div>
-
-      <Tabs defaultValue="hardware">
-        <TabsList>
-          <TabsTrigger value="hardware">{copy.tabHardware}</TabsTrigger>
-          <TabsTrigger value="base">{copy.tabBase}</TabsTrigger>
-          <TabsTrigger value="icons">{copy.tabIcons}</TabsTrigger>
-        </TabsList>
-
-        {/* HARDWARE BLOCKS TAB */}
-        <TabsContent value="hardware">
-          <div className="grid gap-5 lg:grid-cols-12">
-            <Card screws className="lg:col-span-6">
-              <CardHeader>
-                <CardTitle>RotaryKnob · DetentFader · VuMeter</CardTitle>
-                <CardDescription>
-                  {lang === "vi"
-                    ? "Kéo dọc, cuộn chuột, hoặc nhấn phím mũi tên (giữ Shift để chỉnh tinh)."
-                    : "Drag vertically, scroll wheel, or use arrow keys (hold Shift for fine precision)."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-around gap-4">
-                  <RotaryKnob label="CUTOFF" value={knobA} onValueChange={setKnobA} unit="%" size="lg" />
-                  <RotaryKnob label="DETENT" defaultValue={50} detents={7} color="accent-2" unit="%" />
-                  <DetentFader label="CH 1" value={faderA} onValueChange={setFaderA} detentValue={70} height={128} unit="%" />
-                  <DetentFader label="CH 2" value={faderB} onValueChange={setFaderB} color="accent-3" height={128} unit="%" />
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <VuMeter value={knobA} mode="analog" label="ANALOG COIL" />
-                  <VuMeter value={faderA} rightValue={faderB} mode="led" label="PEAK HOLD LED" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card grille className="lg:col-span-6">
-              <CardHeader>
-                <CardTitle>ToggleGuardSwitch · SevenSegment · Annunciator</CardTitle>
-                <CardDescription>
-                  {lang === "vi"
-                    ? "Công tắc an toàn hai bước chuẩn buồng lái và đồng hồ LED 7 đoạn."
-                    : "Two-step guarded safety actuation paired with crisp SVG 7-segment readouts."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-around gap-4">
-                  <ToggleGuardSwitch
-                    label="DEPLOY ARM"
-                    checked={guardOn}
-                    onCheckedChange={setGuardOn}
-                  />
-                  <div className="flex flex-col gap-3">
-                    <SevenSegmentDisplay value={padVal} label="FREQUENCY" unit="Hz" color="phosphor" />
-                    <SevenSegmentDisplay value="04:28" label="ELAPSED" color="amber" size="sm" />
-                  </div>
-                </div>
-                <AnnunciatorPanel
-                  items={[
-                    { id: "pwr", label: "BUS PWR", state: "nominal" },
-                    { id: "sync", label: "PLL LOCK", state: "nominal" },
-                    { id: "arm", label: "ARMED", state: guardOn ? "warning" : "off" },
-                    { id: "cal", label: "CAL DUE", state: "caution" },
-                    { id: "net", label: "TELEM RX", state: "info" },
-                    { id: "flt", label: "TEMP OK", state: "nominal" },
-                  ]}
-                />
-              </CardContent>
-            </Card>
-
-            <Card className="lg:col-span-7">
-              <CardHeader>
-                <CardTitle>PatchCableBoard · OscilloscopeCanvas</CardTitle>
-                <CardDescription>
-                  {lang === "vi"
-                    ? "Nhấn hai jack OUT ↔ IN để cắm dây võng catenary, nhấn vào dây để rút."
-                    : "Click any OUT ↔ IN jack pair to patch hanging catenary cables; click any cable to unplug."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <PatchCableBoard
-                  ports={DEMO_PORTS}
-                  connections={connections}
-                  onConnectionsChange={setConnections}
-                  height={190}
-                />
-                <OscilloscopeCanvas
-                  waveform={connections.length >= 2 ? "fm" : "sine"}
-                  frequency={2 + connections.length * 0.6}
-                  amplitude={knobA / 100}
-                  modulation={faderB / 100}
-                  height={150}
-                />
-              </CardContent>
-            </Card>
-
-            <div className="flex flex-col gap-5 lg:col-span-5">
-              <EncoderBank
-                params={encoders}
-                onParamChange={(id, val) =>
-                  setEncoders((prev) => prev.map((p) => (p.id === id ? { ...p, value: val } : p)))
-                }
-              />
-              <DialPad
-                value={padVal}
-                onChange={setPadVal}
-                onSubmit={(val) =>
-                  notify({
-                    title: "FREQUENCY LOCKED",
-                    description: `Oscillator tuned to ${val} Hz`,
-                    tone: "success",
-                  })
-                }
-              />
-            </div>
-
-            <div className="grid gap-5 lg:col-span-12 lg:grid-cols-2">
-              <StepSequencer bpm={118} />
-              <SpectrumAnalyzer energy={Math.max(0.35, knobA / 100)} tilt={faderA / 100} />
-            </div>
+      {/* Header + 100% Live Coverage Badge */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="dial-etched">{copy.eyebrow}</span>
+            <Badge variant="success" dot>
+              {ALL_SHOWCASE_ITEMS.length} / {ALL_SHOWCASE_ITEMS.length}{" "}
+              {lang === "vi" ? "COMPONENTS LIVE" : "COMPONENTS LIVE"}
+            </Badge>
           </div>
-        </TabsContent>
+          <h2 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
+            {copy.title}
+          </h2>
+          <p className="max-w-3xl text-sm text-[var(--dial-muted)] leading-relaxed">
+            {copy.subtitle}
+          </p>
+        </div>
 
-        {/* BASE UI PRIMITIVES TAB */}
-        <TabsContent value="base">
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <Card>
-              <CardHeader>
-                <CardTitle>Buttons & Badges</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="primary" led="active">Primary</Button>
-                  <Button variant="secondary">Secondary</Button>
-                  <Button variant="hardware">Hardware</Button>
-                  <Button variant="recessed">Recessed</Button>
-                  <Button variant="danger">E-Stop</Button>
-                </div>
-                <Separator label="STATUS LEGENDS" />
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="default">CH-01</Badge>
-                  <Badge variant="accent" dot>ACTIVE</Badge>
-                  <Badge variant="success" dot>NOMINAL</Badge>
-                  <Badge variant="warning">CAUTION</Badge>
-                  <Badge variant="danger">FAULT</Badge>
-                </div>
-                <div className="flex items-center gap-3 pt-1">
-                  <LedIndicator on color="green" label="RUN" size="sm" />
-                  <LedIndicator on color="amber" pulse label="TX" size="sm" />
-                  <Spinner size={18} />
-                  <Kbd>⇧</Kbd>
-                  <Kbd>K</Kbd>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Inputs · Select · Controls</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3.5">
-                <div className="flex flex-col gap-1.5">
-                  <Label code="IN-01" htmlFor="demo-freq">
-                    {lang === "vi" ? "Tần số mẫu" : "Sample Frequency"}
-                  </Label>
-                  <Input id="demo-freq" prefixLabel="CH1" unit="Hz" defaultValue="440.00" />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <Label code="SEL-02">{lang === "vi" ? "Bộ lọc đầu ra" : "Output Filter"}</Label>
-                  <Select
-                    defaultValue="lp24"
-                    options={[
-                      { value: "lp24", label: "Low-Pass 24dB Ladder", badge: "MOOG" },
-                      { value: "bp12", label: "Band-Pass 12dB State", badge: "SVF" },
-                      { value: "hp18", label: "High-Pass 18dB Crisp", badge: "BESSEL" },
-                    ]}
-                  />
-                </div>
-                <Slider defaultValue={[64]} />
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <Switch defaultChecked label={lang === "vi" ? "Âm thanh" : "Audio"} />
-                  <Checkbox defaultChecked label="Quantize" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Radio · ToggleGroup · Dialog · Toast</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <RadioGroup defaultValue="internal" className="grid-cols-2">
-                  <RadioGroupItem value="internal" label="Int Clock" />
-                  <RadioGroupItem value="midi" label="MIDI Sync" />
-                </RadioGroup>
-                <ToggleGroup defaultValue={["ch1"]}>
-                  <ToggleGroupItem value="ch1">CH1</ToggleGroupItem>
-                  <ToggleGroupItem value="ch2">CH2</ToggleGroupItem>
-                  <ToggleGroupItem value="xy">X-Y</ToggleGroupItem>
-                </ToggleGroup>
-                <div className="flex flex-wrap gap-2">
-                  <Dialog>
-                    <DialogTrigger
-                      render={<Button variant="hardware" size="sm" />}
-                    >
-                      {lang === "vi" ? "Mở Hộp thoại" : "Open Dialog"}
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>
-                          {lang === "vi" ? "Hiệu chuẩn thiết bị" : "Instrument Calibration"}
-                        </DialogTitle>
-                        <DialogDescription>
-                          {lang === "vi"
-                            ? "Xác nhận cân chỉnh điện áp tham chiếu 1V/Octave trên tất cả các kênh Eurorack."
-                            : "Confirm 1V/Octave pitch calibration across all active Eurorack channels."}
-                        </DialogDescription>
-                      </DialogHeader>
-                      <Progress value={84} label="CALIBRATION DRIFT" showValue segmented />
-                      <DialogFooter>
-                        <Button variant="primary" size="sm">
-                          {lang === "vi" ? "Lưu cấu hình" : "Save Profile"}
-                        </Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() =>
-                      notify({
-                        title: lang === "vi" ? "ĐÃ GHI TELEMETRY" : "TELEMETRY COMMITTED",
-                        description:
-                          lang === "vi"
-                            ? "Gói dữ liệu đã đồng bộ an toàn lúc 48kHz."
-                            : "Snapshot synchronized cleanly at 48kHz.",
-                        tone: "info",
-                      })
-                    }
-                  >
-                    {lang === "vi" ? "Bắn Toast" : "Trigger Toast"}
-                  </Button>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Avatar fallback="TT" status="online" />
-                  <Avatar fallback="DR" status="busy" />
-                  <Avatar fallback="TE" status="offline" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <div className="flex flex-col gap-4 md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-2">
-              <div className="flex flex-col gap-3">
-                <Alert variant="success" title="CALIBRATION NOMINAL">
-                  {lang === "vi"
-                    ? "Tất cả cảm biến và đường truyền âm thanh hoạt động ổn định trong ngưỡng ±0.02 dB."
-                    : "All sensors and analog signal paths operating within ±0.02 dB tolerance."}
-                </Alert>
-                <Accordion defaultValue={["spec"]}>
-                  <AccordionItem value="spec">
-                    <AccordionTrigger>
-                      {lang === "vi" ? "Thông số vật lý & tiếp cận (ARIA)" : "Tactile Physics & Accessibility Spec"}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      {lang === "vi"
-                        ? "Mọi núm xoay và thanh trượt hỗ trợ đầy đủ bàn phím (Arrow, PageUp/Down, Home/End), thuộc tính aria-valuetext và giảm chuyển động."
-                        : "Every rotary knob and fader implements ARIA slider semantics, keyboard navigation (Arrow, PageUp/Down, Home/End), and prefers-reduced-motion."}
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="audio">
-                    <AccordionTrigger>
-                      {lang === "vi" ? "Tổng hợp âm thanh Web Audio không cần file" : "Zero-Asset Web Audio Synthesis"}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      {lang === "vi"
-                        ? "Tiếng tách cơ khí được tổng hợp bằng white-noise lọc bandpass kết hợp sóng sine tần thấp — 0 byte MP3/WAV."
-                        : "Mechanical detents are synthesized in real time using bandpass-filtered noise transients plus damped low-frequency body thunks — zero MP3/WAV files."}
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              </div>
-              <CodeBlock
-                filename="install-and-use.tsx"
-                code={`import { DialProvider, RotaryKnob, ToggleGuardSwitch } from "dial-ui";
-import "dial-ui/styles.css";
-
-export function SynthRack() {
-  return (
-    <DialProvider defaultTheme="eurorack" defaultMode="dark" defaultSound>
-      <RotaryKnob label="CUTOFF" defaultValue={64} detents={11} unit="%" />
-      <ToggleGuardSwitch label="MASTER ARM" />
-    </DialProvider>
-  );
-}`}
-              />
-            </div>
-          </div>
-        </TabsContent>
-
-        {/* TECHNICAL VECTOR ICONS TAB */}
-        <TabsContent value="icons">
-          <div className="flex flex-col gap-4">
-            <div className="relative max-w-md">
-              <Input
-                value={iconQuery}
-                onChange={(e) => setIconQuery(e.target.value)}
-                placeholder={copy.searchIcons}
-                prefixLabel="SVG"
-                unit={`${filteredIcons.length}`}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9">
-              {filteredIcons.map((name) => {
-                const Icon = DIAL_ICONS[name];
-                return (
-                  <button
-                    key={name}
-                    type="button"
-                    onClick={() => {
-                      void navigator.clipboard?.writeText(`<${name} size={18} />`).catch(() => {});
-                      notify({ title: "COPIED ICON JSX", description: `<${name} size={18} />`, tone: "info" });
-                    }}
-                    className="dial-panel dial-tactile dial-focus-ring flex cursor-pointer flex-col items-center gap-2 p-3 text-center hover:border-[var(--dial-accent)]"
-                  >
-                    <Icon size={22} className="text-[var(--dial-fg)]" />
-                    <span className="w-full truncate font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
-                      {name.replace(/Icon$/, "")}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            {filteredIcons.length === 0 && (
-              <div className="dial-panel flex items-center gap-2 p-6 text-sm text-[var(--dial-muted)]">
-                <SearchIcon size={16} />
-                <span>{lang === "vi" ? "Không tìm thấy icon phù hợp." : "No matching technical icons found."}</span>
-              </div>
+        {(onOpenStudios || onOpenTemplates) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {onOpenStudios && (
+              <Button size="sm" variant="hardware" onClick={onOpenStudios}>
+                <SparkIcon size={13} />
+                {lang === "vi" ? "Mở 3 Studios" : "3 Live Studios"}
+              </Button>
+            )}
+            {onOpenTemplates && (
+              <Button size="sm" variant="secondary" onClick={onOpenTemplates}>
+                {lang === "vi" ? "3 Mẫu Ứng dụng" : "3 Full Templates"}
+              </Button>
             )}
           </div>
-        </TabsContent>
-      </Tabs>
+        )}
+      </div>
+
+      {/* Filter Pills + Fast Search Bar */}
+      <div className="dial-panel flex flex-col gap-3 p-3.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tabs.map((t) => {
+            const active = filter === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setFilter(t.id)}
+                className={`dial-tactile dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold transition ${
+                  active
+                    ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
+                    : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-fg)] hover:border-[var(--dial-border-strong)]"
+                }`}
+              >
+                <span>{t.label}</span>
+                <span className="dial-tabular rounded bg-black/15 px-1.5 py-0.2 text-[10px]">
+                  {t.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {filter !== "icons" && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="w-full max-w-xl">
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  lang === "vi"
+                    ? "Tìm trong 100 component & block (knob, table, chat, timer, 404)..."
+                    : "Search 100 components & blocks (knob, table, chat, timer, 404)..."
+                }
+                prefixLabel="FIND"
+                unit={`${filteredItems.length}/${ALL_SHOWCASE_ITEMS.length}`}
+              />
+            </div>
+            {query && (
+              <Button size="sm" variant="ghost" onClick={() => setQuery("")}>
+                {lang === "vi" ? "Xóa lọc" : "Clear filter"}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Main Content: Icons Tab vs 100% Live Component/Block Grid */}
+      {filter === "icons" ? (
+        <div className="flex flex-col gap-4">
+          <div className="max-w-md">
+            <Input
+              value={iconQuery}
+              onChange={(e) => setIconQuery(e.target.value)}
+              placeholder={copy.searchIcons}
+              prefixLabel="SVG"
+              unit={`${filteredIcons.length}`}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9">
+            {filteredIcons.map((name) => {
+              const Icon = DIAL_ICONS[name];
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(`<${name} size={18} />`).catch(() => {});
+                    notify({
+                      title: "COPIED ICON JSX",
+                      description: `<${name} size={18} />`,
+                      tone: "info",
+                    });
+                  }}
+                  className="dial-panel dial-tactile dial-focus-ring flex cursor-pointer flex-col items-center gap-2 p-3 text-center hover:border-[var(--dial-accent)]"
+                >
+                  <Icon size={22} className="text-[var(--dial-fg)]" />
+                  <span className="w-full truncate font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+                    {name.replace(/Icon$/, "")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {filteredIcons.length === 0 && (
+            <div className="dial-panel flex items-center gap-2 p-6 text-sm text-[var(--dial-muted)]">
+              <SearchIcon size={16} />
+              <span>
+                {lang === "vi" ? "Không tìm thấy icon phù hợp." : "No matching technical icons found."}
+              </span>
+            </div>
+          )}
+        </div>
+      ) : filteredItems.length === 0 ? (
+        <div className="dial-panel flex flex-col items-center gap-2 p-10 text-center">
+          <SearchIcon size={20} className="text-[var(--dial-muted)]" />
+          <div className="text-sm font-semibold text-[var(--dial-fg)]">
+            {lang === "vi" ? "Không tìm thấy thành phần phù hợp" : "No matching components"}
+          </div>
+          <Button size="sm" variant="secondary" onClick={() => setQuery("")}>
+            {lang === "vi" ? "Hiện toàn bộ 100 mục" : "Show all 100 items"}
+          </Button>
+        </div>
+      ) : (
+        <div className="grid gap-5 lg:grid-cols-2">
+          {filteredItems.map((item) => (
+            <ShowcaseCard
+              key={item.slug}
+              item={item}
+              lang={lang}
+              onInspect={setInspected}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Full Component Detail Inspector Modal */}
+      <Dialog open={Boolean(inspected)} onOpenChange={(o) => !o && setInspected(null)}>
+        <DialogContent className="w-[min(95vw,760px)] max-h-[88vh] overflow-y-auto">
+          {inspected && (
+            <>
+              <DialogHeader>
+                <div className="flex flex-wrap items-center gap-2">
+                  <DialogTitle>{inspected.title}</DialogTitle>
+                  <Badge variant={inspected.type === "block" ? "accent" : "default"}>
+                    {inspected.type.toUpperCase()}
+                  </Badge>
+                  <code className="rounded bg-[var(--dial-recessed)] px-1.5 py-0.5 font-mono text-[11px]">
+                    {inspected.slug}
+                  </code>
+                </div>
+                <DialogDescription>
+                  {lang === "vi" ? inspected.descVi : inspected.descEn}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="flex flex-col gap-4">
+                <div className="dial-recessed p-4">{inspected.render(lang)}</div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="dial-etched">CLI & REGISTRY INSTALL</span>
+                  <CodeBlock
+                    language="bash"
+                    code={`npx @dial-ui/cli add ${inspected.slug}\n# Or shadcn CLI:\nnpx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/${inspected.slug}.json`}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="dial-etched">USAGE JSX</span>
+                  <CodeBlock filename={`${inspected.slug}.tsx`} code={inspected.jsx} />
+                </div>
+
+                <div className="flex justify-end">
+                  <Button
+                    size="sm"
+                    variant="primary"
+                    onClick={() => {
+                      void navigator.clipboard
+                        ?.writeText(`npx @dial-ui/cli add ${inspected.slug}`)
+                        .catch(() => {});
+                      notify({
+                        title: "COPIED CLI COMMAND",
+                        description: `npx @dial-ui/cli add ${inspected.slug}`,
+                        tone: "success",
+                      });
+                    }}
+                  >
+                    <CopyIcon size={13} />
+                    {lang === "vi" ? "Sao chép lệnh cài" : "Copy Install Command"}
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

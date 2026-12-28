@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-primitives",
+  "type": "registry:ui",
+  "title": "AspectRatio & EmptyState",
+  "description": "Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "dial-icons",
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/layout-primitives.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"layout-primitives\"\n * type=\"ui\"\n * title=\"AspectRatio & EmptyState\"\n * description=\"Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { RadarIcon } from \"../icons/DialIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {\n  ratio?: number;\n}\n\nexport function AspectRatio({\n  ratio = 16 / 9,\n  className,\n  style,\n  children,\n  ...props\n}: AspectRatioProps) {\n  return (\n    <div\n      className={cn(\"relative w-full overflow-hidden rounded-[var(--dial-radius)]\", className)}\n      style={{ aspectRatio: String(ratio), ...style }}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {\n  icon?: React.ReactNode;\n  code?: string;\n  title: string;\n  description?: string;\n  action?: React.ReactNode;\n}\n\nexport function EmptyState({\n  icon,\n  code = \"BAY-EMPTY\",\n  title,\n  description,\n  action,\n  className,\n  ...props\n}: EmptyStateProps) {\n  return (\n    <div\n      className={cn(\n        \"dial-recessed flex flex-col items-center justify-center gap-2.5 border border-dashed border-[var(--dial-border-strong)] px-6 py-8 text-center\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex h-11 w-11 items-center justify-center rounded-full border border-[var(--dial-border-strong)] bg-[var(--dial-surface)] text-[var(--dial-muted)] shadow-[var(--dial-shadow)]\">\n        {icon ?? <RadarIcon size={20} />}\n      </div>\n      <span className=\"dial-etched\">{code}</span>\n      <h4 className=\"font-[family-name:var(--dial-font-display)] text-sm font-semibold text-[var(--dial-fg)]\">\n        {title}\n      </h4>\n      {description && (\n        <p className=\"max-w-sm text-xs text-[var(--dial-muted)] leading-relaxed\">{description}</p>\n      )}\n      {action && <div className=\"pt-1\">{action}</div>}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

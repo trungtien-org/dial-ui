@@ -86,8 +86,8 @@
     {
       "name": "dial-icons",
       "type": "registry:ui",
-      "title": "Dial Technical Vector Icons (45)",
-      "description": "45 precision 24x24 geometric technical SVG icons (hardware, waveforms, telemetry, transport, interface) with DIAL_ICONS map and category index.",
+      "title": "Dial Technical Vector Icons (71)",
+      "description": "71 precision 24x24 geometric technical SVG icons (hardware, waveforms, telemetry, transport, interface) with DIAL_ICONS map and category index.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -116,6 +116,27 @@
       "files": [
         {
           "path": "dial-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "ActionButton & HoldButton",
+      "description": "Stateful industrial ActionButton (idle -> loading -> success/error) and hardware safety HoldButton with circular/linear press-and-hold interlock.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/action-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -157,6 +178,45 @@
       ]
     },
     {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "AnimatedNumber & Countdown",
+      "description": "Smooth mechanical/OLED tabular number interpolator and 4-cell calibrated instrument countdown timer.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "AnnouncementBar",
+      "description": "System hardware annunciator strip with tone LED, optional live countdown, CTA button, and dismiss control.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/announcement-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -191,6 +251,26 @@
       ]
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Machined faceplate path indicator with technical chevron separators and active node highlight.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -209,6 +289,26 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Dieter Rams ET-66 inspired precision monthly calendar supporting single/range selection, event LED dots, and EN/VI localization.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -220,6 +320,26 @@
       "files": [
         {
           "path": "dial-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Tactile rack-bay slide carousel with hardware prev/next push buttons, LED index indicators, and keyboard navigation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -279,6 +399,88 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable single or multi-select hardware combobox with grouped items, tag chips, and keyboard filtering.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "CommandMenu",
+      "description": "Keyboard-first hardware command palette with Cmd/Ctrl+K binding, grouped search, and keycap shortcuts.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "ContextMenu & Menubar",
+      "description": "Right-click machined hardware context menu and instrument top menubar with shortcuts and destructive actions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "Precision hardware date picker combining a recessed trigger, floating ET-66 Calendar popover, Today shortcut, and clear control.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "calendar"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -293,6 +495,26 @@
       "files": [
         {
           "path": "dial-ui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Slide-up bottom or side mechanical inspection drawer with machined grip bar, backdrop, and keyboard escape.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/drawer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -316,6 +538,85 @@
       ]
     },
     {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "FileDropzone",
+      "description": "Precision hardware cartridge/tape slot drag-and-drop file loader with format checks, progress bar, and removable queue.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "FormField, SearchInput & NumberStepper",
+      "description": "Accessible hardware form field wrapper with code legend, hint & fault readout, plus recessed SearchInput and detented NumberStepper.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "Floating technical hardware specification card revealed on hover or keyboard focus.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "Unified recessed instrument input chassis combining prefix icons, technical unit badges (Hz/dB/V/ms), and inline action buttons.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -327,6 +628,26 @@
       "files": [
         {
           "path": "dial-ui/components/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-inspector",
+      "type": "registry:ui",
+      "title": "JsonInspector",
+      "description": "Collapsible OLED telemetry JSON tree inspector with syntax-coded primitive types and one-click JSON path copy.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/json-inspector.tsx",
           "type": "registry:ui"
         }
       ]
@@ -359,6 +680,65 @@
       "files": [
         {
           "path": "dial-ui/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layout-primitives",
+      "type": "registry:ui",
+      "title": "AspectRatio & EmptyState",
+      "description": "Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/layout-primitives.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OtpInput",
+      "description": "6-slot precision security keypad PIN/OTP input supporting paste distribution, arrow navigation, and masked entry.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Calibrated hardware page bank selector with tactile prev/next keys, smart ellipsis, and tabular bank counter.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -418,6 +798,26 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Interactive machined rack split-panel container with pointer-draggable anodized divider and keyboard resize steps.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "ScrollArea",
@@ -431,6 +831,26 @@
       "files": [
         {
           "path": "dial-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "SecretField",
+      "description": "Masked hardware API key / credential bay with reveal toggle, one-click copy feedback, and optional key rotation trigger.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/secret-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -594,6 +1014,26 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "TagInput",
+      "description": "Recessed hardware chip bank allowing Enter/comma tag creation, Backspace deletion, and max tag count enforcement.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -663,6 +1103,27 @@
       ]
     },
     {
+      "name": "ai-agent-card",
+      "type": "registry:block",
+      "title": "AiAgentCard",
+      "description": "Tactile hardware AI Agent telemetry module displaying live thinking/tool-call/streaming states, token throughput, and halt/resume controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/ai-agent-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "annunciator-panel",
       "type": "registry:block",
       "title": "AnnunciatorPanel",
@@ -674,6 +1135,128 @@
       "files": [
         {
           "path": "dial-ui/blocks/annunciator-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "AppShell",
+      "description": "Complete hardware workstation layout featuring collapsible rail sidebar, anodized topbar, status LEDs, and main rack viewport.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/app-shell.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "audio-deck-player",
+      "type": "registry:block",
+      "title": "AudioDeckPlayer",
+      "description": "Tactile studio tape/deck synthesizer player with real procedural Web Audio chord playback, live SVG waveform bars, scrub slider, and track selector.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/audio-deck-player.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:block",
+      "title": "AuthCard",
+      "description": "Precision operator access console supporting Credentials and 6-digit Security PIN authentication tabs with status LED feedback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "otp-input"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/auth-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "control-center",
+      "type": "registry:block",
+      "title": "ControlCenter",
+      "description": "Teenage Engineering OP-1 / Field-inspired quick control deck combining wireless/audio/sync switches with calibrated luminance and output gain sliders.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/control-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-flow",
+      "type": "registry:block",
+      "title": "DataFlow",
+      "description": "Interactive hardware signal-routing node graph with smooth bezier bus traces, animated signal pulses, and live node telemetry inspection.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/data-flow.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "DataTable",
+      "description": "Precision hardware telemetry DataTable with sortable columns, live search, row selection checkboxes, pagination, and tabular readouts.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider",
+        "badge",
+        "pagination"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/data-table.tsx",
           "type": "registry:block"
         }
       ]
@@ -728,6 +1311,144 @@
       ]
     },
     {
+      "name": "execution-trace",
+      "type": "registry:block",
+      "title": "ExecutionTrace",
+      "description": "Agent execution waterfall analyzer displaying step latency (ms), token counts, status LEDs, and expandable span payloads.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/execution-trace.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "export-panel",
+      "type": "registry:block",
+      "title": "ExportPanel",
+      "description": "Hardware configuration & token exporter supporting JSON, CSS variables, and TypeScript output with live OLED preview and copy/download.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/export-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "floating-dock",
+      "type": "registry:block",
+      "title": "FloatingDock & FolderDeck",
+      "description": "Machined bottom hardware instrument launcher dock and interactive patch-card FolderDeck stack with tactile selection feedback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/floating-dock.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "focus-timer",
+      "type": "registry:block",
+      "title": "FocusTimer",
+      "description": "Working mechanical Pomodoro & studio interval chronometer with SVG circular dial arc, mode presets, and Web Audio completion chime.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/focus-timer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "full-chat",
+      "type": "registry:block",
+      "title": "FullChat",
+      "description": "Multi-channel hardware AI & Ops communications console with channel bank, live message dispatch, and simulated telemetry reply.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/full-chat.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "hardware-404",
+      "type": "registry:block",
+      "title": "Hardware404",
+      "description": "Interactive Signal-Lost 404 instrument screen with a live frequency tuner slider/control to re-acquire carrier lock (440.0 Hz).",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/hardware-404.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "hardware-chart",
+      "type": "registry:block",
+      "title": "HardwareChart",
+      "description": "Calibrated oscilloscope-grade SVG bar, line, and area telemetry chart with technical graticule, mode switch, and interactive crosshair.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/hardware-chart.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "hardware-rack",
       "type": "registry:block",
       "title": "HardwareRack",
@@ -739,6 +1460,65 @@
       "files": [
         {
           "path": "dial-ui/blocks/hardware-rack.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "hardware-terminal",
+      "type": "registry:block",
+      "title": "HardwareTerminal",
+      "description": "Interactive OLED/phosphor instrument CLI terminal supporting real commands (help, status, theme, ping, ls, clear) and ArrowUp/Down history.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/hardware-terminal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "KanbanBoard",
+      "description": "Interactive hardware dispatch Kanban board with multi-column routing, priority LEDs, quick card entry, and lane transfer controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/kanban-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:block",
+      "title": "Leaderboard",
+      "description": "Precision hardware performance standings rack with rank badges, segmented score meters, and metric sorting.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/leaderboard.tsx",
           "type": "registry:block"
         }
       ]
@@ -760,6 +1540,46 @@
       ]
     },
     {
+      "name": "marketing-showcase",
+      "type": "registry:block",
+      "title": "MarketingShowcase",
+      "description": "Industrial Bento product showcase combining feature spec modules, live telemetry proof metrics, and engineer quotes.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/marketing-showcase.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "NotificationCenter",
+      "description": "Centralized hardware annunciator inbox with All/Unread/Alert filters, mark-all-read action, and individual acknowledgement.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/notification-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "oscilloscope-canvas",
       "type": "registry:block",
       "title": "OscilloscopeCanvas",
@@ -771,6 +1591,26 @@
       "files": [
         {
           "path": "dial-ui/blocks/oscilloscope-canvas.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "palette-picker",
+      "type": "registry:block",
+      "title": "PalettePicker",
+      "description": "Industrial hardware chassis finish & anodization swatch selector with live material inspection and hex token copy.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/palette-picker.tsx",
           "type": "registry:block"
         }
       ]
@@ -792,6 +1632,86 @@
       ]
     },
     {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "PricingTable",
+      "description": "Three-tier industrial hardware pricing matrix featuring a tactile Monthly/Yearly billing toggle switch and calibrated tabular rates.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/pricing-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "project-checklist",
+      "type": "registry:block",
+      "title": "ProjectChecklist",
+      "description": "Avionics cockpit pre-flight checklist with grouped verification switches, completion gauge, and READY-FOR-FLIGHT annunciator.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/project-checklist.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:block",
+      "title": "PromptLibrary",
+      "description": "Hardware cartridge-style AI prompt bank with live category filter, search, and one-click copy or dispatch.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/prompt-library.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Questionnaire",
+      "description": "Multi-step hardware calibration and configuration wizard with step progress meter, tactile option cards, and summary confirmation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/questionnaire.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "rotary-knob",
       "type": "registry:block",
       "title": "RotaryKnob",
@@ -803,6 +1723,26 @@
       "files": [
         {
           "path": "dial-ui/blocks/rotary-knob.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "save-slots",
+      "type": "registry:block",
+      "title": "SaveSlots",
+      "description": "Analog synth preset memory bank with 6 interactive recall, overwrite, and erase slots plus illuminated active slot LED.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/save-slots.tsx",
           "type": "registry:block"
         }
       ]
@@ -835,6 +1775,25 @@
       "files": [
         {
           "path": "dial-ui/blocks/spectrum-analyzer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "stat-bar",
+      "type": "registry:block",
+      "title": "StatBar",
+      "description": "Multi-metric anodized telemetry KPI strip featuring tabular numeric readouts, delta indicators, and micro bar gauges.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/stat-bar.tsx",
           "type": "registry:block"
         }
       ]
@@ -874,6 +1833,25 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "Precision technical event log and calibration rail displaying timestamped milestones, status LEDs, and metadata.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/timeline.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "toggle-guard-switch",
       "type": "registry:block",
       "title": "ToggleGuardSwitch",
@@ -890,6 +1868,25 @@
       ]
     },
     {
+      "name": "uptime-heatmap",
+      "type": "registry:block",
+      "title": "UptimeHeatmap",
+      "description": "90-day luminous hardware LED uptime matrix with hover/focus telemetry inspector showing uptime percentage and incident count.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/uptime-heatmap.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "vu-meter",
       "type": "registry:block",
       "title": "VuMeter",
@@ -901,6 +1898,26 @@
       "files": [
         {
           "path": "dial-ui/blocks/vu-meter.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "weather-instrument",
+      "type": "registry:block",
+      "title": "WeatherInstrument",
+      "description": "Precision meteorological barometer, thermometer, and wind-vane hardware station with selectable field locations.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/weather-instrument.tsx",
           "type": "registry:block"
         }
       ]

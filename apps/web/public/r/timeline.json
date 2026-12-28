@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:block",
+  "title": "Timeline",
+  "description": "Precision technical event log and calibration rail displaying timestamped milestones, status LEDs, and metadata.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/blocks/timeline.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"timeline\"\n * type=\"block\"\n * title=\"Timeline\"\n * description=\"Precision technical event log and calibration rail displaying timestamped milestones, status LEDs, and metadata.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TimelineEntry {\n  id: string;\n  timestamp: string;\n  title: string;\n  detail: string;\n  tone?: \"nominal\" | \"accent\" | \"warning\" | \"danger\";\n  tag?: string;\n}\n\nexport interface TimelineProps extends React.HTMLAttributes<HTMLDivElement> {\n  entries?: TimelineEntry[];\n  title?: string;\n}\n\nconst DEFAULT_ENTRIES: TimelineEntry[] = [\n  {\n    id: \"t1\",\n    timestamp: \"14:02:18.42\",\n    title: \"Firmware v2.0.4 flashed to DSP bank\",\n    detail: \"CRC-32 checksum verified across 4 parallel audio cores.\",\n    tone: \"nominal\",\n    tag: \"SYNC\",\n  },\n  {\n    id: \"t2\",\n    timestamp: \"14:05:41.09\",\n    title: \"Thermal drift threshold warning\",\n    detail: \"Chassis temp reached 49.2°C; auto fan curve stepped to 60%.\",\n    tone: \"warning\",\n    tag: \"THERM\",\n  },\n  {\n    id: \"t3\",\n    timestamp: \"14:09:12.88\",\n    title: \"Patch preset B-04 recalled\",\n    detail: \"FM harmonic index locked at 0.72 · Master bus nominal.\",\n    tone: \"accent\",\n    tag: \"PATCH\",\n  },\n];\n\nexport function Timeline({\n  entries = DEFAULT_ENTRIES,\n  title = \"INSTRUMENT EVENT LOG\",\n  className,\n  ...props\n}: TimelineProps) {\n  return (\n    <div className={cn(\"dial-panel flex flex-col gap-3 p-4\", className)} {...props}>\n      <span className=\"dial-etched\">{title}</span>\n      <ol className=\"relative ml-2.5 flex flex-col gap-4 border-l border-[var(--dial-border-strong)] pl-5\">\n        {entries.map((entry) => {\n          const dotColor =\n            entry.tone === \"nominal\"\n              ? \"var(--dial-success)\"\n              : entry.tone === \"warning\"\n                ? \"var(--dial-warning)\"\n                : entry.tone === \"danger\"\n                  ? \"var(--dial-danger)\"\n                  : \"var(--dial-accent)\";\n          return (\n            <li key={entry.id} className=\"relative\">\n              <span\n                aria-hidden=\"true\"\n                className=\"absolute -left-[25px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--dial-surface)]\"\n                style={{ backgroundColor: dotColor, boxShadow: `0 0 8px ${dotColor}` }}\n              />\n              <div className=\"flex flex-wrap items-center gap-2\">\n                <span className=\"dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold text-[var(--dial-muted)]\">\n                  {entry.timestamp}\n                </span>\n                {entry.tag && (\n                  <span className=\"rounded bg-[var(--dial-recessed)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold text-[var(--dial-fg)]\">\n                    {entry.tag}\n                  </span>\n                )}\n              </div>\n              <div className=\"mt-0.5 text-xs font-semibold text-[var(--dial-fg)]\">\n                {entry.title}\n              </div>\n              <p className=\"mt-0.5 text-xs text-[var(--dial-muted)] leading-relaxed\">\n                {entry.detail}\n              </p>\n            </li>\n          );\n        })}\n      </ol>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

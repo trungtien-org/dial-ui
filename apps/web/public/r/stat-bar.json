@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-bar",
+  "type": "registry:block",
+  "title": "StatBar",
+  "description": "Multi-metric anodized telemetry KPI strip featuring tabular numeric readouts, delta indicators, and micro bar gauges.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/blocks/stat-bar.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"stat-bar\"\n * type=\"block\"\n * title=\"StatBar\"\n * description=\"Multi-metric anodized telemetry KPI strip featuring tabular numeric readouts, delta indicators, and micro bar gauges.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface StatBarItem {\n  id: string;\n  label: string;\n  value: string;\n  delta?: string;\n  positive?: boolean;\n  fillPct?: number;\n}\n\nexport interface StatBarProps extends React.HTMLAttributes<HTMLDivElement> {\n  stats?: StatBarItem[];\n}\n\nconst DEFAULT_STATS: StatBarItem[] = [\n  { id: \"s1\", label: \"THROUGHPUT\", value: \"14.8k/s\", delta: \"+12.4%\", positive: true, fillPct: 78 },\n  { id: \"s2\", label: \"P99 LATENCY\", value: \"18.2 ms\", delta: \"-4.1%\", positive: true, fillPct: 32 },\n  { id: \"s3\", label: \"BUS VOLTAGE\", value: \"12.04 V\", delta: \"±0.02V\", positive: true, fillPct: 92 },\n  { id: \"s4\", label: \"FAULT RATE\", value: \"0.02%\", delta: \"+0.01%\", positive: false, fillPct: 12 },\n];\n\nexport function StatBar({ stats = DEFAULT_STATS, className, ...props }: StatBarProps) {\n  return (\n    <div\n      className={cn(\"grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4\", className)}\n      {...props}\n    >\n      {stats.map((item) => (\n        <div key={item.id} className=\"dial-panel flex flex-col gap-1.5 p-3\">\n          <div className=\"flex items-center justify-between gap-2\">\n            <span className=\"dial-etched\">{item.label}</span>\n            {item.delta && (\n              <span\n                className={cn(\n                  \"dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] font-bold\",\n                  item.positive ? \"text-[var(--dial-success)]\" : \"text-[var(--dial-danger)]\",\n                )}\n              >\n                {item.delta}\n              </span>\n            )}\n          </div>\n          <div className=\"dial-tabular font-[family-name:var(--dial-font-mono)] text-lg font-bold text-[var(--dial-fg)]\">\n            {item.value}\n          </div>\n          {item.fillPct !== undefined && (\n            <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-[var(--dial-track-bg)]\">\n              <div\n                className=\"h-full rounded-full bg-[var(--dial-accent)]\"\n                style={{ width: `${Math.max(4, Math.min(100, item.fillPct))}%` }}\n              />\n            </div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

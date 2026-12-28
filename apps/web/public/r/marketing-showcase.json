@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-showcase",
+  "type": "registry:block",
+  "title": "MarketingShowcase",
+  "description": "Industrial Bento product showcase combining feature spec modules, live telemetry proof metrics, and engineer quotes.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "dial-icons",
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/blocks/marketing-showcase.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"marketing-showcase\"\n * type=\"block\"\n * title=\"MarketingShowcase\"\n * description=\"Industrial Bento product showcase combining feature spec modules, live telemetry proof metrics, and engineer quotes.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { CpuIcon, OscilloscopeIcon, SparkIcon } from \"../icons/DialIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport interface MarketingShowcaseProps extends React.HTMLAttributes<HTMLDivElement> {\n  headline?: string;\n}\n\nexport function MarketingShowcase({\n  headline = \"Precision Hardware Craft for React 19\",\n  className,\n  ...props\n}: MarketingShowcaseProps) {\n  return (\n    <div className={cn(\"grid gap-3 md:grid-cols-12\", className)} {...props}>\n      <div className=\"dial-panel flex flex-col justify-between gap-3 p-5 md:col-span-7\">\n        <div>\n          <span className=\"dial-etched text-[var(--dial-accent)]\">SPECIFICATION BENTO</span>\n          <h3 className=\"mt-1 font-[family-name:var(--dial-font-display)] text-xl font-bold text-[var(--dial-fg)]\">\n            {headline}\n          </h3>\n          <p className=\"mt-1.5 text-xs text-[var(--dial-muted)] leading-relaxed\">\n            Engineered with smooth antialiased vector geometry, zero pixel-art artifacts, and procedural Web Audio detents across 5 distinct industrial design eras.\n          </p>\n        </div>\n        <div className=\"grid grid-cols-3 gap-2\">\n          {[\n            { k: \"ITEMS\", v: \"101+\" },\n            { k: \"THEMES\", v: \"5 × 2\" },\n            { k: \"AUDIO\", v: \"0 KB\" },\n          ].map((stat) => (\n            <div key={stat.k} className=\"dial-recessed p-2.5 text-center\">\n              <div className=\"dial-tabular font-[family-name:var(--dial-font-mono)] text-base font-bold text-[var(--dial-fg)]\">\n                {stat.v}\n              </div>\n              <div className=\"dial-etched text-[9px]\">{stat.k}</div>\n            </div>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"grid gap-3 md:col-span-5\">\n        <div className=\"dial-panel flex items-start gap-3 p-4\">\n          <span className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--dial-radius-sm)] bg-[var(--dial-recessed)] text-[var(--dial-accent)]\">\n            <OscilloscopeIcon size={18} />\n          </span>\n          <div>\n            <div className=\"text-xs font-bold text-[var(--dial-fg)]\">Smooth Vector CRT & SVG</div>\n            <p className=\"mt-0.5 text-[11px] text-[var(--dial-muted)]\">\n              HiDPI Canvas oscilloscopes, spring-damper VU needles, and catenary patch cords.\n            </p>\n          </div>\n        </div>\n\n        <div className=\"dial-panel flex items-start gap-3 p-4\">\n          <span className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--dial-radius-sm)] bg-[var(--dial-recessed)] text-[var(--dial-accent-3)]\">\n            <CpuIcon size={18} />\n          </span>\n          <div>\n            <div className=\"text-xs font-bold text-[var(--dial-fg)]\">Dual Distribution + MCP</div>\n            <p className=\"mt-0.5 text-[11px] text-[var(--dial-muted)]\">\n              Install via npm or copy individual source files with @dial-ui/cli and built-in stdio MCP.\n            </p>\n          </div>\n        </div>\n\n        <div className=\"dial-screen flex items-center justify-between gap-2 px-4 py-3 text-xs\">\n          <span className=\"inline-flex items-center gap-1.5\">\n            <SparkIcon size={13} className=\"text-[var(--dial-screen-accent)]\" />\n            \"Feels like a physical Braun + OP-1 rack in the browser.\"\n          </span>\n          <span className=\"opacity-60\">— DSP LAB</span>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -64,14 +64,27 @@ test("MCP stdio server responds to initialize, tools/list, and list_themes_and_t
       method: "tools/call",
       params: { name: "list_themes_and_tokens", arguments: {} },
     }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 4,
+      method: "tools/call",
+      params: { name: "list_components", arguments: { group: "all" } },
+    }),
   ].join("\n") + "\n";
 
   const res = await runCli(["mcp", "--cwd", REPO_ROOT], messages);
   assert.equal(res.code, 0, res.stderr);
 
   const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
-  assert.equal(lines.length, 3);
+  assert.equal(lines.length, 4);
   assert.equal(lines[0].result.serverInfo.name, "dial-ui-mcp");
+  assert.equal(lines[0].result.serverInfo.version, "2.0.0");
   assert.ok(lines[1].result.tools.some((t) => t.name === "list_components"));
   assert.match(lines[2].result.content[0].text, /oscilloscope/);
+  const listPayload = JSON.parse(lines[3].result.content[0].text);
+  assert.ok(listPayload.total >= 95, `Expected >= 95 registry items, got ${listPayload.total}`);
+  const names = new Set(listPayload.items.map((i) => i.name));
+  for (const expected of ["action-button", "data-table", "ai-agent-card", "hardware-404", "save-slots"]) {
+    assert.ok(names.has(expected), `Missing v2.0 registry item: ${expected}`);
+  }
 });

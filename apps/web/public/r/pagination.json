@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Calibrated hardware page bank selector with tactile prev/next keys, smart ellipsis, and tabular bank counter.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "dial-icons",
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/pagination.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"pagination\"\n * type=\"ui\"\n * title=\"Pagination\"\n * description=\"Calibrated hardware page bank selector with tactile prev/next keys, smart ellipsis, and tabular bank counter.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport { ChevronLeftIcon, ChevronRightIcon } from \"../icons/DialIcon\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport interface PaginationProps {\n  page: number;\n  totalPages: number;\n  onPageChange: (page: number) => void;\n  className?: string;\n}\n\nfunction buildRange(page: number, total: number): Array<number | \"ellipsis\"> {\n  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);\n  const items: Array<number | \"ellipsis\"> = [1];\n  if (page > 3) items.push(\"ellipsis\");\n  const start = Math.max(2, page - 1);\n  const end = Math.min(total - 1, page + 1);\n  for (let i = start; i <= end; i++) items.push(i);\n  if (page < total - 2) items.push(\"ellipsis\");\n  items.push(total);\n  return items;\n}\n\nexport function Pagination({ page, totalPages, onPageChange, className }: PaginationProps) {\n  const { playSound } = useDial();\n  const range = buildRange(page, Math.max(1, totalPages));\n\n  const go = (next: number) => {\n    const clamped = Math.max(1, Math.min(totalPages, next));\n    if (clamped === page) return;\n    playSound(\"detent\", clamped / Math.max(1, totalPages));\n    onPageChange(clamped);\n  };\n\n  return (\n    <nav aria-label=\"Pagination\" className={cn(\"inline-flex items-center gap-1.5\", className)}>\n      <button\n        type=\"button\"\n        aria-label=\"Previous page\"\n        disabled={page <= 1}\n        onClick={() => go(page - 1)}\n        className=\"dial-tactile dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] disabled:opacity-40\"\n      >\n        <ChevronLeftIcon size={14} />\n      </button>\n\n      {range.map((item, idx) =>\n        item === \"ellipsis\" ? (\n          <span\n            key={`e-${idx}`}\n            className=\"px-1.5 font-[family-name:var(--dial-font-mono)] text-xs text-[var(--dial-muted)]\"\n          >\n            ···\n          </span>\n        ) : (\n          <button\n            key={item}\n            type=\"button\"\n            aria-current={item === page ? \"page\" : undefined}\n            onClick={() => go(item)}\n            className={cn(\n              \"dial-tactile dial-focus-ring dial-tabular inline-flex h-8 min-w-[32px] cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border px-2 font-[family-name:var(--dial-font-mono)] text-xs font-semibold\",\n              item === page\n                ? \"border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]\"\n                : \"border-[var(--dial-border)] bg-[var(--dial-surface)] text-[var(--dial-fg)] hover:border-[var(--dial-border-strong)]\",\n            )}\n          >\n            {item}\n          </button>\n        ),\n      )}\n\n      <button\n        type=\"button\"\n        aria-label=\"Next page\"\n        disabled={page >= totalPages}\n        onClick={() => go(page + 1)}\n        className=\"dial-tactile dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] disabled:opacity-40\"\n      >\n        <ChevronRightIcon size={14} />\n      </button>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}
