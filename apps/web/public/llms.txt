@@ -1,6 +1,6 @@
 # dial-ui
 
-> Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4. One unified non-pixel API switching smoothly across 5 industrial eras (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × Light/Dark modes, with tactile rotary/catenary/spring physics, zero-asset procedural Web Audio acoustics, and 45 technical vector SVG icons.
+> Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4. One unified non-pixel API switching smoothly across 5 industrial eras (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × Light/Dark modes, with tactile rotary/catenary/spring physics, zero-asset procedural Web Audio acoustics, and 71 technical vector SVG icons.
 
 ## Installation
 
@@ -51,28 +51,49 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
 ## Foundation Registry Items
 - **Dial Styles & 5 Hardware Themes** (`dial-styles`): Core --dial-* CSS tokens, tactile hardware primitives (.dial-chassis, .dial-panel, .dial-recessed, .dial-screen, .dial-grille, .dial-graticule), and all 5 industrial themes (rams, field, eurorack, avionics, oscilloscope) in Light & Dark modes. — Registry: `https://trungtien-org.github.io/dial-ui/r/dial-styles.json`
 - **DialProvider, Physics & Web Audio Synth** (`dial-provider`): Context provider managing 5 hardware eras, light/dark modes, density, tactileFeel, reducedMotion, scoped preview stages (target='self'), catenary/spring physics, and zero-asset procedural Web Audio synthesis. — Registry: `https://trungtien-org.github.io/dial-ui/r/dial-provider.json`
-- **Dial Technical Vector Icons (45)** (`dial-icons`): 45 precision 24x24 geometric technical SVG icons (hardware, waveforms, telemetry, transport, interface) with DIAL_ICONS map and category index. — Registry: `https://trungtien-org.github.io/dial-ui/r/dial-icons.json`
+- **Dial Technical Vector Icons (71)** (`dial-icons`): 71 precision 24x24 geometric technical SVG icons (hardware, waveforms, telemetry, transport, interface) with DIAL_ICONS map and category index. — Registry: `https://trungtien-org.github.io/dial-ui/r/dial-icons.json`
 
-## Base UI Components (32)
+## Base UI Components (54)
 - **Accordion** (`accordion`): Collapsible instrument bay drawer powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/accordion.json`
+- **ActionButton & HoldButton** (`action-button`): Stateful industrial ActionButton (idle -> loading -> success/error) and hardware safety HoldButton with circular/linear press-and-hold interlock. — Registry: `https://trungtien-org.github.io/dial-ui/r/action-button.json`
 - **AlertDialog** (`alert-dialog`): Critical hardware interlock confirmation dialog built on @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/alert-dialog.json`
 - **Alert** (`alert`): Instrument annunciator banner for operational advisories, warnings, and fault notices. — Registry: `https://trungtien-org.github.io/dial-ui/r/alert.json`
+- **AnimatedNumber & Countdown** (`animated-number`): Smooth mechanical/OLED tabular number interpolator and 4-cell calibrated instrument countdown timer. — Registry: `https://trungtien-org.github.io/dial-ui/r/animated-number.json`
+- **AnnouncementBar** (`announcement-bar`): System hardware annunciator strip with tone LED, optional live countdown, CTA button, and dismiss control. — Registry: `https://trungtien-org.github.io/dial-ui/r/announcement-bar.json`
 - **Avatar** (`avatar`): Circular anodized bezel operator callsign avatar with optional online LED. — Registry: `https://trungtien-org.github.io/dial-ui/r/avatar.json`
 - **Badge** (`badge`): Etched faceplate legend and live telemetry status pill. — Registry: `https://trungtien-org.github.io/dial-ui/r/badge.json`
+- **Breadcrumb** (`breadcrumb`): Machined faceplate path indicator with technical chevron separators and active node highlight. — Registry: `https://trungtien-org.github.io/dial-ui/r/breadcrumb.json`
 - **Button** (`button`): Tactile industrial push-button with hardware press travel, optional status LED dot, and procedural click audio. — Registry: `https://trungtien-org.github.io/dial-ui/r/button.json`
+- **Calendar** (`calendar`): Dieter Rams ET-66 inspired precision monthly calendar supporting single/range selection, event LED dots, and EN/VI localization. — Registry: `https://trungtien-org.github.io/dial-ui/r/calendar.json`
 - **Card** (`card`): Anodized hardware instrument panel with optional rack mounting screws and speaker-grille accent strip. — Registry: `https://trungtien-org.github.io/dial-ui/r/card.json`
+- **Carousel** (`carousel`): Tactile rack-bay slide carousel with hardware prev/next push buttons, LED index indicators, and keyboard navigation. — Registry: `https://trungtien-org.github.io/dial-ui/r/carousel.json`
 - **Checkbox** (`checkbox`): Recessed tactile hardware checkbox built on @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/checkbox.json`
 - **CodeBlock** (`code-block`): Instrument screen code display with language tag and one-click copy. — Registry: `https://trungtien-org.github.io/dial-ui/r/code-block.json`
 - **Collapsible** (`collapsible`): Instrument inspection hatch built on @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/collapsible.json`
+- **Combobox** (`combobox`): Searchable single or multi-select hardware combobox with grouped items, tag chips, and keyboard filtering. — Registry: `https://trungtien-org.github.io/dial-ui/r/combobox.json`
+- **CommandMenu** (`command-menu`): Keyboard-first hardware command palette with Cmd/Ctrl+K binding, grouped search, and keycap shortcuts. — Registry: `https://trungtien-org.github.io/dial-ui/r/command-menu.json`
+- **ContextMenu & Menubar** (`context-menu`): Right-click machined hardware context menu and instrument top menubar with shortcuts and destructive actions. — Registry: `https://trungtien-org.github.io/dial-ui/r/context-menu.json`
+- **DatePicker** (`date-picker`): Precision hardware date picker combining a recessed trigger, floating ET-66 Calendar popover, Today shortcut, and clear control. — Registry: `https://trungtien-org.github.io/dial-ui/r/date-picker.json`
 - **Dialog** (`dialog`): Hardware inspection modal dialog powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/dialog.json`
+- **Drawer** (`drawer`): Slide-up bottom or side mechanical inspection drawer with machined grip bar, backdrop, and keyboard escape. — Registry: `https://trungtien-org.github.io/dial-ui/r/drawer.json`
 - **DropdownMenu** (`dropdown-menu`): Contextual hardware command menu powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/dropdown-menu.json`
+- **FileDropzone** (`file-dropzone`): Precision hardware cartridge/tape slot drag-and-drop file loader with format checks, progress bar, and removable queue. — Registry: `https://trungtien-org.github.io/dial-ui/r/file-dropzone.json`
+- **FormField, SearchInput & NumberStepper** (`form-field`): Accessible hardware form field wrapper with code legend, hint & fault readout, plus recessed SearchInput and detented NumberStepper. — Registry: `https://trungtien-org.github.io/dial-ui/r/form-field.json`
+- **HoverCard** (`hover-card`): Floating technical hardware specification card revealed on hover or keyboard focus. — Registry: `https://trungtien-org.github.io/dial-ui/r/hover-card.json`
+- **InputGroup** (`input-group`): Unified recessed instrument input chassis combining prefix icons, technical unit badges (Hz/dB/V/ms), and inline action buttons. — Registry: `https://trungtien-org.github.io/dial-ui/r/input-group.json`
 - **Input** (`input`): Recessed machined instrument text input with optional technical unit suffix (Hz, dB, ms, V). — Registry: `https://trungtien-org.github.io/dial-ui/r/input.json`
+- **JsonInspector** (`json-inspector`): Collapsible OLED telemetry JSON tree inspector with syntax-coded primitive types and one-click JSON path copy. — Registry: `https://trungtien-org.github.io/dial-ui/r/json-inspector.json`
 - **Kbd** (`kbd`): Sculpted mechanical keycap shortcut indicator. — Registry: `https://trungtien-org.github.io/dial-ui/r/kbd.json`
 - **Label** (`label`): Silkscreened faceplate label with optional hardware code legend. — Registry: `https://trungtien-org.github.io/dial-ui/r/label.json`
+- **AspectRatio & EmptyState** (`layout-primitives`): Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot. — Registry: `https://trungtien-org.github.io/dial-ui/r/layout-primitives.json`
+- **OtpInput** (`otp-input`): 6-slot precision security keypad PIN/OTP input supporting paste distribution, arrow navigation, and masked entry. — Registry: `https://trungtien-org.github.io/dial-ui/r/otp-input.json`
+- **Pagination** (`pagination`): Calibrated hardware page bank selector with tactile prev/next keys, smart ellipsis, and tabular bank counter. — Registry: `https://trungtien-org.github.io/dial-ui/r/pagination.json`
 - **Popover** (`popover`): Floating calibration panel popover powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/popover.json`
 - **Progress** (`progress`): Calibrated linear or segmented bar gauge built on @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/progress.json`
 - **RadioGroup** (`radio-group`): Interlocked hardware radio bank powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/radio-group.json`
+- **Resizable** (`resizable`): Interactive machined rack split-panel container with pointer-draggable anodized divider and keyboard resize steps. — Registry: `https://trungtien-org.github.io/dial-ui/r/resizable.json`
 - **ScrollArea** (`scroll-area`): Machined track scroll container powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/scroll-area.json`
+- **SecretField** (`secret-field`): Masked hardware API key / credential bay with reveal toggle, one-click copy feedback, and optional key rotation trigger. — Registry: `https://trungtien-org.github.io/dial-ui/r/secret-field.json`
 - **Select** (`select`): Calibrated detented hardware dropdown selector built on @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/select.json`
 - **Separator** (`separator`): Etched machined hairline divider with optional center section legend. — Registry: `https://trungtien-org.github.io/dial-ui/r/separator.json`
 - **Sheet** (`sheet`): Slide-out side instrument drawer powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/sheet.json`
@@ -82,27 +103,57 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
 - **Switch** (`switch`): Tactile hardware slide switch powered by @base-ui/react with illuminated state and mechanical click. — Registry: `https://trungtien-org.github.io/dial-ui/r/switch.json`
 - **Table** (`table`): Precision telemetry & specification data table with tabular numeric columns. — Registry: `https://trungtien-org.github.io/dial-ui/r/table.json`
 - **Tabs** (`tabs`): Hardware bank selector tabs built on @base-ui/react with active indicator and click audio. — Registry: `https://trungtien-org.github.io/dial-ui/r/tabs.json`
+- **TagInput** (`tag-input`): Recessed hardware chip bank allowing Enter/comma tag creation, Backspace deletion, and max tag count enforcement. — Registry: `https://trungtien-org.github.io/dial-ui/r/tag-input.json`
 - **Textarea** (`textarea`): Recessed multi-line console and prompt input with crisp Vietnamese typography. — Registry: `https://trungtien-org.github.io/dial-ui/r/textarea.json`
 - **Toast** (`toast`): Annunciator toast notification queue with tone LEDs and auto-dismiss. — Registry: `https://trungtien-org.github.io/dial-ui/r/toast.json`
 - **ToggleGroup** (`toggle-group`): Interlocked hardware push-button bank powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/toggle-group.json`
 - **Tooltip** (`tooltip`): Crisp technical specification tooltip powered by @base-ui/react. — Registry: `https://trungtien-org.github.io/dial-ui/r/tooltip.json`
 
-## Signature Tactile Hardware Blocks (15)
+## Signature Tactile Hardware Blocks (44)
+- **AiAgentCard** (`ai-agent-card`): Tactile hardware AI Agent telemetry module displaying live thinking/tool-call/streaming states, token throughput, and halt/resume controls. — Registry: `https://trungtien-org.github.io/dial-ui/r/ai-agent-card.json`
 - **AnnunciatorPanel** (`annunciator-panel`): Avionics cockpit backlit warning, caution, and nominal status annunciator matrix with Lamp Test button. — Registry: `https://trungtien-org.github.io/dial-ui/r/annunciator-panel.json`
+- **AppShell** (`app-shell`): Complete hardware workstation layout featuring collapsible rail sidebar, anodized topbar, status LEDs, and main rack viewport. — Registry: `https://trungtien-org.github.io/dial-ui/r/app-shell.json`
+- **AudioDeckPlayer** (`audio-deck-player`): Tactile studio tape/deck synthesizer player with real procedural Web Audio chord playback, live SVG waveform bars, scrub slider, and track selector. — Registry: `https://trungtien-org.github.io/dial-ui/r/audio-deck-player.json`
+- **AuthCard** (`auth-card`): Precision operator access console supporting Credentials and 6-digit Security PIN authentication tabs with status LED feedback. — Registry: `https://trungtien-org.github.io/dial-ui/r/auth-card.json`
+- **ControlCenter** (`control-center`): Teenage Engineering OP-1 / Field-inspired quick control deck combining wireless/audio/sync switches with calibrated luminance and output gain sliders. — Registry: `https://trungtien-org.github.io/dial-ui/r/control-center.json`
+- **DataFlow** (`data-flow`): Interactive hardware signal-routing node graph with smooth bezier bus traces, animated signal pulses, and live node telemetry inspection. — Registry: `https://trungtien-org.github.io/dial-ui/r/data-flow.json`
+- **DataTable** (`data-table`): Precision hardware telemetry DataTable with sortable columns, live search, row selection checkboxes, pagination, and tabular readouts. — Registry: `https://trungtien-org.github.io/dial-ui/r/data-table.json`
 - **DetentFader** (`detent-fader`): Vertical or horizontal studio console fader with grooved metal cap, center detent snap, calibrated dB scale, and Web Audio detent feedback. — Registry: `https://trungtien-org.github.io/dial-ui/r/detent-fader.json`
 - **DialPad** (`dial-pad`): Dieter Rams ET66-inspired color-coded convex precision numeric & frequency entry keypad. — Registry: `https://trungtien-org.github.io/dial-ui/r/dial-pad.json`
 - **EncoderBank** (`encoder-bank`): Teenage Engineering Field-inspired 4-encoder color-coded control strip paired with a flush deep OLED live parameter readout. — Registry: `https://trungtien-org.github.io/dial-ui/r/encoder-bank.json`
+- **ExecutionTrace** (`execution-trace`): Agent execution waterfall analyzer displaying step latency (ms), token counts, status LEDs, and expandable span payloads. — Registry: `https://trungtien-org.github.io/dial-ui/r/execution-trace.json`
+- **ExportPanel** (`export-panel`): Hardware configuration & token exporter supporting JSON, CSS variables, and TypeScript output with live OLED preview and copy/download. — Registry: `https://trungtien-org.github.io/dial-ui/r/export-panel.json`
+- **FloatingDock & FolderDeck** (`floating-dock`): Machined bottom hardware instrument launcher dock and interactive patch-card FolderDeck stack with tactile selection feedback. — Registry: `https://trungtien-org.github.io/dial-ui/r/floating-dock.json`
+- **FocusTimer** (`focus-timer`): Working mechanical Pomodoro & studio interval chronometer with SVG circular dial arc, mode presets, and Web Audio completion chime. — Registry: `https://trungtien-org.github.io/dial-ui/r/focus-timer.json`
+- **FullChat** (`full-chat`): Multi-channel hardware AI & Ops communications console with channel bank, live message dispatch, and simulated telemetry reply. — Registry: `https://trungtien-org.github.io/dial-ui/r/full-chat.json`
+- **Hardware404** (`hardware-404`): Interactive Signal-Lost 404 instrument screen with a live frequency tuner slider/control to re-acquire carrier lock (440.0 Hz). — Registry: `https://trungtien-org.github.io/dial-ui/r/hardware-404.json`
+- **HardwareChart** (`hardware-chart`): Calibrated oscilloscope-grade SVG bar, line, and area telemetry chart with technical graticule, mode switch, and interactive crosshair. — Registry: `https://trungtien-org.github.io/dial-ui/r/hardware-chart.json`
 - **HardwareRack** (`hardware-rack`): 3U Eurorack & industrial instrument rack enclosure with anodized mounting rails, corner hex screws, and modular HP bays. — Registry: `https://trungtien-org.github.io/dial-ui/r/hardware-rack.json`
+- **HardwareTerminal** (`hardware-terminal`): Interactive OLED/phosphor instrument CLI terminal supporting real commands (help, status, theme, ping, ls, clear) and ArrowUp/Down history. — Registry: `https://trungtien-org.github.io/dial-ui/r/hardware-terminal.json`
+- **KanbanBoard** (`kanban-board`): Interactive hardware dispatch Kanban board with multi-column routing, priority LEDs, quick card entry, and lane transfer controls. — Registry: `https://trungtien-org.github.io/dial-ui/r/kanban-board.json`
+- **Leaderboard** (`leaderboard`): Precision hardware performance standings rack with rank badges, segmented score meters, and metric sorting. — Registry: `https://trungtien-org.github.io/dial-ui/r/leaderboard.json`
 - **LedIndicator** (`led-indicator`): Recessed anodized bezel LED lamp with diffuse radial glow and optional pulse state. — Registry: `https://trungtien-org.github.io/dial-ui/r/led-indicator.json`
+- **MarketingShowcase** (`marketing-showcase`): Industrial Bento product showcase combining feature spec modules, live telemetry proof metrics, and engineer quotes. — Registry: `https://trungtien-org.github.io/dial-ui/r/marketing-showcase.json`
+- **NotificationCenter** (`notification-center`): Centralized hardware annunciator inbox with All/Unread/Alert filters, mark-all-read action, and individual acknowledgement. — Registry: `https://trungtien-org.github.io/dial-ui/r/notification-center.json`
 - **OscilloscopeCanvas** (`oscilloscope-canvas`): Tektronix-inspired HiDPI smooth vector CRT oscilloscope with 10×8 technical graticule, phosphor persistence glow, multiple waveforms, FM synthesis, Lissajous XY mode, and freeze toggle. — Registry: `https://trungtien-org.github.io/dial-ui/r/oscilloscope-canvas.json`
+- **PalettePicker** (`palette-picker`): Industrial hardware chassis finish & anodization swatch selector with live material inspection and hex token copy. — Registry: `https://trungtien-org.github.io/dial-ui/r/palette-picker.json`
 - **PatchCableBoard** (`patch-cable-board`): Interactive Eurorack 3.5mm modular patch bay with catenary-curve gravity cables, animated CV signal pulses, click-or-drag patching, and Web Audio jack insertion acoustics. — Registry: `https://trungtien-org.github.io/dial-ui/r/patch-cable-board.json`
+- **PricingTable** (`pricing-table`): Three-tier industrial hardware pricing matrix featuring a tactile Monthly/Yearly billing toggle switch and calibrated tabular rates. — Registry: `https://trungtien-org.github.io/dial-ui/r/pricing-table.json`
+- **ProjectChecklist** (`project-checklist`): Avionics cockpit pre-flight checklist with grouped verification switches, completion gauge, and READY-FOR-FLIGHT annunciator. — Registry: `https://trungtien-org.github.io/dial-ui/r/project-checklist.json`
+- **PromptLibrary** (`prompt-library`): Hardware cartridge-style AI prompt bank with live category filter, search, and one-click copy or dispatch. — Registry: `https://trungtien-org.github.io/dial-ui/r/prompt-library.json`
+- **Questionnaire** (`questionnaire`): Multi-step hardware calibration and configuration wizard with step progress meter, tactile option cards, and summary confirmation. — Registry: `https://trungtien-org.github.io/dial-ui/r/questionnaire.json`
 - **RotaryKnob** (`rotary-knob`): Tactile machined rotary encoder with calibrated tick arc, knurled cap, detent stops, Shift fine-tune, wheel/drag/keyboard ARIA slider support, and Web Audio detent click. — Registry: `https://trungtien-org.github.io/dial-ui/r/rotary-knob.json`
+- **SaveSlots** (`save-slots`): Analog synth preset memory bank with 6 interactive recall, overwrite, and erase slots plus illuminated active slot LED. — Registry: `https://trungtien-org.github.io/dial-ui/r/save-slots.json`
 - **SevenSegmentDisplay** (`seven-segment-display`): Precision geometric vector 7-segment LED/LCD digital readout with glowing active segments and subtle ghosted unlit segments. — Registry: `https://trungtien-org.github.io/dial-ui/r/seven-segment-display.json`
 - **SpectrumAnalyzer** (`spectrum-analyzer`): Real-time multi-band frequency spectrum analyzer with smooth peak caps and theme-reactive phosphor/OLED finish. — Registry: `https://trungtien-org.github.io/dial-ui/r/spectrum-analyzer.json`
+- **StatBar** (`stat-bar`): Multi-metric anodized telemetry KPI strip featuring tabular numeric readouts, delta indicators, and micro bar gauges. — Registry: `https://trungtien-org.github.io/dial-ui/r/stat-bar.json`
 - **StepSequencer** (`step-sequencer`): Tactile 8-step or 16-step hardware drum/synth pattern sequencer with illuminated playhead and live Web Audio synth voice output. — Registry: `https://trungtien-org.github.io/dial-ui/r/step-sequencer.json`
 - **ThemeConsole** (`theme-console`): Drop-in tactile hardware switcher bar for all 5 eras (Rams, Field, Eurorack, Avionics, Oscilloscope), Light/Dark mode, and Web Audio sound toggle. — Registry: `https://trungtien-org.github.io/dial-ui/r/theme-console.json`
+- **Timeline** (`timeline`): Precision technical event log and calibration rail displaying timestamped milestones, status LEDs, and metadata. — Registry: `https://trungtien-org.github.io/dial-ui/r/timeline.json`
 - **ToggleGuardSwitch** (`toggle-guard-switch`): Avionics-inspired two-step safety toggle switch with flip-up hazard-striped guard cover, heavy bat-handle lever, illuminated armed LED, and procedural guard/relay acoustics. — Registry: `https://trungtien-org.github.io/dial-ui/r/toggle-guard-switch.json`
+- **UptimeHeatmap** (`uptime-heatmap`): 90-day luminous hardware LED uptime matrix with hover/focus telemetry inspector showing uptime percentage and incident count. — Registry: `https://trungtien-org.github.io/dial-ui/r/uptime-heatmap.json`
 - **VuMeter** (`vu-meter`): Dual-mode VU meter supporting analog moving-coil needle with spring-damper physics and segmented LED peak-hold bar. — Registry: `https://trungtien-org.github.io/dial-ui/r/vu-meter.json`
+- **WeatherInstrument** (`weather-instrument`): Precision meteorological barometer, thermometer, and wind-vane hardware station with selectable field locations. — Registry: `https://trungtien-org.github.io/dial-ui/r/weather-instrument.json`
 
 ## Full Registry Index
 - Registry JSON: `https://trungtien-org.github.io/dial-ui/r/registry.json`

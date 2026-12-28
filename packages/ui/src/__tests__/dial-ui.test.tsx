@@ -1,20 +1,55 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import {
+  ActionButton,
+  AiAgentCard,
+  AppShell,
+  AudioDeckPlayer,
+  AuthCard,
   Button,
+  Calendar,
+  ControlCenter,
   DIAL_ICONS,
   DIAL_THEMES,
+  DataFlow,
+  DataTable,
   DialPad,
   DialProvider,
   DetentFader,
+  ExecutionTrace,
+  ExportPanel,
+  FloatingDock,
+  FocusTimer,
+  FullChat,
+  Hardware404,
+  HardwareChart,
+  HardwareTerminal,
+  HoldButton,
+  KanbanBoard,
+  Leaderboard,
+  MarketingShowcase,
+  NotificationCenter,
   OscilloscopeCanvas,
+  OtpInput,
+  PalettePicker,
   PatchCableBoard,
+  PricingTable,
+  ProjectChecklist,
+  PromptLibrary,
+  Questionnaire,
   RotaryKnob,
+  SaveSlots,
+  SecretField,
   SevenSegmentDisplay,
+  StatBar,
   StepSequencer,
+  TagInput,
   ThemeConsole,
+  Timeline,
   ToggleGuardSwitch,
+  UptimeHeatmap,
   VuMeter,
+  WeatherInstrument,
   buildCatenaryPath,
   snapToDetents,
   stepSpringNeedle,
@@ -168,5 +203,77 @@ describe("Signature Hardware Components", () => {
     expect(screen.getByRole("status", { name: "FREQ: 440.0 Hz" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "5" }));
     expect(onPadChange).toHaveBeenCalledWith("4405");
+  });
+});
+
+describe("dial-ui v2.0 Base UI & Hardware App Blocks", () => {
+  it("exposes 70+ precision technical vector icons", () => {
+    expect(Object.keys(DIAL_ICONS).length).toBeGreaterThanOrEqual(70);
+  });
+
+  it("supports interactive TagInput, SecretField, OtpInput, Calendar, ActionButton & HoldButton", () => {
+    const onTagChange = vi.fn();
+    render(
+      <DialProvider defaultSound={false}>
+        <ActionButton>CALIBRATE</ActionButton>
+        <HoldButton>HOLD CONFIRM</HoldButton>
+        <Calendar locale="vi" />
+        <OtpInput length={6} defaultValue="1234" />
+        <SecretField value="dial_secret_1234567890" />
+        <TagInput defaultValue={["48KHZ"]} onChange={onTagChange} />
+      </DialProvider>,
+    );
+
+    const tagBox = screen.getByPlaceholderText(/add tag/i);
+    fireEvent.change(tagBox, { target: { value: "EURORACK" } });
+    fireEvent.keyDown(tagBox, { key: "Enter" });
+    expect(onTagChange).toHaveBeenCalledWith(["48KHZ", "EURORACK"]);
+
+    fireEvent.click(screen.getByRole("button", { name: /reveal secret/i }));
+    expect(screen.getByText("dial_secret_1234567890")).toBeInTheDocument();
+  });
+
+  it("renders Data/Ops, AI/Dev, Workspace & SaaS blocks and handles HardwareTerminal & Hardware404 interaction", () => {
+    render(
+      <DialProvider defaultSound={false}>
+        <DataTable />
+        <DataFlow />
+        <KanbanBoard />
+        <Timeline />
+        <UptimeHeatmap />
+        <HardwareChart />
+        <StatBar />
+        <Leaderboard />
+        <AiAgentCard />
+        <ExecutionTrace />
+        <FullChat />
+        <PromptLibrary />
+        <HardwareTerminal />
+        <NotificationCenter />
+        <AppShell />
+        <ControlCenter />
+        <FocusTimer />
+        <ProjectChecklist />
+        <ExportPanel />
+        <PalettePicker />
+        <AudioDeckPlayer />
+        <Questionnaire />
+        <PricingTable />
+        <AuthCard />
+        <MarketingShowcase />
+        <Hardware404 />
+        <WeatherInstrument />
+        <SaveSlots />
+        <FloatingDock />
+      </DialProvider>,
+    );
+
+    const termInput = screen.getByPlaceholderText(/help \| status/i);
+    fireEvent.change(termInput, { target: { value: "ping" } });
+    fireEvent.keyDown(termInput, { key: "Enter" });
+    expect(screen.getByText(/PONG from dsp-core-01/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /AUTO-LOCK 440Hz/i }));
+    expect(screen.getByText(/CARRIER LOCKED/i)).toBeInTheDocument();
   });
 });

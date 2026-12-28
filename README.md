@@ -36,21 +36,19 @@ One unified, accessible component API that transforms smoothly across **5 iconic
 
 ---
 
-## What's Inside
+## What's Inside (v2.0 — 101 Registry Items · 100% Live Showcase)
 
-- **32 Accessible Base UI Components** (`@base-ui/react` + CVA + Tailwind v4): `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Label`, `Switch`, `Checkbox`, `RadioGroup`, `Select`, `Slider`, `Tabs`, `Dialog`, `AlertDialog`, `Popover`, `Tooltip`, `Accordion`, `Progress`, `Separator`, `Alert`, `Kbd`, `CodeBlock`, `Avatar`, `Table`, `Toast`, `DropdownMenu`, `ToggleGroup`, `ScrollArea`, `Collapsible`, `Spinner`, `Skeleton`, `Sheet`.
+- **54 Accessible Base UI Components** (`@base-ui/react` + CVA + Tailwind v4): `Button`, `ActionButton & HoldButton`, `Card`, `Badge`, `Input`, `InputGroup`, `FormField · SearchInput · NumberStepper`, `Textarea`, `Label`, `Switch`, `Checkbox`, `RadioGroup`, `Select`, `Combobox`, `Slider`, `OtpInput`, `SecretField`, `TagInput`, `FileDropzone`, `Calendar`, `DatePicker`, `AnimatedNumber & Countdown`, `AnnouncementBar`, `Tabs`, `Dialog`, `AlertDialog`, `Drawer`, `Sheet`, `Popover`, `HoverCard`, `Tooltip`, `CommandMenu`, `ContextMenu & Menubar`, `DropdownMenu`, `Breadcrumb`, `Pagination`, `Carousel`, `Resizable`, `Accordion`, `Collapsible`, `Progress`, `Separator`, `Alert`, `Kbd`, `CodeBlock`, `JsonInspector`, `Avatar`, `Table`, `Toast`, `ToggleGroup`, `ScrollArea`, `Spinner`, `Skeleton`, `AspectRatio & EmptyState`.
 - **15 Signature Tactile Hardware Blocks**:
-  - `RotaryKnob` — vertical drag, mouse wheel, Shift fine-tune, configurable detents, ARIA slider, Web Audio click
-  - `DetentFader` — studio console fader with grooved metal cap & magnetic center detent
-  - `ToggleGuardSwitch` — avionics two-step safety guard cover + heavy bat-handle switch
-  - `VuMeter` — spring-damper moving-coil analog needle AND stereo peak-hold LED bar
-  - `SevenSegmentDisplay` — luminous geometric SVG 7-segment readout
-  - `OscilloscopeCanvas` — HiDPI smooth vector CRT waveform scope (sine, square, saw, triangle, FM, Lissajous XY)
-  - `PatchCableBoard` — interactive 3.5mm Eurorack patch bay with catenary sag curve physics
-  - `HardwareRack` & `RackModule`, `LedIndicator`, `StepSequencer`, `EncoderBank`, `AnnunciatorPanel`, `DialPad`, `SpectrumAnalyzer`, `ThemeConsole`.
-- **45 Precision 24×24 Technical Vector SVG Icons** (`dial-ui/icons`).
-- **Zero-Asset Procedural Web Audio Engine**: Synthesizes rotary detents, toggle clacks, safety guard flips, 3.5mm jack insertions, and analog synth voices with zero audio files and 100% SSR safety.
-- **3 Interactive Studios & 3 Full-App Templates** in the bilingual EN / VI live showcase.
+  - `RotaryKnob`, `DetentFader`, `ToggleGuardSwitch`, `VuMeter`, `SevenSegmentDisplay`, `OscilloscopeCanvas`, `PatchCableBoard`, `HardwareRack`, `LedIndicator`, `StepSequencer`, `EncoderBank`, `AnnunciatorPanel`, `DialPad`, `SpectrumAnalyzer`, `ThemeConsole`.
+- **29 Hardware-Crafted App, Data/Ops, AI/Dev & SaaS Blocks**:
+  - **Data & Ops:** `DataTable`, `DataFlow`, `KanbanBoard`, `Timeline`, `UptimeHeatmap`, `HardwareChart`, `StatBar`, `Leaderboard`
+  - **AI & Developer:** `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `HardwareTerminal`, `NotificationCenter`
+  - **Workspace & Productivity:** `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `AudioDeckPlayer`, `Questionnaire`
+  - **SaaS, Marketing & Delight:** `PricingTable`, `AuthCard`, `MarketingShowcase`, `Hardware404`, `WeatherInstrument`, `SaveSlots`, `FloatingDock & FolderDeck`
+- **71 Precision 24×24 Technical Vector SVG Icons** (`dial-ui/icons`).
+- **100% Live Interactive Showcase** (`apps/web`): Every single `registry:ui` and `registry:block` item (100 / 100) rendered live with search, category filters, JSX inspection, CLI copy, and automated `verify-showcase-coverage` enforcement.
+- **Zero-Asset Procedural Web Audio Engine** & **3 Interactive Studios & 3 Full-App Templates** in bilingual EN / VI.
 
 ---
 

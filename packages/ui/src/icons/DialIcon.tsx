@@ -348,6 +348,196 @@ export const ExternalLinkIcon = createIcon("ExternalLinkIcon", () => (
   </>
 ));
 
+export const ChevronLeftIcon = createIcon("ChevronLeftIcon", () => (
+  <path d="M15 6l-6 6 6 6" />
+));
+
+export const ChevronUpIcon = createIcon("ChevronUpIcon", () => (
+  <path d="M6 15l6-6 6 6" />
+));
+
+export const PlusIcon = createIcon("PlusIcon", () => (
+  <>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </>
+));
+
+export const MinusIcon = createIcon("MinusIcon", () => (
+  <line x1="5" y1="12" x2="19" y2="12" />
+));
+
+export const CalendarIcon = createIcon("CalendarIcon", () => (
+  <>
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+    <line x1="3.5" y1="9.5" x2="20.5" y2="9.5" />
+    <line x1="8" y1="3" x2="8" y2="6.5" />
+    <line x1="16" y1="3" x2="16" y2="6.5" />
+    <circle cx="8.5" cy="13.5" r="0.8" fill="currentColor" />
+    <circle cx="12" cy="13.5" r="0.8" fill="currentColor" />
+    <circle cx="15.5" cy="13.5" r="0.8" fill="currentColor" />
+  </>
+));
+
+export const ClockIcon = createIcon("ClockIcon", () => (
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3.5 2" />
+  </>
+));
+
+export const EyeIcon = createIcon("EyeIcon", () => (
+  <>
+    <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+    <circle cx="12" cy="12" r="2.8" />
+  </>
+));
+
+export const EyeOffIcon = createIcon("EyeOffIcon", () => (
+  <>
+    <path d="M3 3l18 18" />
+    <path d="M10.5 6.2A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a16.5 16.5 0 0 1-3.2 4" />
+    <path d="M6.4 8.2A16.5 16.5 0 0 0 2.5 12s3.5 6 9.5 6a9.6 9.6 0 0 0 3.7-.7" />
+  </>
+));
+
+export const UploadIcon = createIcon("UploadIcon", () => (
+  <>
+    <path d="M12 15V4.5" />
+    <path d="M7.5 9L12 4.5 16.5 9" />
+    <path d="M4 16.5v2a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-2" />
+  </>
+));
+
+export const DownloadIcon = createIcon("DownloadIcon", () => (
+  <>
+    <path d="M12 4.5V15" />
+    <path d="M7.5 10.5L12 15l4.5-4.5" />
+    <path d="M4 16.5v2a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-2" />
+  </>
+));
+
+export const TrashIcon = createIcon("TrashIcon", () => (
+  <>
+    <path d="M4 7h16" />
+    <path d="M9.5 7V4.5h5V7" />
+    <path d="M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5L17.5 7" />
+    <line x1="10" y1="11" x2="10" y2="17" />
+    <line x1="14" y1="11" x2="14" y2="17" />
+  </>
+));
+
+export const RefreshIcon = createIcon("RefreshIcon", () => (
+  <>
+    <path d="M20 11a8 8 0 1 0 2 5.3" />
+    <path d="M20 4.5V11h-6.5" />
+  </>
+));
+
+export const BellIcon = createIcon("BellIcon", () => (
+  <>
+    <path d="M6 16.5V10a6 6 0 1 1 12 0v6.5l1.5 1.5h-15L6 16.5Z" />
+    <path d="M10 20a2 2 0 0 0 4 0" />
+  </>
+));
+
+export const FolderIcon = createIcon("FolderIcon", () => (
+  <path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.2l2 2.2H19A1.5 1.5 0 0 1 20.5 8.7v9.3A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V6.5Z" />
+));
+
+export const FileCodeIcon = createIcon("FileCodeIcon", () => (
+  <>
+    <path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V5A1.5 1.5 0 0 1 6 3.5Z" />
+    <path d="M14 3.5v4h4" />
+    <path d="M10 12.5L8 14.5l2 2" />
+    <path d="M14 12.5l2 2-2 2" />
+  </>
+));
+
+export const SendIcon = createIcon("SendIcon", () => (
+  <>
+    <polygon points="3.5,11.5 20.5,4 16.5,20 11.5,14.5" />
+    <line x1="20.5" y1="4" x2="11.5" y2="14.5" />
+  </>
+));
+
+export const LayersIcon = createIcon("LayersIcon", () => (
+  <>
+    <polygon points="12,3 21,7.5 12,12 3,7.5" />
+    <path d="M3 12l9 4.5 9-4.5" />
+    <path d="M3 16.5L12 21l9-4.5" />
+  </>
+));
+
+export const GripIcon = createIcon("GripIcon", () => (
+  <>
+    <circle cx="9" cy="6" r="1.2" fill="currentColor" />
+    <circle cx="15" cy="6" r="1.2" fill="currentColor" />
+    <circle cx="9" cy="12" r="1.2" fill="currentColor" />
+    <circle cx="15" cy="12" r="1.2" fill="currentColor" />
+    <circle cx="9" cy="18" r="1.2" fill="currentColor" />
+    <circle cx="15" cy="18" r="1.2" fill="currentColor" />
+  </>
+));
+
+export const WifiIcon = createIcon("WifiIcon", () => (
+  <>
+    <path d="M3.5 9.5a12.5 12.5 0 0 1 17 0" />
+    <path d="M6.8 13a8 8 0 0 1 10.4 0" />
+    <path d="M10 16.3a3.5 3.5 0 0 1 4 0" />
+    <circle cx="12" cy="19.5" r="1" fill="currentColor" />
+  </>
+));
+
+export const KeyIcon = createIcon("KeyIcon", () => (
+  <>
+    <circle cx="8" cy="14" r="4" />
+    <path d="M11 11l8.5-7.5" />
+    <path d="M16 6.5l2.5 2.5" />
+    <path d="M18.5 4.5l2 2" />
+  </>
+));
+
+export const ThermometerIcon = createIcon("ThermometerIcon", () => (
+  <>
+    <path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a3.8 3.8 0 1 0 4 0Z" />
+    <circle cx="12" cy="17.5" r="1.4" fill="currentColor" />
+  </>
+));
+
+export const WindIcon = createIcon("WindIcon", () => (
+  <>
+    <path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5" />
+    <path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5" />
+    <path d="M3 16h8a2 2 0 1 1-2 2" />
+  </>
+));
+
+export const CloudIcon = createIcon("CloudIcon", () => (
+  <path d="M6.5 18h11a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 8.5 3.8 3.8 0 0 0 6.5 18Z" />
+));
+
+export const ArrowUpDownIcon = createIcon("ArrowUpDownIcon", () => (
+  <>
+    <path d="M8 5v14M4.5 8.5L8 5l3.5 3.5" />
+    <path d="M16 19V5M12.5 15.5L16 19l3.5-3.5" />
+  </>
+));
+
+export const SkipBackIcon = createIcon("SkipBackIcon", () => (
+  <>
+    <line x1="6" y1="5.5" x2="6" y2="18.5" />
+    <polygon points="18,5.5 9,12 18,18.5" fill="currentColor" fillOpacity="0.18" />
+  </>
+));
+
+export const SkipForwardIcon = createIcon("SkipForwardIcon", () => (
+  <>
+    <line x1="18" y1="5.5" x2="18" y2="18.5" />
+    <polygon points="6,5.5 15,12 6,18.5" fill="currentColor" fillOpacity="0.18" />
+  </>
+));
+
 export const DIAL_ICONS = {
   DialKnobIcon,
   FaderIcon,
@@ -379,21 +569,47 @@ export const DIAL_ICONS = {
   PauseIcon,
   StopIcon,
   RecordIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
   FilterIcon,
   SparkIcon,
   ShieldAlertIcon,
   LockIcon,
   UnlockIcon,
+  KeyIcon,
   CopyIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
+  ChevronLeftIcon,
+  ChevronUpIcon,
+  PlusIcon,
+  MinusIcon,
   SearchIcon,
   SlidersIcon,
   MenuIcon,
   CloseIcon,
   CodeIcon,
   ExternalLinkIcon,
+  CalendarIcon,
+  ClockIcon,
+  EyeIcon,
+  EyeOffIcon,
+  UploadIcon,
+  DownloadIcon,
+  TrashIcon,
+  RefreshIcon,
+  BellIcon,
+  FolderIcon,
+  FileCodeIcon,
+  SendIcon,
+  LayersIcon,
+  GripIcon,
+  WifiIcon,
+  ThermometerIcon,
+  WindIcon,
+  CloudIcon,
+  ArrowUpDownIcon,
 } as const;
 
 export type DialIconName = keyof typeof DIAL_ICONS;
@@ -415,6 +631,8 @@ export const DIAL_ICON_CATEGORIES: Record<
     "RackScrewIcon",
     "SpeakerIcon",
     "PowerIcon",
+    "GripIcon",
+    "LayersIcon",
   ],
   waveforms: [
     "OscilloscopeIcon",
@@ -435,12 +653,20 @@ export const DIAL_ICON_CATEGORIES: Record<
     "ShieldAlertIcon",
     "LockIcon",
     "UnlockIcon",
+    "KeyIcon",
+    "WifiIcon",
+    "ThermometerIcon",
+    "WindIcon",
+    "CloudIcon",
+    "ClockIcon",
   ],
   transport: [
     "PlayIcon",
     "PauseIcon",
     "StopIcon",
     "RecordIcon",
+    "SkipBackIcon",
+    "SkipForwardIcon",
     "VolumeIcon",
     "MuteIcon",
   ],
@@ -452,11 +678,27 @@ export const DIAL_ICON_CATEGORIES: Record<
     "CheckIcon",
     "ChevronDownIcon",
     "ChevronRightIcon",
+    "ChevronLeftIcon",
+    "ChevronUpIcon",
+    "PlusIcon",
+    "MinusIcon",
     "SearchIcon",
     "SlidersIcon",
     "MenuIcon",
     "CloseIcon",
     "CodeIcon",
     "ExternalLinkIcon",
+    "CalendarIcon",
+    "EyeIcon",
+    "EyeOffIcon",
+    "UploadIcon",
+    "DownloadIcon",
+    "TrashIcon",
+    "RefreshIcon",
+    "BellIcon",
+    "FolderIcon",
+    "FileCodeIcon",
+    "SendIcon",
+    "ArrowUpDownIcon",
   ],
 };

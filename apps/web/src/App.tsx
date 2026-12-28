@@ -182,7 +182,14 @@ function ShowcaseShell({
             <StudiosSection copy={copy.studios} lang={lang} />
           </>
         )}
-        {tab === "components" && <ComponentsGallery copy={copy.components} lang={lang} />}
+        {tab === "components" && (
+          <ComponentsGallery
+            copy={copy.components}
+            lang={lang}
+            onOpenStudios={() => setTab("studios")}
+            onOpenTemplates={() => setTab("templates")}
+          />
+        )}
         {tab === "studios" && <StudiosSection copy={copy.studios} lang={lang} />}
         {tab === "templates" && <TemplatesSection copy={copy.templates} lang={lang} />}
         {tab === "ecosystem" && <EcosystemSection copy={copy.ecosystem} lang={lang} />}
