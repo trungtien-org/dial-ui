@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "ToggleGroup",
+  "description": "Interlocked hardware push-button bank powered by @base-ui/react.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/toggle-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"toggle-group\"\n * type=\"ui\"\n * title=\"ToggleGroup\"\n * description=\"Interlocked hardware push-button bank powered by @base-ui/react.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { Toggle as BaseToggle } from \"@base-ui/react/toggle\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport const ToggleGroup = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseToggleGroup>\n>(({ className, onValueChange, ...props }, ref) => {\n  const { playSound } = useDial();\n\n  return (\n    <BaseToggleGroup\n      ref={ref}\n      onValueChange={(value, details) => {\n        playSound(\"detent\", 0.72);\n        onValueChange?.(value, details);\n      }}\n      className={cn(\"dial-recessed inline-flex flex-wrap items-center gap-1 p-1\", className)}\n      {...props}\n    />\n  );\n});\nToggleGroup.displayName = \"ToggleGroup\";\n\nexport const ToggleGroupItem = React.forwardRef<\n  HTMLButtonElement,\n  React.ComponentPropsWithoutRef<typeof BaseToggle>\n>(({ className, ...props }, ref) => (\n  <BaseToggle\n    ref={ref}\n    className={cn(\n      \"inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-radius-sm)] px-3 py-1.5 font-[family-name:var(--dial-font-mono)] text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dial-muted)] transition-all select-none\",\n      \"hover:text-[var(--dial-fg)]\",\n      \"data-[pressed]:bg-[var(--dial-accent)] data-[pressed]:text-[var(--dial-accent-fg)] data-[pressed]:shadow-[var(--dial-shadow)]\",\n      \"dial-focus-ring\",\n      className,\n    )}\n    {...props}\n  />\n));\nToggleGroupItem.displayName = \"ToggleGroupItem\";\n"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+/* ============================================================================
+ * Theme 3: EURORACK — Modular Synth 3U Faceplate & Patch Bay
+ * Brushed anodized metal, rack rails, 3.5mm hex jacks, crimson/CV-cyan LEDs.
+ * ============================================================================ */
+
+[data-dial-theme="eurorack"],
+[data-dial-theme="eurorack"][data-dial-mode="light"] {
+  --dial-font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --dial-font-body: "Inter", "IBM Plex Sans", system-ui, sans-serif;
+  --dial-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --dial-bg: #d4d9df;
+  --dial-surface: #e5e9ee;
+  --dial-surface-elevated: #f1f4f7;
+  --dial-recessed: #c2c8d1;
+  --dial-screen-bg: #11151b;
+  --dial-screen-fg: #e2edf7;
+  --dial-screen-accent: #00b8d4;
+  --dial-fg: #151920;
+  --dial-muted: #4b5463;
+  --dial-border: #aab3bf;
+  --dial-border-strong: #6e7887;
+
+  --dial-accent: #c93326;
+  --dial-accent-fg: #ffffff;
+  --dial-accent-2: #00829e;
+  --dial-accent-3: #cf8a0c;
+  --dial-accent-4: #6c47c9;
+
+  --dial-success: #168755;
+  --dial-warning: #c97d08;
+  --dial-danger: #c93326;
+  --dial-info: #00829e;
+
+  --dial-radius-sm: 2px;
+  --dial-radius: 4px;
+  --dial-radius-lg: 6px;
+  --dial-bevel-light: rgba(255, 255, 255, 0.72);
+  --dial-bevel-dark: rgba(20, 25, 32, 0.16);
+  --dial-shadow: 0 2px 5px rgba(21, 25, 32, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  --dial-shadow-lg: 0 14px 30px rgba(21, 25, 32, 0.22);
+  --dial-shadow-inset: inset 0 2px 5px rgba(15, 20, 28, 0.22);
+  --dial-glow: 0 0 10px rgba(201, 51, 38, 0.22);
+  --dial-knob-body: radial-gradient(circle at 35% 28%, #474e5a 0%, #242830 68%, #15181e 100%);
+  --dial-knob-ring: #7b8494;
+  --dial-knob-pointer: #f8fafc;
+  --dial-track-bg: #b8c0cc;
+  --dial-surface-pattern: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(0, 0, 0, 0.025) 1px,
+    rgba(255, 255, 255, 0.04) 2px
+  );
+  --dial-chassis-pattern: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.12) 0px,
+    rgba(20, 25, 32, 0.03) 1px,
+    transparent 3px
+  );
+  --dial-chassis-pattern-size: 6px 100%;
+}
+
+[data-dial-theme="eurorack"][data-dial-mode="dark"] {
+  --dial-bg: #13151a;
+  --dial-surface: #1c1f26;
+  --dial-surface-elevated: #252933;
+  --dial-recessed: #0c0e12;
+  --dial-screen-bg: #07090c;
+  --dial-screen-fg: #e5f3ff;
+  --dial-screen-accent: #22d3ee;
+  --dial-fg: #e8ecf3;
+  --dial-muted: #939eae;
+  --dial-border: #323846;
+  --dial-border-strong: #545d72;
+
+  --dial-accent: #f59e0b;
+  --dial-accent-fg: #111318;
+  --dial-accent-2: #22d3ee;
+  --dial-accent-3: #f43f5e;
+  --dial-accent-4: #a78bfa;
+
+  --dial-success: #22c55e;
+  --dial-warning: #f59e0b;
+  --dial-danger: #f43f5e;
+  --dial-info: #22d3ee;
+
+  --dial-bevel-light: rgba(255, 255, 255, 0.08);
+  --dial-bevel-dark: rgba(0, 0, 0, 0.6);
+  --dial-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --dial-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.72);
+  --dial-shadow-inset: inset 0 2px 7px rgba(0, 0, 0, 0.72);
+  --dial-glow: 0 0 16px rgba(245, 158, 11, 0.3);
+  --dial-knob-body: radial-gradient(circle at 35% 28%, #3c4250 0%, #1c2028 68%, #101218 100%);
+  --dial-knob-ring: #5a6378;
+  --dial-knob-pointer: #f59e0b;
+  --dial-track-bg: #0e1015;
+  --dial-surface-pattern: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(0, 0, 0, 0.06) 1px,
+    rgba(255, 255, 255, 0.01) 2px
+  );
+  --dial-chassis-pattern: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 3px
+  );
+  --dial-chassis-pattern-size: 6px 100%;
+}

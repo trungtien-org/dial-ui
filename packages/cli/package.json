@@ -1,0 +1,50 @@
+{
+  "name": "@dial-ui/cli",
+  "version": "1.0.0",
+  "description": "CLI and zero-dependency stdio MCP server for scaffolding and installing dial-ui tactile hardware components, registry items, and AI skills",
+  "license": "MIT",
+  "author": "trungtien-org",
+  "homepage": "https://trungtien-org.github.io/dial-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trungtien-org/dial-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/trungtien-org/dial-ui/issues"
+  },
+  "keywords": [
+    "dial-ui",
+    "cli",
+    "mcp",
+    "shadcn",
+    "registry",
+    "hardware",
+    "tactile",
+    "synth",
+    "react",
+    "tailwindcss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "dial-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/__tests__/cli-mcp.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}

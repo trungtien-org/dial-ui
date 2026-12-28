@@ -1,0 +1,92 @@
+/* ============================================================================
+ * Theme 5: OSCILLOSCOPE — Tektronix CRT Phosphor Vector & Graticule Lab
+ * Smooth vector P31 green phosphor glow, 10×8 lab graticules (zero pixelation).
+ * ============================================================================ */
+
+[data-dial-theme="oscilloscope"],
+[data-dial-theme="oscilloscope"][data-dial-mode="light"] {
+  --dial-font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --dial-font-body: "Inter", "IBM Plex Sans", system-ui, sans-serif;
+  --dial-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --dial-bg: #e3ece6;
+  --dial-surface: #f2f7f3;
+  --dial-surface-elevated: #fafdfb;
+  --dial-recessed: #d2e0d7;
+  --dial-screen-bg: #04110b;
+  --dial-screen-fg: #39ff88;
+  --dial-screen-accent: #38bdf8;
+  --dial-fg: #0b261b;
+  --dial-muted: #3c6050;
+  --dial-border: #a7c2b2;
+  --dial-border-strong: #5c8a72;
+
+  --dial-accent: #0c8550;
+  --dial-accent-fg: #ffffff;
+  --dial-accent-2: #0e7ea8;
+  --dial-accent-3: #c27d08;
+  --dial-accent-4: #b83333;
+
+  --dial-success: #0c8550;
+  --dial-warning: #c27d08;
+  --dial-danger: #c42b2b;
+  --dial-info: #0e7ea8;
+
+  --dial-radius-sm: 3px;
+  --dial-radius: 6px;
+  --dial-radius-lg: 10px;
+  --dial-bevel-light: rgba(255, 255, 255, 0.8);
+  --dial-bevel-dark: rgba(11, 38, 27, 0.12);
+  --dial-shadow: 0 2px 6px rgba(11, 38, 27, 0.08);
+  --dial-shadow-lg: 0 14px 32px rgba(11, 38, 27, 0.16);
+  --dial-shadow-inset: inset 0 2px 5px rgba(11, 38, 27, 0.14);
+  --dial-glow: 0 0 12px rgba(12, 133, 80, 0.22);
+  --dial-knob-body: radial-gradient(circle at 36% 30%, #2f4238 0%, #1a2721 70%, #101915 100%);
+  --dial-knob-ring: #5e8772;
+  --dial-knob-pointer: #39ff88;
+  --dial-track-bg: #bdd3c5;
+  --dial-surface-pattern: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(12, 133, 80, 0.03) 100%);
+  --dial-chassis-pattern: linear-gradient(to right, rgba(12, 133, 80, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 133, 80, 0.08) 1px, transparent 1px);
+  --dial-chassis-pattern-size: 28px 28px;
+}
+
+[data-dial-theme="oscilloscope"][data-dial-mode="dark"] {
+  --dial-bg: #040b08;
+  --dial-surface: #091610;
+  --dial-surface-elevated: #0f2119;
+  --dial-recessed: #030805;
+  --dial-screen-bg: #020805;
+  --dial-screen-fg: #39ff88;
+  --dial-screen-accent: #38bdf8;
+  --dial-fg: #d9f9e6;
+  --dial-muted: #6da384;
+  --dial-border: #173b29;
+  --dial-border-strong: #2c6d4d;
+
+  --dial-accent: #32f582;
+  --dial-accent-fg: #03150b;
+  --dial-accent-2: #38bdf8;
+  --dial-accent-3: #fbbf24;
+  --dial-accent-4: #fb7185;
+
+  --dial-success: #32f582;
+  --dial-warning: #fbbf24;
+  --dial-danger: #fb7185;
+  --dial-info: #38bdf8;
+
+  --dial-bevel-light: rgba(57, 255, 136, 0.12);
+  --dial-bevel-dark: rgba(0, 0, 0, 0.7);
+  --dial-shadow: 0 3px 14px rgba(0, 0, 0, 0.6), 0 0 1px rgba(57, 255, 136, 0.25);
+  --dial-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.8), 0 0 24px rgba(50, 245, 130, 0.14);
+  --dial-shadow-inset: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+  --dial-glow: 0 0 18px rgba(50, 245, 130, 0.38);
+  --dial-knob-body: radial-gradient(circle at 36% 30%, #1d3529 0%, #0d1d16 70%, #060f0b 100%);
+  --dial-knob-ring: #2d6b4c;
+  --dial-knob-pointer: #39ff88;
+  --dial-track-bg: #05100b;
+  --dial-surface-pattern: linear-gradient(180deg, rgba(57, 255, 136, 0.04) 0%, rgba(0, 0, 0, 0.18) 100%);
+  --dial-chassis-pattern: linear-gradient(to right, rgba(50, 245, 130, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(50, 245, 130, 0.075) 1px, transparent 1px);
+  --dial-chassis-pattern-size: 28px 28px;
+}

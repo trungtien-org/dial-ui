@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Calibrated detented hardware dropdown selector built on @base-ui/react.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-icons",
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/select.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"select\"\n * type=\"ui\"\n * title=\"Select\"\n * description=\"Calibrated detented hardware dropdown selector built on @base-ui/react.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport { Select as BaseSelect } from \"@base-ui/react/select\";\nimport { CheckIcon, ChevronDownIcon } from \"../icons/DialIcon\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport interface SelectOption {\n  value: string;\n  label: string;\n  badge?: string;\n}\n\nexport interface SelectProps {\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  options: SelectOption[];\n  placeholder?: string;\n  disabled?: boolean;\n  className?: string;\n  \"aria-label\"?: string;\n}\n\nexport function Select({\n  value,\n  defaultValue,\n  onValueChange,\n  options,\n  placeholder = \"Select...\",\n  disabled = false,\n  className,\n  \"aria-label\": ariaLabel,\n}: SelectProps) {\n  const { playSound } = useDial();\n\n  const handleChange = (next: string | null) => {\n    if (next === null) return;\n    playSound(\"detent\", 0.7);\n    onValueChange?.(next);\n  };\n\n  return (\n    <BaseSelect.Root\n      value={value}\n      defaultValue={defaultValue}\n      onValueChange={handleChange}\n      disabled={disabled}\n    >\n      <BaseSelect.Trigger\n        aria-label={ariaLabel}\n        className={cn(\n          \"dial-panel dial-tactile dial-focus-ring flex h-9 w-full items-center justify-between gap-2 px-3 text-sm text-[var(--dial-fg)] cursor-pointer disabled:opacity-45\",\n          className,\n        )}\n      >\n        <BaseSelect.Value placeholder={placeholder} />\n        <BaseSelect.Icon>\n          <ChevronDownIcon size={15} className=\"text-[var(--dial-muted)]\" />\n        </BaseSelect.Icon>\n      </BaseSelect.Trigger>\n      <BaseSelect.Portal>\n        <BaseSelect.Positioner sideOffset={6} className=\"z-50\">\n          <BaseSelect.Popup className=\"dial-panel-elevated min-w-[var(--anchor-width)] overflow-hidden p-1\">\n            {options.map((opt) => (\n              <BaseSelect.Item\n                key={opt.value}\n                value={opt.value}\n                className={cn(\n                  \"flex cursor-pointer items-center justify-between gap-3 rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-sm text-[var(--dial-fg)] outline-none select-none\",\n                  \"data-[highlighted]:bg-[var(--dial-accent)] data-[highlighted]:text-[var(--dial-accent-fg)]\",\n                )}\n              >\n                <span className=\"flex items-center gap-2\">\n                  <BaseSelect.ItemIndicator className=\"inline-flex w-3.5 items-center justify-center\">\n                    <CheckIcon size={13} />\n                  </BaseSelect.ItemIndicator>\n                  <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>\n                </span>\n                {opt.badge && (\n                  <span className=\"font-[family-name:var(--dial-font-mono)] text-[10px] opacity-75\">\n                    {opt.badge}\n                  </span>\n                )}\n              </BaseSelect.Item>\n            ))}\n          </BaseSelect.Popup>\n        </BaseSelect.Positioner>\n      </BaseSelect.Portal>\n    </BaseSelect.Root>\n  );\n}\n"
+    }
+  ]
+}

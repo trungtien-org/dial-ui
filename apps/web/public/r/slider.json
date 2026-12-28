@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Calibrated linear hardware slider built on @base-ui/react with scale ticks and tactile audio.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/slider.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"slider\"\n * type=\"ui\"\n * title=\"Slider\"\n * description=\"Calibrated linear hardware slider built on @base-ui/react with scale ticks and tactile audio.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { Slider as BaseSlider } from \"@base-ui/react/slider\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport interface SliderProps extends React.ComponentPropsWithoutRef<typeof BaseSlider.Root> {\n  showTicks?: boolean;\n}\n\nexport const Slider = React.forwardRef<HTMLDivElement, SliderProps>(\n  ({ className, showTicks = true, min = 0, max = 100, onValueChange, ...props }, ref) => {\n    const { playSound } = useDial();\n    const lastStepRef = React.useRef<number | null>(null);\n\n    const handleChange: typeof onValueChange = (val, details) => {\n      const numeric = Array.isArray(val) ? val[0] : val;\n      const bucket = Math.round(((numeric - min) / Math.max(1, max - min)) * 12);\n      if (lastStepRef.current !== bucket) {\n        lastStepRef.current = bucket;\n        playSound(\"tick\", (numeric - min) / Math.max(1, max - min));\n      }\n      onValueChange?.(val, details);\n    };\n\n    return (\n      <BaseSlider.Root\n        ref={ref}\n        min={min}\n        max={max}\n        onValueChange={handleChange}\n        className={cn(\"relative flex w-full flex-col gap-1.5 select-none\", className)}\n        {...props}\n      >\n        <BaseSlider.Control className=\"flex h-6 w-full cursor-pointer items-center touch-none\">\n          <BaseSlider.Track className=\"relative h-2 w-full rounded-full bg-[var(--dial-track-bg)] shadow-[var(--dial-shadow-inset)]\">\n            <BaseSlider.Indicator className=\"h-full rounded-full bg-[var(--dial-accent)]\" />\n            <BaseSlider.Thumb\n              className={cn(\n                \"block h-5 w-3.5 rounded-[3px] border border-[var(--dial-border-strong)]\",\n                \"bg-[var(--dial-surface-elevated)] shadow-[0_2px_4px_rgba(0,0,0,0.3)]\",\n                \"after:absolute after:inset-y-1 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-[var(--dial-accent)]\",\n                \"dial-focus-ring\",\n              )}\n            />\n          </BaseSlider.Track>\n        </BaseSlider.Control>\n        {showTicks && (\n          <div aria-hidden=\"true\" className=\"flex justify-between px-1\">\n            {Array.from({ length: 11 }).map((_, idx) => (\n              <span\n                key={idx}\n                className={cn(\n                  \"w-px bg-[var(--dial-border-strong)]\",\n                  idx % 5 === 0 ? \"h-2 opacity-85\" : \"h-1 opacity-45\",\n                )}\n              />\n            ))}\n          </div>\n        )}\n      </BaseSlider.Root>\n    );\n  },\n);\nSlider.displayName = \"Slider\";\n"
+    }
+  ]
+}

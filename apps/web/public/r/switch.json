@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Tactile hardware slide switch powered by @base-ui/react with illuminated state and mechanical click.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/switch.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"switch\"\n * type=\"ui\"\n * title=\"Switch\"\n * description=\"Tactile hardware slide switch powered by @base-ui/react with illuminated state and mechanical click.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { Switch as BaseSwitch } from \"@base-ui/react/switch\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport interface SwitchProps extends React.ComponentPropsWithoutRef<typeof BaseSwitch.Root> {\n  label?: string;\n  silent?: boolean;\n}\n\nexport const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(\n  ({ className, label, silent = false, onCheckedChange, ...props }, ref) => {\n    const { playSound } = useDial();\n\n    const handleChange: typeof onCheckedChange = (checked, details) => {\n      if (!silent) playSound(checked ? \"toggle-on\" : \"toggle-off\");\n      onCheckedChange?.(checked, details);\n    };\n\n    const control = (\n      <BaseSwitch.Root\n        ref={ref}\n        onCheckedChange={handleChange}\n        className={cn(\n          \"group relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-[var(--dial-border-strong)] p-0.5 transition-colors\",\n          \"bg-[var(--dial-recessed)] shadow-[var(--dial-shadow-inset)]\",\n          \"data-[checked]:bg-[var(--dial-accent)] data-[checked]:border-[var(--dial-accent)]\",\n          \"dial-focus-ring disabled:cursor-not-allowed disabled:opacity-45\",\n          className,\n        )}\n        {...props}\n      >\n        <BaseSwitch.Thumb\n          className={cn(\n            \"pointer-events-none block h-4.5 w-4.5 rounded-full border border-[var(--dial-border-strong)]\",\n            \"bg-[var(--dial-surface-elevated)] shadow-[0_1px_3px_rgba(0,0,0,0.3)]\",\n            \"transition-transform duration-150 translate-x-0 data-[checked]:translate-x-5\",\n          )}\n        />\n      </BaseSwitch.Root>\n    );\n\n    if (!label) return control;\n\n    return (\n      <label className=\"inline-flex cursor-pointer items-center gap-2.5 select-none\">\n        {control}\n        <span className=\"text-sm font-medium text-[var(--dial-fg)]\">{label}</span>\n      </label>\n    );\n  },\n);\nSwitch.displayName = \"Switch\";\n"
+    }
+  ]
+}

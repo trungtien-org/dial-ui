@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Etched faceplate legend and live telemetry status pill.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/badge.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"badge\"\n * type=\"ui\"\n * title=\"Badge\"\n * description=\"Etched faceplate legend and live telemetry status pill.\"\n * dependencies=\"class-variance-authority\"\n */\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/cn\";\n\nexport const badgeVariants = cva(\n  [\n    \"inline-flex items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-2 py-0.5\",\n    \"font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase tracking-[0.06em] leading-tight\",\n  ],\n  {\n    variants: {\n      variant: {\n        default: \"bg-[var(--dial-recessed)] text-[var(--dial-fg)] border-[var(--dial-border)]\",\n        accent: \"bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] border-[var(--dial-accent)]\",\n        success: \"bg-[var(--dial-success)]/14 text-[var(--dial-success)] border-[var(--dial-success)]/45\",\n        warning: \"bg-[var(--dial-warning)]/14 text-[var(--dial-warning)] border-[var(--dial-warning)]/45\",\n        danger: \"bg-[var(--dial-danger)]/14 text-[var(--dial-danger)] border-[var(--dial-danger)]/45\",\n        info: \"bg-[var(--dial-info)]/14 text-[var(--dial-info)] border-[var(--dial-info)]/45\",\n        outline: \"bg-transparent text-[var(--dial-muted)] border-[var(--dial-border-strong)]\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants> {\n  dot?: boolean;\n}\n\nexport const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(\n  ({ className, variant, dot = false, children, ...props }, ref) => (\n    <span ref={ref} className={cn(badgeVariants({ variant }), className)} {...props}>\n      {dot && (\n        <span\n          aria-hidden=\"true\"\n          className=\"h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_6px_currentColor]\"\n        />\n      )}\n      {children}\n    </span>\n  ),\n);\nBadge.displayName = \"Badge\";\n"
+    }
+  ]
+}

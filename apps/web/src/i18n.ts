@@ -1,0 +1,242 @@
+export type Lang = "en" | "vi";
+
+export interface CopyDict {
+  nav: {
+    overview: string;
+    components: string;
+    studios: string;
+    templates: string;
+    ecosystem: string;
+  };
+  hero: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    installHint: string;
+    deckTitle: string;
+    deckHint: string;
+    stats: {
+      themes: string;
+      components: string;
+      hardware: string;
+      icons: string;
+    };
+  };
+  eras: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    applyBtn: string;
+    activeBtn: string;
+  };
+  components: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    tabHardware: string;
+    tabBase: string;
+    tabIcons: string;
+    searchIcons: string;
+  };
+  studios: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    aiDeck: string;
+    synthLab: string;
+    missionRack: string;
+  };
+  templates: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    daw: string;
+    fleet: string;
+    bench: string;
+  };
+  ecosystem: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    npmTitle: string;
+    cliTitle: string;
+    mcpTitle: string;
+    skillsTitle: string;
+  };
+  footer: {
+    note: string;
+    links: {
+      manifesto: string;
+      registry: string;
+      llms: string;
+      github: string;
+    };
+  };
+}
+
+export const COPY: Record<Lang, CopyDict> = {
+  en: {
+    nav: {
+      overview: "Overview",
+      components: "Components",
+      studios: "Studios",
+      templates: "Templates",
+      ecosystem: "CLI · MCP · Skills",
+    },
+    hero: {
+      badge: "REACT 19 · TAILWIND V4 · NON-PIXEL VECTOR HARDWARE",
+      title: "Tactile hardware craft for modern web instruments.",
+      subtitle:
+        "One unified, accessible React API switching effortlessly across 5 industrial design eras — Dieter Rams, Field OLED, Eurorack, Avionics, and CRT Oscilloscope — with real rotary physics and zero-asset Web Audio acoustics.",
+      ctaPrimary: "Explore Live Studios",
+      ctaSecondary: "Browse 47 Components",
+      installHint: "Dual distribution: npm package OR shadcn-compatible Registry JSON",
+      deckTitle: "LIVE BENCH INSTRUMENT · MODEL DL-01",
+      deckHint: "Twist knobs, lift the safety guard, or switch hardware eras above.",
+      stats: {
+        themes: "5 Eras × Light/Dark",
+        components: "32 Accessible Base UI",
+        hardware: "15 Hardware Blocks",
+        icons: "45 Vector SVG Icons",
+      },
+    },
+    eras: {
+      eyebrow: "FIVE INDUSTRIAL LINEAGES",
+      title: "One component tree. Five physical worlds.",
+      subtitle:
+        "Every preview below renders the exact same React markup inside an isolated <DialProvider target=\"self\" />. Click any chassis to switch the entire workspace.",
+      applyBtn: "Activate Era",
+      activeBtn: "Active Era",
+    },
+    components: {
+      eyebrow: "INTERACTIVE CATALOG",
+      title: "Engineered from the detent up.",
+      subtitle:
+        "Built on @base-ui/react primitives for keyboard and screen-reader accessibility, paired with custom SVG/Canvas hardware controls that respond to vertical drag, scroll wheel, Shift fine-tune, and Web Audio.",
+      tabHardware: "Hardware Blocks (15)",
+      tabBase: "Base UI Primitives (32)",
+      tabIcons: "Technical Vector Icons (45)",
+      searchIcons: "Filter technical icons (e.g. wave, knob, radar)...",
+    },
+    studios: {
+      eyebrow: "SIGNATURE INTERACTIVE STUDIOS",
+      title: "Real working instruments, not static screenshots.",
+      subtitle:
+        "Test tactile physics across AI inference tuning, Eurorack audio synthesis, and aerospace telemetry — all powered purely by dial-ui.",
+      aiDeck: "AI Model Control Deck",
+      synthLab: "Modular Patch Synth & Scope Lab",
+      missionRack: "Mission Control Telemetry Rack",
+    },
+    templates: {
+      eyebrow: "FULL-APP TEMPLATES",
+      title: "Production-grade instrument workspaces.",
+      subtitle:
+        "Three complete multi-panel application templates that adapt cleanly to all 5 hardware themes in Light and Dark mode.",
+      daw: "Audio Mastering Console",
+      fleet: "AI Agent Fleet Telemetry",
+      bench: "Field Instrument Workbench",
+    },
+    ecosystem: {
+      eyebrow: "AI-NATIVE ECOSYSTEM",
+      title: "Ship via npm, Registry JSON, CLI, MCP, or Skills.",
+      subtitle:
+        "Designed for both human craftspeople and AI coding agents: deterministic /r/*.json registry endpoints, llms.txt, zero-dependency stdio MCP server, and modular dial-* skills.",
+      npmTitle: "1. Standalone npm Package",
+      cliTitle: "2. CLI & shadcn Registry",
+      mcpTitle: "3. Built-in Stdio MCP Server",
+      skillsTitle: "4. Modular AI Skills (8 dial-*)",
+    },
+    footer: {
+      note: "dial-ui — Open-source tactile hardware & analog synth UI library under trungtien-org. Crafted with smooth vector geometry, zero pixel art.",
+      links: {
+        manifesto: "Design Manifesto",
+        registry: "Registry JSON",
+        llms: "llms.txt",
+        github: "GitHub",
+      },
+    },
+  },
+  vi: {
+    nav: {
+      overview: "Tổng quan",
+      components: "Thành phần",
+      studios: "Phòng Lab",
+      templates: "Mẫu Ứng dụng",
+      ecosystem: "CLI · MCP · Skills",
+    },
+    hero: {
+      badge: "REACT 19 · TAILWIND V4 · PHẦN CỨNG VECTOR MƯỢT",
+      title: "Nghệ thuật phần cứng xúc giác cho giao diện web hiện đại.",
+      subtitle:
+        "Một API React thống nhất và chuẩn tiếp cận, chuyển đổi tức thì qua 5 kỷ nguyên thiết kế công nghiệp — Dieter Rams, Field OLED, Eurorack, Buồng lái Avionics và Máy đo CRT — tích hợp vật lý núm xoay và âm thanh Web Audio không cần file.",
+      ctaPrimary: "Mở Phòng Lab Tương tác",
+      ctaSecondary: "Khám phá 47 Thành phần",
+      installHint: "Phân phối kép: gói npm độc lập HOẶC Registry JSON tương thích shadcn",
+      deckTitle: "BÀN ĐO TRỰC TIẾP · MẪU DL-01",
+      deckHint: "Hãy xoay núm, bật nắp công tắc bảo vệ, hoặc đổi kỷ nguyên phần cứng phía trên.",
+      stats: {
+        themes: "5 Kỷ nguyên × Sáng/Tối",
+        components: "32 Base UI Chuẩn A11y",
+        hardware: "15 Khối Phần cứng",
+        icons: "45 Icon Vector Kỹ thuật",
+      },
+    },
+    eras: {
+      eyebrow: "NĂM DÒNG THIẾT KẾ CÔNG NGHIỆP",
+      title: "Một cây component. Năm thế giới vật lý.",
+      subtitle:
+        "Mỗi khung bên dưới chạy cùng một đoạn mã React bên trong <DialProvider target=\"self\" /> độc lập. Nhấn vào bất kỳ khung máy nào để áp dụng cho toàn trang.",
+      applyBtn: "Kích hoạt",
+      activeBtn: "Đang bật",
+    },
+    components: {
+      eyebrow: "DANH MỤC TƯƠNG TÁC",
+      title: "Chế tác tỉ mỉ đến từng khấc xoay.",
+      subtitle:
+        "Xây dựng trên @base-ui/react chuẩn bàn phím & trình đọc màn hình, kết hợp các khối phần cứng SVG/Canvas hỗ trợ kéo dọc, cuộn chuột, giữ Shift chỉnh tinh và âm thanh Web Audio.",
+      tabHardware: "Khối Phần cứng (15)",
+      tabBase: "Base UI Cơ bản (32)",
+      tabIcons: "Icon Vector Kỹ thuật (45)",
+      searchIcons: "Lọc icon kỹ thuật (VD: wave, knob, radar)...",
+    },
+    studios: {
+      eyebrow: "PHÒNG LAB TƯƠNG TÁC ĐẶC TRƯNG",
+      title: "Nhạc cụ và bàn điều khiển hoạt động thật.",
+      subtitle:
+        "Trải nghiệm cảm giác cơ khí qua bàn chỉnh mô hình AI, tủ synth nối dây Eurorack phát âm thanh thật và hệ thống đo đạc hàng không — tất cả dựng thuần bằng dial-ui.",
+      aiDeck: "Bàn Điều khiển Mô hình AI",
+      synthLab: "Phòng Synth Nối dây & Máy đo Sóng",
+      missionRack: "Tủ Đo đạc Điều hành Sứ mệnh",
+    },
+    templates: {
+      eyebrow: "MẪU ỨNG DỤNG HOÀN CHỈNH",
+      title: "Không gian làm việc chuẩn thiết bị thực tế.",
+      subtitle:
+        "Ba mẫu ứng dụng đa bảng điều khiển tương tác trọn vẹn, tự động thích ứng mượt mà trên cả 5 theme phần cứng ở chế độ Sáng và Tối.",
+      daw: "Bàn Mastering Âm thanh (DAW)",
+      fleet: "Trung tâm Giám sát Đội AI Agent",
+      bench: "Bàn Đo Kỹ thuật Trường (ET-66)",
+    },
+    ecosystem: {
+      eyebrow: "HỆ SINH THÁI AI-NATIVE",
+      title: "Cài đặt qua npm, Registry JSON, CLI, MCP hoặc Skills.",
+      subtitle:
+        "Thiết kế cho cả kỹ sư giao diện lẫn AI coding agent: endpoint /r/*.json chuẩn hóa, llms.txt, máy chủ MCP stdio không phụ thuộc ngoài và bộ 8 kỹ năng dial-* mô-đun.",
+      npmTitle: "1. Gói npm Độc lập",
+      cliTitle: "2. CLI & Registry tương thích shadcn",
+      mcpTitle: "3. Máy chủ MCP Stdio tích hợp sẵn",
+      skillsTitle: "4. Bộ 8 Kỹ năng AI Mô-đun (dial-*)",
+    },
+    footer: {
+      note: "dial-ui — Thư viện UI phần cứng xúc giác & synth analog mã nguồn mở thuộc trungtien-org. Đồ họa vector mượt chuẩn xác, hoàn toàn không phải pixel art.",
+      links: {
+        manifesto: "Tuyên ngôn Thiết kế",
+        registry: "Registry JSON",
+        llms: "llms.txt",
+        github: "GitHub",
+      },
+    },
+  },
+};

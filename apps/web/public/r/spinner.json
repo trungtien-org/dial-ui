@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Precision phase-ring radar sweep loading indicator.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/spinner.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"spinner\"\n * type=\"ui\"\n * title=\"Spinner\"\n * description=\"Precision phase-ring radar sweep loading indicator.\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SpinnerProps extends React.SVGProps<SVGSVGElement> {\n  size?: number;\n}\n\nexport function Spinner({ size = 20, className, ...props }: SpinnerProps) {\n  return (\n    <svg\n      width={size}\n      height={size}\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"animate-spin text-[var(--dial-accent)]\", className)}\n      {...props}\n    >\n      <circle\n        cx=\"12\"\n        cy=\"12\"\n        r=\"9\"\n        stroke=\"var(--dial-border-strong)\"\n        strokeWidth=\"2.5\"\n        strokeOpacity=\"0.4\"\n      />\n      <path\n        d=\"M21 12a9 9 0 0 0-9-9\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2.5\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n"
+    }
+  ]
+}

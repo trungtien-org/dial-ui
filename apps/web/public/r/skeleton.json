@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Calibrated anodized loading placeholder block.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Calibrated anodized loading placeholder block.\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"animate-pulse rounded-[var(--dial-radius-sm)] bg-[var(--dial-recessed)] border border-[var(--dial-border)]/60\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

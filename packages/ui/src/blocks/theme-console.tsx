@@ -1,0 +1,94 @@
+/**
+ * @registry
+ * name="theme-console"
+ * type="block"
+ * title="ThemeConsole"
+ * description="Drop-in tactile hardware switcher bar for all 5 eras (Rams, Field, Eurorack, Avionics, Oscilloscope), Light/Dark mode, and Web Audio sound toggle."
+ */
+
+import * as React from "react";
+import { MoonIcon, MuteIcon, SunIcon, VolumeIcon } from "../icons/DialIcon";
+import { cn } from "../lib/cn";
+import { DIAL_THEMES, DIAL_THEME_META } from "../lib/types";
+import { useDial } from "../provider/DialProvider";
+
+export interface ThemeConsoleProps extends React.HTMLAttributes<HTMLDivElement> {
+  compact?: boolean;
+}
+
+export function ThemeConsole({ compact = false, className, ...props }: ThemeConsoleProps) {
+  const { theme, setTheme, mode, toggleMode, sound, setSound, playSound } = useDial();
+
+  return (
+    <div
+      className={cn(
+        "dial-panel inline-flex max-w-full items-center gap-1.5 p-1",
+        className,
+      )}
+      {...props}
+    >
+      <div
+        role="group"
+        aria-label="Hardware theme selector"
+        className="dial-recessed flex max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto p-0.5"
+      >
+        {DIAL_THEMES.map((id) => {
+          const active = theme === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                playSound("detent", (DIAL_THEMES.indexOf(id) + 1) / DIAL_THEMES.length);
+                setTheme(id);
+              }}
+              aria-pressed={active}
+              className={cn(
+                "dial-focus-ring shrink-0 cursor-pointer rounded-[var(--dial-radius-sm)] font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase tracking-[0.06em] transition-all",
+                compact ? "px-2 py-1" : "px-2.5 py-1.5",
+                active
+                  ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
+                  : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
+              )}
+            >
+              {DIAL_THEME_META[id].name}
+            </button>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => {
+          playSound(mode === "light" ? "toggle-on" : "toggle-off");
+          toggleMode();
+        }}
+        aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
+        className="dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase text-[var(--dial-fg)]"
+      >
+        {mode === "light" ? <SunIcon size={14} /> : <MoonIcon size={14} />}
+        {!compact && <span>{mode}</span>}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => {
+          const next = !sound;
+          setSound(next);
+          if (next) playSound("click");
+        }}
+        aria-pressed={sound}
+        aria-label={sound ? "Mute tactile audio" : "Enable tactile audio"}
+        className={cn(
+          "dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
+          sound
+            ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)] text-[var(--dial-accent)]"
+            : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)]",
+        )}
+      >
+        {sound ? <VolumeIcon size={14} /> : <MuteIcon size={14} />}
+        {!compact && <span>{sound ? "SFX" : "MUTE"}</span>}
+      </button>
+    </div>
+  );
+}

@@ -1,0 +1,93 @@
+/* ============================================================================
+ * Theme 2: FIELD — Teenage Engineering (OP-1 Field / TP-7 / TX-6)
+ * Bead-blasted aluminum, flush deep OLED screens, 4 color-coded encoders.
+ * ============================================================================ */
+
+[data-dial-theme="field"],
+[data-dial-theme="field"][data-dial-mode="light"] {
+  --dial-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --dial-font-body: "Inter", system-ui, sans-serif;
+  --dial-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --dial-bg: #e5e8ec;
+  --dial-surface: #f4f6f8;
+  --dial-surface-elevated: #ffffff;
+  --dial-recessed: #d6dbe2;
+  --dial-screen-bg: #0c0e12;
+  --dial-screen-fg: #f3f6fb;
+  --dial-screen-accent: #ff551a;
+  --dial-fg: #111318;
+  --dial-muted: #58606d;
+  --dial-border: #c2c8d1;
+  --dial-border-strong: #87909e;
+
+  /* Iconic 4-Encoder Palette: Vermilion, Cobalt, Ochre, Slate */
+  --dial-accent: #ef4d14;
+  --dial-accent-fg: #ffffff;
+  --dial-accent-2: #2473e0;
+  --dial-accent-3: #dfa010;
+  --dial-accent-4: #636c7a;
+
+  --dial-success: #109457;
+  --dial-warning: #d98d0b;
+  --dial-danger: #e03131;
+  --dial-info: #2473e0;
+
+  --dial-radius-sm: 3px;
+  --dial-radius: 6px;
+  --dial-radius-lg: 10px;
+  --dial-bevel-light: rgba(255, 255, 255, 0.88);
+  --dial-bevel-dark: rgba(17, 19, 24, 0.08);
+  --dial-shadow: 0 1px 3px rgba(17, 19, 24, 0.08), 0 1px 0 rgba(17, 19, 24, 0.04);
+  --dial-shadow-lg: 0 12px 28px rgba(17, 19, 24, 0.14);
+  --dial-shadow-inset: inset 0 1.5px 3px rgba(17, 19, 24, 0.14);
+  --dial-glow: 0 0 0 transparent;
+  --dial-knob-body: radial-gradient(circle at 38% 32%, #ffffff 0%, #e4e7ec 72%, #c5cbd4 100%);
+  --dial-knob-ring: #9aa2b0;
+  --dial-knob-pointer: #ef4d14;
+  --dial-track-bg: #c9cfd8;
+  --dial-surface-pattern: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(190, 198, 210, 0.08) 100%);
+  --dial-chassis-pattern: linear-gradient(90deg, rgba(17, 19, 24, 0.025) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(17, 19, 24, 0.025) 1px, transparent 1px);
+  --dial-chassis-pattern-size: 24px 24px;
+}
+
+[data-dial-theme="field"][data-dial-mode="dark"] {
+  --dial-bg: #101216;
+  --dial-surface: #181b21;
+  --dial-surface-elevated: #20242c;
+  --dial-recessed: #0a0c0f;
+  --dial-screen-bg: #05070a;
+  --dial-screen-fg: #f4f7fc;
+  --dial-screen-accent: #ff5e24;
+  --dial-fg: #f1f4f9;
+  --dial-muted: #939cab;
+  --dial-border: #2a2f3a;
+  --dial-border-strong: #495264;
+
+  --dial-accent: #ff5a1f;
+  --dial-accent-fg: #ffffff;
+  --dial-accent-2: #3e8eff;
+  --dial-accent-3: #f5b726;
+  --dial-accent-4: #8c96a6;
+
+  --dial-success: #22d37c;
+  --dial-warning: #f5b726;
+  --dial-danger: #ff4d4d;
+  --dial-info: #3e8eff;
+
+  --dial-bevel-light: rgba(255, 255, 255, 0.07);
+  --dial-bevel-dark: rgba(0, 0, 0, 0.52);
+  --dial-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --dial-shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
+  --dial-shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+  --dial-glow: 0 0 18px rgba(255, 90, 31, 0.25);
+  --dial-knob-body: radial-gradient(circle at 38% 32%, #343a46 0%, #1d2128 70%, #12151a 100%);
+  --dial-knob-ring: #4e5666;
+  --dial-knob-pointer: #ff5a1f;
+  --dial-track-bg: #0b0d11;
+  --dial-surface-pattern: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.14) 100%);
+  --dial-chassis-pattern: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  --dial-chassis-pattern-size: 24px 24px;
+}

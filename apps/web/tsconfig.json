@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "dial-ui": ["../../packages/ui/src/index.ts"],
+      "dial-ui/icons": ["../../packages/ui/src/icons/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

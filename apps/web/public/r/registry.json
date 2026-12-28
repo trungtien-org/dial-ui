@@ -1,0 +1,909 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dial-ui",
+  "homepage": "https://trungtien-org.github.io/dial-ui",
+  "items": [
+    {
+      "name": "dial-styles",
+      "type": "registry:style",
+      "title": "Dial Styles & 5 Hardware Themes",
+      "description": "Core --dial-* CSS tokens, tactile hardware primitives (.dial-chassis, .dial-panel, .dial-recessed, .dial-screen, .dial-grille, .dial-graticule), and all 5 industrial themes (rams, field, eurorack, avionics, oscilloscope) in Light & Dark modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "dial-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "dial-ui/styles/themes/rams.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/rams.css"
+        },
+        {
+          "path": "dial-ui/styles/themes/field.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/field.css"
+        },
+        {
+          "path": "dial-ui/styles/themes/eurorack.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/eurorack.css"
+        },
+        {
+          "path": "dial-ui/styles/themes/avionics.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/avionics.css"
+        },
+        {
+          "path": "dial-ui/styles/themes/oscilloscope.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/oscilloscope.css"
+        },
+        {
+          "path": "dial-ui/styles/index.css",
+          "type": "registry:file",
+          "target": "src/styles/index.css"
+        }
+      ]
+    },
+    {
+      "name": "dial-provider",
+      "type": "registry:ui",
+      "title": "DialProvider, Physics & Web Audio Synth",
+      "description": "Context provider managing 5 hardware eras, light/dark modes, density, tactileFeel, reducedMotion, scoped preview stages (target='self'), catenary/spring physics, and zero-asset procedural Web Audio synthesis.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dial-styles"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/lib/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "dial-ui/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "dial-ui/lib/audio.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "dial-ui/lib/physics.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "dial-ui/provider/DialProvider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dial-icons",
+      "type": "registry:ui",
+      "title": "Dial Technical Vector Icons (45)",
+      "description": "45 precision 24x24 geometric technical SVG icons (hardware, waveforms, telemetry, transport, interface) with DIAL_ICONS map and category index.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "dial-ui/icons/DialIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "dial-ui/icons/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Collapsible instrument bay drawer powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "Critical hardware interlock confirmation dialog built on @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Instrument annunciator banner for operational advisories, warnings, and fault notices.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Circular anodized bezel operator callsign avatar with optional online LED.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Etched faceplate legend and live telemetry status pill.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Tactile industrial push-button with hardware press travel, optional status LED dot, and procedural click audio.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Anodized hardware instrument panel with optional rack mounting screws and speaker-grille accent strip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Recessed tactile hardware checkbox built on @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "Instrument screen code display with language tag and one-click copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Instrument inspection hatch built on @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Hardware inspection modal dialog powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "DropdownMenu",
+      "description": "Contextual hardware command menu powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Recessed machined instrument text input with optional technical unit suffix (Hz, dB, ms, V).",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Sculpted mechanical keycap shortcut indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Silkscreened faceplate label with optional hardware code legend.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating calibration panel popover powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Calibrated linear or segmented bar gauge built on @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "Interlocked hardware radio bank powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "Machined track scroll container powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Calibrated detented hardware dropdown selector built on @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Etched machined hairline divider with optional center section legend.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-out side instrument drawer powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Calibrated anodized loading placeholder block.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Calibrated linear hardware slider built on @base-ui/react with scale ticks and tactile audio.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Precision phase-ring radar sweep loading indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Tactile hardware slide switch powered by @base-ui/react with illuminated state and mechanical click.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Precision telemetry & specification data table with tabular numeric columns.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Hardware bank selector tabs built on @base-ui/react with active indicator and click audio.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Recessed multi-line console and prompt input with crisp Vietnamese typography.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Annunciator toast notification queue with tone LEDs and auto-dismiss.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "Interlocked hardware push-button bank powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Crisp technical specification tooltip powered by @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "annunciator-panel",
+      "type": "registry:block",
+      "title": "AnnunciatorPanel",
+      "description": "Avionics cockpit backlit warning, caution, and nominal status annunciator matrix with Lamp Test button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/annunciator-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "detent-fader",
+      "type": "registry:block",
+      "title": "DetentFader",
+      "description": "Vertical or horizontal studio console fader with grooved metal cap, center detent snap, calibrated dB scale, and Web Audio detent feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/detent-fader.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dial-pad",
+      "type": "registry:block",
+      "title": "DialPad",
+      "description": "Dieter Rams ET66-inspired color-coded convex precision numeric & frequency entry keypad.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/dial-pad.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "encoder-bank",
+      "type": "registry:block",
+      "title": "EncoderBank",
+      "description": "Teenage Engineering Field-inspired 4-encoder color-coded control strip paired with a flush deep OLED live parameter readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "rotary-knob",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/encoder-bank.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "hardware-rack",
+      "type": "registry:block",
+      "title": "HardwareRack",
+      "description": "3U Eurorack & industrial instrument rack enclosure with anodized mounting rails, corner hex screws, and modular HP bays.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/hardware-rack.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "led-indicator",
+      "type": "registry:block",
+      "title": "LedIndicator",
+      "description": "Recessed anodized bezel LED lamp with diffuse radial glow and optional pulse state.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/led-indicator.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "oscilloscope-canvas",
+      "type": "registry:block",
+      "title": "OscilloscopeCanvas",
+      "description": "Tektronix-inspired HiDPI smooth vector CRT oscilloscope with 10×8 technical graticule, phosphor persistence glow, multiple waveforms, FM synthesis, Lissajous XY mode, and freeze toggle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/oscilloscope-canvas.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "patch-cable-board",
+      "type": "registry:block",
+      "title": "PatchCableBoard",
+      "description": "Interactive Eurorack 3.5mm modular patch bay with catenary-curve gravity cables, animated CV signal pulses, click-or-drag patching, and Web Audio jack insertion acoustics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/patch-cable-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "rotary-knob",
+      "type": "registry:block",
+      "title": "RotaryKnob",
+      "description": "Tactile machined rotary encoder with calibrated tick arc, knurled cap, detent stops, Shift fine-tune, wheel/drag/keyboard ARIA slider support, and Web Audio detent click.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/rotary-knob.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "seven-segment-display",
+      "type": "registry:block",
+      "title": "SevenSegmentDisplay",
+      "description": "Precision geometric vector 7-segment LED/LCD digital readout with glowing active segments and subtle ghosted unlit segments.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/seven-segment-display.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "spectrum-analyzer",
+      "type": "registry:block",
+      "title": "SpectrumAnalyzer",
+      "description": "Real-time multi-band frequency spectrum analyzer with smooth peak caps and theme-reactive phosphor/OLED finish.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/spectrum-analyzer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "step-sequencer",
+      "type": "registry:block",
+      "title": "StepSequencer",
+      "description": "Tactile 8-step or 16-step hardware drum/synth pattern sequencer with illuminated playhead and live Web Audio synth voice output.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/step-sequencer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "theme-console",
+      "type": "registry:block",
+      "title": "ThemeConsole",
+      "description": "Drop-in tactile hardware switcher bar for all 5 eras (Rams, Field, Eurorack, Avionics, Oscilloscope), Light/Dark mode, and Web Audio sound toggle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-icons",
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/theme-console.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "toggle-guard-switch",
+      "type": "registry:block",
+      "title": "ToggleGuardSwitch",
+      "description": "Avionics-inspired two-step safety toggle switch with flip-up hazard-striped guard cover, heavy bat-handle lever, illuminated armed LED, and procedural guard/relay acoustics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/toggle-guard-switch.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "vu-meter",
+      "type": "registry:block",
+      "title": "VuMeter",
+      "description": "Dual-mode VU meter supporting analog moving-coil needle with spring-damper physics and segmented LED peak-hold bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "dial-provider"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/vu-meter.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}

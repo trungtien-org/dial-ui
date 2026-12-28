@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "encoder-bank",
+  "type": "registry:block",
+  "title": "EncoderBank",
+  "description": "Teenage Engineering Field-inspired 4-encoder color-coded control strip paired with a flush deep OLED live parameter readout.",
+  "dependencies": [],
+  "registryDependencies": [
+    "rotary-knob",
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/blocks/encoder-bank.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"encoder-bank\"\n * type=\"block\"\n * title=\"EncoderBank\"\n * description=\"Teenage Engineering Field-inspired 4-encoder color-coded control strip paired with a flush deep OLED live parameter readout.\"\n * registryDependencies=\"rotary-knob\"\n */\n\nimport { cn } from \"../lib/cn\";\nimport { RotaryKnob } from \"./rotary-knob\";\n\nexport interface EncoderParam {\n  id: string;\n  label: string;\n  value: number;\n  min: number;\n  max: number;\n  step?: number;\n  unit?: string;\n  color: \"accent\" | \"accent-2\" | \"accent-3\" | \"accent-4\";\n}\n\nexport interface EncoderBankProps {\n  title?: string;\n  subtitle?: string;\n  params: EncoderParam[];\n  onParamChange: (id: string, value: number) => void;\n  className?: string;\n}\n\nconst COLOR_VAR: Record<EncoderParam[\"color\"], string> = {\n  accent: \"var(--dial-accent)\",\n  \"accent-2\": \"var(--dial-accent-2)\",\n  \"accent-3\": \"var(--dial-accent-3)\",\n  \"accent-4\": \"var(--dial-accent-4)\",\n};\n\nexport function EncoderBank({\n  title = \"FIELD ENCODER BANK\",\n  subtitle = \"OLED LINKED\",\n  params,\n  onParamChange,\n  className,\n}: EncoderBankProps) {\n  return (\n    <div className={cn(\"dial-panel flex flex-col gap-4 p-4\", className)}>\n      {/* Flush OLED Strip */}\n      <div className=\"dial-screen flex flex-col gap-3 p-3.5\">\n        <div className=\"flex items-center justify-between gap-2 text-[10px] tracking-widest uppercase opacity-75\">\n          <span>{title}</span>\n          <span>{subtitle}</span>\n        </div>\n\n        <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-4\">\n          {params.map((p) => {\n            const pct = Math.max(\n              0,\n              Math.min(100, ((p.value - p.min) / Math.max(0.0001, p.max - p.min)) * 100),\n            );\n            const c = COLOR_VAR[p.color];\n            return (\n              <div key={p.id} className=\"flex flex-col gap-1\">\n                <div className=\"flex items-center justify-between gap-1 text-[10px]\">\n                  <span className=\"truncate font-semibold uppercase\" style={{ color: c }}>\n                    {p.label}\n                  </span>\n                  <span className=\"font-bold dial-tabular\">\n                    {Number.isInteger(p.step ?? 1) ? Math.round(p.value) : p.value.toFixed(2)}\n                    {p.unit ?? \"\"}\n                  </span>\n                </div>\n                <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-white/12\">\n                  <div\n                    className=\"h-full rounded-full transition-[width] duration-100\"\n                    style={{ width: `${pct}%`, backgroundColor: c }}\n                  />\n                </div>\n              </div>\n            );\n          })}\n        </div>\n      </div>\n\n      {/* Physical 4-Color Encoders */}\n      <div className=\"grid grid-cols-2 place-items-center gap-4 sm:grid-cols-4\">\n        {params.map((p) => (\n          <RotaryKnob\n            key={p.id}\n            label={p.label}\n            value={p.value}\n            min={p.min}\n            max={p.max}\n            step={p.step ?? 1}\n            unit={p.unit}\n            color={p.color}\n            size=\"md\"\n            onValueChange={(next) => onParamChange(p.id, next)}\n          />\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

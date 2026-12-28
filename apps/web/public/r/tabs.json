@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Hardware bank selector tabs built on @base-ui/react with active indicator and click audio.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/tabs.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"tabs\"\n * type=\"ui\"\n * title=\"Tabs\"\n * description=\"Hardware bank selector tabs built on @base-ui/react with active indicator and click audio.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { Tabs as BaseTabs } from \"@base-ui/react/tabs\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport const Tabs = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseTabs.Root>\n>(({ className, onValueChange, ...props }, ref) => {\n  const { playSound } = useDial();\n\n  return (\n    <BaseTabs.Root\n      ref={ref}\n      onValueChange={(val, details) => {\n        playSound(\"click\");\n        onValueChange?.(val, details);\n      }}\n      className={cn(\"flex flex-col gap-3\", className)}\n      {...props}\n    />\n  );\n});\nTabs.displayName = \"Tabs\";\n\nexport const TabsList = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseTabs.List>\n>(({ className, ...props }, ref) => (\n  <BaseTabs.List\n    ref={ref}\n    className={cn(\n      \"dial-recessed inline-flex flex-wrap items-center gap-1 p-1\",\n      className,\n    )}\n    {...props}\n  />\n));\nTabsList.displayName = \"TabsList\";\n\nexport const TabsTrigger = React.forwardRef<\n  HTMLButtonElement,\n  React.ComponentPropsWithoutRef<typeof BaseTabs.Tab>\n>(({ className, ...props }, ref) => (\n  <BaseTabs.Tab\n    ref={ref}\n    className={cn(\n      \"inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-radius-sm)] px-3 py-1.5 text-xs font-semibold tracking-wide text-[var(--dial-muted)] transition-all select-none\",\n      \"hover:text-[var(--dial-fg)]\",\n      \"data-[selected]:bg-[var(--dial-surface-elevated)] data-[selected]:text-[var(--dial-fg)] data-[selected]:shadow-[var(--dial-shadow)] data-[selected]:border data-[selected]:border-[var(--dial-border-strong)]\",\n      \"dial-focus-ring\",\n      className,\n    )}\n    {...props}\n  />\n));\nTabsTrigger.displayName = \"TabsTrigger\";\n\nexport const TabsContent = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>\n>(({ className, ...props }, ref) => (\n  <BaseTabs.Panel ref={ref} className={cn(\"outline-none\", className)} {...props} />\n));\nTabsContent.displayName = \"TabsContent\";\n"
+    }
+  ]
+}

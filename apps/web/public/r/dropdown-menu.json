@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "title": "DropdownMenu",
+  "description": "Contextual hardware command menu powered by @base-ui/react.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"dropdown-menu\"\n * type=\"ui\"\n * title=\"DropdownMenu\"\n * description=\"Contextual hardware command menu powered by @base-ui/react.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { Menu as BaseMenu } from \"@base-ui/react/menu\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport const DropdownMenu = BaseMenu.Root;\nexport const DropdownMenuTrigger = BaseMenu.Trigger;\n\nexport interface DropdownMenuContentProps\n  extends React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> {\n  sideOffset?: number;\n  align?: \"start\" | \"center\" | \"end\";\n}\n\nexport const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(\n  ({ className, sideOffset = 6, align = \"start\", ...props }, ref) => (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner sideOffset={sideOffset} align={align} className=\"z-50\">\n        <BaseMenu.Popup\n          ref={ref}\n          className={cn(\"dial-panel-elevated min-w-44 p-1 outline-none\", className)}\n          {...props}\n        />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  ),\n);\nDropdownMenuContent.displayName = \"DropdownMenuContent\";\n\nexport const DropdownMenuItem = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseMenu.Item>\n>(({ className, onClick, ...props }, ref) => {\n  const { playSound } = useDial();\n\n  return (\n    <BaseMenu.Item\n      ref={ref}\n      onClick={(e) => {\n        playSound(\"click\");\n        onClick?.(e);\n      }}\n      className={cn(\n        \"flex cursor-pointer items-center justify-between gap-3 rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-sm text-[var(--dial-fg)] outline-none select-none\",\n        \"data-[highlighted]:bg-[var(--dial-accent)] data-[highlighted]:text-[var(--dial-accent-fg)]\",\n        \"data-[disabled]:pointer-events-none data-[disabled]:opacity-45\",\n        className,\n      )}\n      {...props}\n    />\n  );\n});\nDropdownMenuItem.displayName = \"DropdownMenuItem\";\n\nexport const DropdownMenuSeparator = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseMenu.Separator>\n>(({ className, ...props }, ref) => (\n  <BaseMenu.Separator\n    ref={ref}\n    className={cn(\"my-1 h-px bg-[var(--dial-border)]\", className)}\n    {...props}\n  />\n));\nDropdownMenuSeparator.displayName = \"DropdownMenuSeparator\";\n"
+    }
+  ]
+}

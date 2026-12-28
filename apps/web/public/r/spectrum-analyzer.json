@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spectrum-analyzer",
+  "type": "registry:block",
+  "title": "SpectrumAnalyzer",
+  "description": "Real-time multi-band frequency spectrum analyzer with smooth peak caps and theme-reactive phosphor/OLED finish.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/blocks/spectrum-analyzer.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"spectrum-analyzer\"\n * type=\"block\"\n * title=\"SpectrumAnalyzer\"\n * description=\"Real-time multi-band frequency spectrum analyzer with smooth peak caps and theme-reactive phosphor/OLED finish.\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport interface SpectrumAnalyzerProps {\n  /** Normalized energy [0..1] driving live FFT bar simulation */\n  energy?: number;\n  /** Frequency tilt [0..1] (0 = bass heavy, 1 = treble bright) */\n  tilt?: number;\n  /** Resonance peak center [0..1] */\n  peakCenter?: number;\n  bands?: number;\n  active?: boolean;\n  label?: string;\n  className?: string;\n}\n\nexport function SpectrumAnalyzer({\n  energy = 0.7,\n  tilt = 0.45,\n  peakCenter = 0.35,\n  bands = 16,\n  active = true,\n  label = \"FFT SPECTRUM\",\n  className,\n}: SpectrumAnalyzerProps) {\n  const { reducedMotion } = useDial();\n  const [phase, setPhase] = React.useState(0);\n\n  React.useEffect(() => {\n    if (!active || reducedMotion) return;\n    const timer = window.setInterval(() => {\n      setPhase((p) => p + 0.32);\n    }, 90);\n    return () => window.clearInterval(timer);\n  }, [active, reducedMotion]);\n\n  const values = React.useMemo(() => {\n    return Array.from({ length: bands }).map((_, idx) => {\n      const x = idx / Math.max(1, bands - 1);\n      const slope = 1 - Math.abs(x - tilt) * 0.72;\n      const resonantBump = Math.exp(-Math.pow((x - peakCenter) * 4.5, 2)) * 0.42;\n      const ripple = active ? (Math.sin(phase + idx * 0.7) * 0.14 + 0.14) : 0;\n      const raw = (slope * 0.55 + resonantBump + ripple) * energy;\n      return Math.max(0.06, Math.min(1, raw));\n    });\n  }, [active, bands, energy, peakCenter, phase, tilt]);\n\n  return (\n    <div className={cn(\"dial-panel flex flex-col gap-2 p-3\", className)}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"dial-etched\">{label}</span>\n        <span className=\"font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]\">\n          20Hz — 20kHz\n        </span>\n      </div>\n\n      <div className=\"dial-screen flex h-28 items-end gap-1.5 px-3 pt-4 pb-2.5\">\n        {values.map((val, idx) => {\n          const pct = Math.round(val * 100);\n          const color =\n            pct > 84\n              ? \"var(--dial-danger)\"\n              : pct > 64\n                ? \"var(--dial-warning)\"\n                : \"var(--dial-screen-accent)\";\n          return (\n            <div key={idx} className=\"relative flex h-full flex-1 flex-col justify-end\">\n              <div\n                className=\"w-full rounded-t-[2px] transition-[height] duration-100\"\n                style={{\n                  height: `${pct}%`,\n                  background: `linear-gradient(180deg, ${color} 0%, var(--dial-screen-fg) 140%)`,\n                  boxShadow: `0 0 8px ${color}`,\n                }}\n              />\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

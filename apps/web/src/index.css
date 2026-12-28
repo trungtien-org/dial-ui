@@ -1,0 +1,8 @@
+@import "../../../packages/ui/src/styles/index.css";
+
+@source "./";
+@source "../../../packages/ui/src";
+
+html {
+  scroll-behavior: smooth;
+}

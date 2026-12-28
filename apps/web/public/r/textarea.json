@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Recessed multi-line console and prompt input with crisp Vietnamese typography.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/textarea.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"textarea\"\n * type=\"ui\"\n * title=\"Textarea\"\n * description=\"Recessed multi-line console and prompt input with crisp Vietnamese typography.\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  screen?: boolean;\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(\n  ({ className, screen = false, ...props }, ref) => (\n    <textarea\n      ref={ref}\n      className={cn(\n        screen ? \"dial-screen\" : \"dial-recessed\",\n        \"min-h-[88px] w-full resize-y px-3 py-2.5 text-sm leading-relaxed outline-none transition-colors\",\n        \"focus-visible:border-[var(--dial-accent)] focus-visible:ring-2 focus-within:ring-[var(--dial-accent)]/40\",\n        \"disabled:cursor-not-allowed disabled:opacity-50\",\n        screen\n          ? \"font-[family-name:var(--dial-font-mono)] text-[var(--dial-screen-fg)] placeholder:text-[var(--dial-screen-fg)]/45\"\n          : \"text-[var(--dial-fg)] placeholder:text-[var(--dial-muted)]/75\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nTextarea.displayName = \"Textarea\";\n"
+    }
+  ]
+}

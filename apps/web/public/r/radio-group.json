@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "RadioGroup",
+  "description": "Interlocked hardware radio bank powered by @base-ui/react.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "dial-provider"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/radio-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"radio-group\"\n * type=\"ui\"\n * title=\"RadioGroup\"\n * description=\"Interlocked hardware radio bank powered by @base-ui/react.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { RadioGroup as BaseRadioGroup } from \"@base-ui/react/radio-group\";\nimport { Radio as BaseRadio } from \"@base-ui/react/radio\";\nimport { cn } from \"../lib/cn\";\nimport { useDial } from \"../provider/DialProvider\";\n\nexport const RadioGroup = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseRadioGroup>\n>(({ className, onValueChange, ...props }, ref) => {\n  const { playSound } = useDial();\n\n  return (\n    <BaseRadioGroup\n      ref={ref}\n      onValueChange={(value, details) => {\n        playSound(\"detent\", 0.65);\n        onValueChange?.(value, details);\n      }}\n      className={cn(\"grid gap-2\", className)}\n      {...props}\n    />\n  );\n});\nRadioGroup.displayName = \"RadioGroup\";\n\nexport interface RadioGroupItemProps\n  extends React.ComponentPropsWithoutRef<typeof BaseRadio.Root> {\n  label?: string;\n}\n\nexport const RadioGroupItem = React.forwardRef<HTMLButtonElement, RadioGroupItemProps>(\n  ({ className, label, ...props }, ref) => {\n    const item = (\n      <BaseRadio.Root\n        ref={ref}\n        className={cn(\n          \"inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full\",\n          \"border border-[var(--dial-border-strong)] bg-[var(--dial-recessed)] shadow-[var(--dial-shadow-inset)]\",\n          \"data-[checked]:border-[var(--dial-accent)] dial-focus-ring disabled:opacity-45\",\n          className,\n        )}\n        {...props}\n      >\n        <BaseRadio.Indicator className=\"h-2.5 w-2.5 rounded-full bg-[var(--dial-accent)] shadow-[0_0_6px_var(--dial-accent)]\" />\n      </BaseRadio.Root>\n    );\n\n    if (!label) return item;\n\n    return (\n      <label className=\"inline-flex cursor-pointer items-center gap-2.5 select-none\">\n        {item}\n        <span className=\"text-sm text-[var(--dial-fg)]\">{label}</span>\n      </label>\n    );\n  },\n);\nRadioGroupItem.displayName = \"RadioGroupItem\";\n"
+    }
+  ]
+}
