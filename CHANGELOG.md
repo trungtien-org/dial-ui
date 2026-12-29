@@ -4,6 +4,20 @@ All notable changes to **`dial-ui`** (`@trungtien-org/dial-ui` & `@trungtien-org
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] — 2026-12-29
+
+### Added
+- **Hero Playable Synth Presets & Live Arpeggiator (`HeroStage`)**: 4 quick-switch patch presets (`BRAUN BELL`, `OP-1 LEAD`, `ACID 303`, `CRT DRONE`), a `CHORD` triad harmonic toggle, and a one-click `PLAY ARP` / `STOP ARP` Web Audio arpeggiator synced live to the keybed, `OscilloscopeCanvas`, and stereo `VuMeter`.
+- **FieldRecorder Tape Speed Selector (`0.5x / 1x / 1.5x`)**: Real-time tape speed switching modulating motorized aluminum reel RPM, playback tempo, and Web Audio synth pitch, plus a stationary brushed-metal sheen overlay on the platter.
+- **PatchCableBoard Drag-to-Patch & Animated CV Pulses**: Drag directly from any output/input jack with a live catenary preview cable (preserving click-to-patch & keyboard accessibility), machined hex-nut 3.5mm jack bushings, and animated CV signal pulses traveling along active cables (respecting `prefers-reduced-motion`).
+- **Web Audio Unison Warmth & Polyphonic Chords (`dialAudio`)**: Added subtle detuned unison + sub-octave harmonic options to `playSynthTone` and added `playChordTone` for polyphonic triad voicing.
+- **Direct Competitor Study (`docs/competitor-study.md`)**: Field analysis of SynthKit, Audiorective, RetroDeck UI, Ely NSH UI, Omarchy "Less, but Better", yeet/ui, and BuildHop Tactile UI distilled into `dial-ui` v2.3 craft upgrades.
+
+### Changed
+- **RotaryKnob Stationary Directional Lighting & Ergonomics**: Separated the machined metallic cylinder (fixed top-left studio highlight, conic brushed-aluminum sheen, fixed lower-right cast shadow) from the independent rotating indicator flute/pip; added major/minor vernier ticks, combined vertical+diagonal pointer drag, and live `FINE` Shift-drag readout.
+- **DetentFader Sculpted Cap & Wheel Parity**: Added mouse-wheel scroll control (with `Shift` fine-tune), enhanced deep recessed slot & magnetic detent alignment markers, and upgraded to a dual-bevel concave metallic studio console cap.
+- **Flagship Documentation Overhaul (`README.md`, `packages/ui/README.md`, `packages/cli/README.md`)**: Rewrote repository & package READMEs with fresh `v2.3.0` visual showcase screenshots, complete 102-item catalog linked directly to `/docs/:slug`, honest shadcn/GitHub distribution Quick Start, AI-Native CLI/MCP/Skills guide, WCAG AA & quality benchmarks, and the full 7-library `trungtien-org` sister libraries table.
+
 ## [2.2.0] — 2026-12-29
 
 ### Added

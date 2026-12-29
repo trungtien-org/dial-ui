@@ -145,7 +145,7 @@ export function loadSkillCatalog(cwd: string = process.cwd()): {
     return {
       skillsRoot: null,
       catalog: {
-        version: "2.2.0",
+        version: "2.3.0",
         updated: "2026-12-29",
         repo: "trungtien-org/dial-ui",
         total: 0,

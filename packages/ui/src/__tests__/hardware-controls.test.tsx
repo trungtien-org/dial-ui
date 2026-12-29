@@ -98,11 +98,17 @@ describe("RotaryKnob & DetentFader SynthKit-grade ergonomics", () => {
 
     fireEvent.doubleClick(slider);
     expect(slider).toHaveAttribute("aria-valuenow", "75");
+
+    // Mouse wheel scroll support on DetentFader (v2.3)
+    fireEvent.wheel(slider, { deltaY: -100 });
+    expect(slider).toHaveAttribute("aria-valuenow", "85");
+    fireEvent.wheel(slider, { deltaY: 100, shiftKey: true });
+    expect(slider).toHaveAttribute("aria-valuenow", "84");
   });
 });
 
-describe("FieldRecorder v2.2 block", () => {
-  it("records synth memo pad notes, transitions REC/PLAY/PAUSE/STOP, and exposes meter & status ARIA roles", () => {
+describe("FieldRecorder v2.3 block", () => {
+  it("records synth memo pad notes, switches tape speed (0.5x/1x/1.5x), transitions REC/PLAY/PAUSE/STOP, and exposes meter & status ARIA roles", () => {
     const onStateChange = vi.fn();
     render(
       <DialProvider defaultTheme="field" defaultMode="dark" defaultSound={false} target="self">
@@ -112,6 +118,12 @@ describe("FieldRecorder v2.2 block", () => {
 
     expect(screen.getByRole("meter", { name: /audio input level/i })).toBeInTheDocument();
     expect(screen.getByRole("status", { name: /timecode/i })).toBeInTheDocument();
+
+    // Tape speed selector (v2.3)
+    const halfSpeedBtn = screen.getByRole("button", { name: "0.5x" });
+    fireEvent.click(halfSpeedBtn);
+    expect(halfSpeedBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/0\.5x/i, { selector: "span" })).toBeInTheDocument();
 
     const recBtn = screen.getByRole("button", { name: "REC" });
     fireEvent.click(recBtn);

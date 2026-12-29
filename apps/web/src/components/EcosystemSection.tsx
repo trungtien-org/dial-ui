@@ -77,8 +77,8 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/field-recorder.j
             </div>
             <CardDescription>
               {lang === "vi"
-                ? "Gói @trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.2.0) hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org). CLI đóng gói sẵn toàn bộ 102 mục & 8 skills trong dist/assets/."
-                : "@trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.2.0) currently ship via GitHub / local tarball (not yet published on npmjs.org). CLI bundles all 102 registry items & 8 skills inside dist/assets/."}
+                ? "Gói @trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.3.0) hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org). CLI đóng gói sẵn toàn bộ 102 mục & 8 skills trong dist/assets/."
+                : "@trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.3.0) currently ship via GitHub / local tarball (not yet published on npmjs.org). CLI bundles all 102 registry items & 8 skills inside dist/assets/."}
             </CardDescription>
           </CardHeader>
           <CardContent>

@@ -60,7 +60,7 @@ export function buildCatenaryPath(
   slack = 0.34,
   swayOffset = 0,
   maxY?: number,
-): { d: string; midX: number; midY: number } {
+): { d: string; midX: number; midY: number; cx1: number; cy1: number; cx2: number; cy2: number } {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const dist = Math.hypot(dx, dy);
@@ -80,6 +80,10 @@ export function buildCatenaryPath(
     d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`,
     midX,
     midY,
+    cx1,
+    cy1,
+    cx2,
+    cy2,
   };
 }
 

@@ -109,8 +109,8 @@ function ShowcaseShell({
             : route.page === "not-found"
               ? "404 · dial-ui"
               : lang === "vi"
-                ? "dial-ui — Thư viện UI Phần cứng Xúc giác & Synth (v2.2)"
-                : "dial-ui — Tactile Hardware & Synth UI Library (v2.2)";
+                ? "dial-ui — Thư viện UI Phần cứng Xúc giác & Synth (v2.3)"
+                : "dial-ui — Tactile Hardware & Synth UI Library (v2.3)";
       document.title = pageLabel;
     }
 
@@ -221,7 +221,7 @@ function ShowcaseShell({
                 dial-ui
               </span>
               <span className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] tracking-[0.08em] text-[var(--dial-muted)] uppercase">
-                v2.2 · {meta.modelCode}
+                v2.3 · {meta.modelCode}
               </span>
             </span>
           </a>
@@ -295,7 +295,7 @@ function ShowcaseShell({
             <section className="grid items-center gap-6 lg:grid-cols-12">
               <div className="flex flex-col gap-3 lg:col-span-5">
                 <span className="dial-etched">
-                  {lang === "vi" ? "KHỐI MỚI TRONG v2.2 · CẢM HỨNG TP-7" : "NEW IN v2.2 · TP-7 INSPIRED BLOCK"}
+                  {lang === "vi" ? "KHỐI NỔI BẬT v2.3 · TP-7 + TỐC ĐỘ BĂNG" : "FEATURED IN v2.3 · TP-7 + TAPE SPEED"}
                 </span>
                 <h2 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
                   {lang === "vi"
@@ -304,8 +304,8 @@ function ShowcaseShell({
                 </h2>
                 <p className="text-sm text-[var(--dial-muted)] leading-relaxed">
                   {lang === "vi"
-                    ? "Nhấn REC để thu chuỗi nốt nhạc từ 4 phím pad bên dưới, nhấn PLAY để phát lại với cuộn băng xoay theo thời gian thực và thanh đo VU 16 đoạn — giữ vào đĩa để phanh băng."
-                    : "Press REC and tap the 4 synth memo pads to capture a take, then hit PLAY to watch the motorized aluminum reel spin with live 16-segment VU metering and hold-to-brake platter physics."}
+                    ? "Nhấn REC để thu chuỗi nốt nhạc từ 4 phím pad, đổi tốc độ băng 0.5×/1×/1.5× và nhấn PLAY để xem cuộn băng kim loại xoay thật với thanh VU 16 đoạn — giữ vào đĩa để phanh băng."
+                    : "Press REC and tap the 4 synth memo pads to capture a take, switch tape speed (0.5x / 1x / 1.5x), and hit PLAY to watch the brushed aluminum reel spin with live 16-segment VU metering and platter braking."}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   <Button
@@ -407,7 +407,7 @@ function ShowcaseShell({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-[var(--dial-muted)] sm:px-6">
           <div className="flex flex-col gap-1">
             <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[var(--dial-fg)] uppercase">
-              DIAL-UI v2.2.0 · {meta.modelCode} · {rail.serial}
+              DIAL-UI v2.3.0 · {meta.modelCode} · {rail.serial}
             </span>
             <p className="max-w-xl leading-relaxed">{copy.footer.note}</p>
           </div>

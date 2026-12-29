@@ -30,7 +30,7 @@ function runCli(args, stdinText = "", cwd = REPO_ROOT) {
   });
 }
 
-test("CLI --version matches package.json (2.2.0)", async () => {
+test("CLI --version matches package.json (2.3.0)", async () => {
   if (!fs.existsSync(CLI_BIN)) return;
   const res = await runCli(["--version"], "", os.tmpdir());
   assert.equal(res.code, 0, res.stderr);
