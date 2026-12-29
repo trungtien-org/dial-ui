@@ -75,40 +75,36 @@ export function Combobox({
 
   return (
     <div ref={containerRef} className={cn("relative w-full", className)}>
-      <button
-        type="button"
-        role="combobox"
-        aria-expanded={open}
-        onClick={() => {
-          playSound("click");
-          setOpen((v) => !v);
-        }}
-        className="dial-recessed dial-focus-ring flex h-9 w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-sm text-[var(--dial-fg)]"
-      >
-        <span className={cn("truncate", !selectedOption && "text-[var(--dial-muted)]")}>
-          {selectedOption ? selectedOption.label : placeholder}
-        </span>
-        <span className="flex items-center gap-1.5">
-          {selectedOption && (
-            <span
-              role="button"
-              tabIndex={-1}
-              aria-label="Clear selection"
-              onClick={(e) => {
-                e.stopPropagation();
-                choose("");
-              }}
-              className="rounded p-0.5 text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
-            >
-              <CloseIcon size={12} />
-            </span>
-          )}
+      <div className="dial-recessed flex h-9 w-full items-center justify-between gap-1 px-1">
+        <button
+          type="button"
+          role="combobox"
+          aria-expanded={open}
+          onClick={() => {
+            playSound("click");
+            setOpen((v) => !v);
+          }}
+          className="dial-focus-ring flex h-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 px-2 text-left text-sm text-[var(--dial-fg)]"
+        >
+          <span className={cn("truncate", !selectedOption && "text-[var(--dial-muted)]")}>
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
           <ChevronDownIcon
             size={14}
-            className={cn("text-[var(--dial-muted)] transition-transform", open && "rotate-180")}
+            className={cn("shrink-0 text-[var(--dial-muted)] transition-transform", open && "rotate-180")}
           />
-        </span>
-      </button>
+        </button>
+        {selectedOption && (
+          <button
+            type="button"
+            aria-label="Clear selection"
+            onClick={() => choose("")}
+            className="dial-focus-ring inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+          >
+            <CloseIcon size={12} />
+          </button>
+        )}
+      </div>
 
       {open && (
         <div className="dial-panel-elevated absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden p-2">
@@ -119,8 +115,7 @@ export function Combobox({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              autoFocus
-              className="w-full bg-transparent text-xs text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+              className="dial-focus-ring w-full bg-transparent text-xs text-[var(--dial-fg)] placeholder:text-[var(--dial-muted)]"
             />
           </div>
 
@@ -149,7 +144,7 @@ export function Combobox({
                       <span className="truncate">{opt.label}</span>
                     </span>
                     {opt.badge && (
-                      <span className="font-[family-name:var(--dial-font-mono)] text-[10px] opacity-75">
+                      <span className="font-[family-name:var(--dial-font-mono)] text-[11px] opacity-75">
                         {opt.badge}
                       </span>
                     )}

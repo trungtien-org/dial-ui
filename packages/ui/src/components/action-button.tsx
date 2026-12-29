@@ -96,10 +96,11 @@ export function ActionButton({
   return (
     <button
       type="button"
+      data-variant={variant === "primary" ? "primary" : "hardware"}
       disabled={disabled || status === "loading"}
       onClick={() => void handleClick()}
       className={cn(
-        "dial-tactile dial-focus-ring inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-[var(--dial-radius-sm)] border px-4 font-[family-name:var(--dial-font-mono)] text-xs font-semibold tracking-[0.06em] uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.22),var(--dial-shadow)] disabled:cursor-not-allowed disabled:opacity-65",
+        "dial-btn dial-tactile dial-focus-ring inline-flex h-9 cursor-pointer items-center justify-center gap-2 border px-4 font-[family-name:var(--dial-font-mono)] text-xs font-semibold tracking-[0.06em] uppercase disabled:cursor-not-allowed disabled:opacity-65",
         baseTone,
         className,
       )}
@@ -223,8 +224,9 @@ export function HoldButton({
         }
       }}
       aria-label={typeof children === "string" ? children : "Hold to confirm"}
+      data-variant="hardware"
       className={cn(
-        "dial-focus-ring relative inline-flex h-10 select-none cursor-pointer items-center justify-center overflow-hidden rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-4 font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.08em] text-[var(--dial-fg)] uppercase shadow-[var(--dial-shadow)] disabled:opacity-45",
+        "dial-btn dial-focus-ring relative inline-flex h-10 select-none cursor-pointer items-center justify-center overflow-hidden border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-4 font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.08em] text-[var(--dial-fg)] uppercase disabled:opacity-45",
         confirmed && "border-[var(--dial-success)] bg-[var(--dial-success)] text-white",
         className,
       )}
@@ -254,7 +256,7 @@ export function HoldButton({
             />
             <span>{children}</span>
             {progress > 0 && (
-              <span className="dial-tabular text-[10px] opacity-80">
+              <span className="dial-tabular text-[11px] opacity-80">
                 {Math.round(progress * 100)}%
               </span>
             )}

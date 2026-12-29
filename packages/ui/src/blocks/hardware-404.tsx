@@ -46,7 +46,7 @@ export function Hardware404({
         </span>
         <span
           className={cn(
-            "dial-tabular rounded px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold",
+            "dial-tabular rounded px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold",
             locked ? "bg-[var(--dial-success)] text-white" : "bg-[var(--dial-danger)] text-white",
           )}
         >
@@ -80,7 +80,7 @@ export function Hardware404({
               playSound("toggle-on");
               setFreq(targetHz);
             }}
-            className="inline-flex cursor-pointer items-center gap-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-accent)] hover:underline"
+            className="inline-flex cursor-pointer items-center gap-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent)] hover:underline"
           >
             <RefreshIcon size={11} /> AUTO-LOCK {targetHz}Hz
           </button>

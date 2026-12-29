@@ -21,14 +21,17 @@ export const AlertDialogContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <BaseAlertDialog.Portal>
     <BaseAlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]" />
-    <BaseAlertDialog.Popup
-      ref={ref}
-      className={cn(
-        "dial-panel-elevated fixed top-1/2 left-1/2 z-50 w-[min(92vw,460px)] -translate-x-1/2 -translate-y-1/2 border-t-4 border-t-[var(--dial-danger)] p-6 outline-none",
-        className,
-      )}
-      {...props}
-    />
+    <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
+      <BaseAlertDialog.Popup
+        ref={ref}
+        aria-modal="true"
+        className={cn(
+          "dial-panel-elevated dial-focus-ring pointer-events-auto relative w-[min(92vw,460px)] border-t-4 border-t-[var(--dial-danger)] p-6",
+          className,
+        )}
+        {...props}
+      />
+    </div>
   </BaseAlertDialog.Portal>
 ));
 AlertDialogContent.displayName = "AlertDialogContent";

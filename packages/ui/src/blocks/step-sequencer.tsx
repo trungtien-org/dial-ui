@@ -126,7 +126,7 @@ export function StepSequencer({
               aria-pressed={active}
               aria-label={`Step ${idx + 1} ${active ? "active" : "inactive"}`}
               className={cn(
-                "dial-tactile dial-focus-ring flex h-14 cursor-pointer flex-col items-center justify-between rounded-[var(--dial-radius-sm)] border p-2 transition-all",
+                "dial-tactile dial-focus-ring flex h-14 cursor-pointer flex-col items-center justify-between rounded-[var(--dial-radius-sm)] border p-2 transition-[transform,opacity,background-color,border-color,color,box-shadow]",
                 active
                   ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)] shadow-[var(--dial-shadow)]"
                   : "border-[var(--dial-border)] bg-[var(--dial-recessed)]/70",
@@ -136,7 +136,7 @@ export function StepSequencer({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "h-2 w-5 rounded-full transition-all",
+                  "h-2 w-5 rounded-full transition-[transform,opacity,background-color,border-color,color,box-shadow]",
                   active
                     ? isHead
                       ? "bg-[var(--dial-success)] shadow-[0_0_10px_var(--dial-success)]"
@@ -146,7 +146,7 @@ export function StepSequencer({
                       : "bg-[var(--dial-border-strong)]/45",
                 )}
               />
-              <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold text-[var(--dial-muted)] dial-tabular">
+              <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)] dial-tabular">
                 {String(idx + 1).padStart(2, "0")}
               </span>
             </button>

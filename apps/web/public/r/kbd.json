@@ -6,13 +6,14 @@
   "description": "Sculpted mechanical keycap shortcut indicator.",
   "dependencies": [],
   "registryDependencies": [
-    "dial-provider"
+    "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
   ],
   "files": [
     {
       "path": "dial-ui/components/kbd.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"kbd\"\n * type=\"ui\"\n * title=\"Kbd\"\n * description=\"Sculpted mechanical keycap shortcut indicator.\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport const Kbd = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(\n  ({ className, ...props }, ref) => (\n    <kbd\n      ref={ref}\n      className={cn(\n        \"inline-flex min-h-6 min-w-6 items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-1.5 py-0.5\",\n        \"font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)]\",\n        \"shadow-[inset_0_1px_0_var(--dial-bevel-light),0_2px_0_var(--dial-border-strong)]\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nKbd.displayName = \"Kbd\";\n"
+      "target": "src/components/ui/dial/kbd.tsx",
+      "content": "/**\n * @registry\n * name=\"kbd\"\n * type=\"ui\"\n * title=\"Kbd\"\n * description=\"Sculpted mechanical keycap shortcut indicator.\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/dial/cn\";\n\nexport const Kbd = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(\n  ({ className, ...props }, ref) => (\n    <kbd\n      ref={ref}\n      className={cn(\n        \"inline-flex min-h-6 min-w-6 items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-1.5 py-0.5\",\n        \"font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)]\",\n        \"shadow-[inset_0_1px_0_var(--dial-bevel-light),0_2px_0_var(--dial-border-strong)]\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nKbd.displayName = \"Kbd\";\n"
     }
   ]
 }

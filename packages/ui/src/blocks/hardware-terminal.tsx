@@ -73,7 +73,7 @@ export function HardwareTerminal({
 
   return (
     <div className={cn("dial-screen flex flex-col overflow-hidden", className)} {...props}>
-      <div className="flex items-center justify-between border-b border-white/12 px-3 py-1.5 text-[10px] tracking-[0.08em] uppercase">
+      <div className="flex items-center justify-between border-b border-white/12 px-3 py-1.5 text-[11px] tracking-[0.08em] uppercase">
         <span className="inline-flex items-center gap-1.5 font-semibold">
           <TerminalIcon size={12} /> SERIAL TTY0
         </span>
@@ -119,7 +119,7 @@ export function HardwareTerminal({
             }
           }}
           placeholder="help | status | ping | ls"
-          className="w-full bg-transparent text-[var(--dial-screen-fg)] outline-none placeholder:text-white/35"
+          className="w-full bg-transparent text-[var(--dial-screen-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-white/35"
         />
       </div>
     </div>

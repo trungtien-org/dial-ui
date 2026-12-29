@@ -66,7 +66,7 @@ export function SaveSlots({
     <div className={cn("dial-panel flex flex-col gap-3 p-4", className)} {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="dial-etched">PRESET MEMORY BANK</span>
-        <span className="dial-screen px-2 py-0.5 text-[10px]">
+        <span className="dial-screen px-2 py-0.5 text-[11px]">
           ACTIVE: {slots.find((s) => s.id === activeId)?.bank ?? "--"}
         </span>
       </div>
@@ -97,7 +97,7 @@ export function SaveSlots({
                   {slot.bank}
                 </span>
                 {slot.updatedAt && (
-                  <span className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+                  <span className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
                     {slot.updatedAt}
                   </span>
                 )}
@@ -117,7 +117,7 @@ export function SaveSlots({
                         setActiveId(slot.id);
                         onRecall?.(slot);
                       }}
-                      className="dial-tactile flex-1 cursor-pointer rounded-[var(--dial-radius-sm)] bg-[var(--dial-accent)] py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-accent-fg)]"
+                      className="dial-tactile flex-1 cursor-pointer rounded-[var(--dial-radius-sm)] bg-[var(--dial-accent)] py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent-fg)]"
                     >
                       RECALL
                     </button>
@@ -134,7 +134,7 @@ export function SaveSlots({
                   <button
                     type="button"
                     onClick={() => saveToSlot(slot.id)}
-                    className="dial-tactile w-full cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface)] py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+                    className="dial-tactile w-full cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface)] py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
                   >
                     STORE PRESET
                   </button>

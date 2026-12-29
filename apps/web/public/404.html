@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>dial-ui — Redirecting...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var base = l.pathname.indexOf("/dial-ui") === 0 ? "/dial-ui/" : "/";
+        var rel = l.pathname.slice(base.length).replace(/^\/+/, "");
+        var target =
+          base +
+          "?spa=" +
+          encodeURIComponent("/" + rel + l.search + l.hash);
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -72,7 +72,7 @@ function JsonNode({
       <button
         type="button"
         onClick={() => setExpanded((e) => !e)}
-        className="flex w-full cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-left hover:bg-white/10"
+        className="flex w-full cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-left hover:bg-[var(--dial-screen-fg)]/10"
       >
         {expanded ? <ChevronDownIcon size={12} /> : <ChevronRightIcon size={12} />}
         {name !== undefined && <span className="opacity-80">"{name}":</span>}
@@ -118,7 +118,7 @@ export function JsonInspector({
 
   return (
     <div className={cn("dial-screen overflow-hidden", className)} {...props}>
-      <div className="flex items-center justify-between border-b border-white/12 px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase">
+      <div className="flex items-center justify-between border-b border-white/12 px-3 py-1.5 text-[11px] tracking-[0.1em] uppercase">
         <span className="opacity-75">{title}</span>
         {copiedPath && (
           <span className="inline-flex items-center gap-1 text-[var(--dial-screen-accent)]">

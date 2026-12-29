@@ -112,7 +112,7 @@ export function Calendar({
       {/* Weekday Header */}
       <div className="mb-1.5 grid grid-cols-7 gap-1 text-center">
         {WEEKDAYS[locale].map((d) => (
-          <span key={d} className="dial-etched text-[10px]">
+          <span key={d} className="dial-etched text-[11px]">
             {d}
           </span>
         ))}

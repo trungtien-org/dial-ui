@@ -56,7 +56,7 @@ export function AiAgentCard({
             <div className="font-[family-name:var(--dial-font-mono)] text-xs font-bold text-[var(--dial-fg)]">
               {agentName}
             </div>
-            <div className="font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+            <div className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
               {model}
             </div>
           </div>
@@ -80,7 +80,7 @@ export function AiAgentCard({
 
       {/* OLED Live Stream Readout */}
       <div className="dial-screen flex flex-col gap-1.5 p-3 text-xs">
-        <div className="flex items-center justify-between text-[10px] opacity-70">
+        <div className="flex items-center justify-between text-[11px] opacity-70">
           <span>
             {state === "tool-call"
               ? "TOOL → verify_contrast(theme='avionics')"
@@ -90,7 +90,7 @@ export function AiAgentCard({
                   ? "TOKEN STREAM ACTIVE"
                   : "STANDBY · READY FOR DISPATCH"}
           </span>
-          <span className="dial-tabular">{tokens.toLocaleString()} TOK</span>
+          <span className="dial-tabular">{tokens.toLocaleString("en-US")} TOK</span>
         </div>
         <p className="font-[family-name:var(--dial-font-mono)] text-[11px] leading-relaxed">
           {state === "idle" ? "> Awaiting next prompt bus command..." : STREAM_SNIPPET}
@@ -109,7 +109,7 @@ export function AiAgentCard({
                 setState(s);
               }}
               className={cn(
-                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold uppercase",
+                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
                 state === s
                   ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                   : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",

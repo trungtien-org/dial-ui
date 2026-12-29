@@ -92,7 +92,7 @@ export function ExecutionTrace({
                   />
                   {span.name}
                 </span>
-                <span className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+                <span className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
                   {span.durationMs}ms · {span.tokens}t
                 </span>
               </div>

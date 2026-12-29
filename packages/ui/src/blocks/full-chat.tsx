@@ -102,7 +102,7 @@ export function FullChat({
               )}
             >
               <span># {ch}</span>
-              <span className="dial-tabular text-[10px] opacity-75">
+              <span className="dial-tabular text-[11px] opacity-75">
                 {(store[ch] ?? []).length}
               </span>
             </button>
@@ -116,7 +116,7 @@ export function FullChat({
           <span className="font-[family-name:var(--dial-font-mono)] text-xs font-bold text-[var(--dial-fg)]">
             CH // #{activeChannel}
           </span>
-          <span className="dial-etched text-[10px] text-[var(--dial-success)]">LINK ACTIVE</span>
+          <span className="dial-etched text-[11px] text-[var(--dial-success)]">LINK ACTIVE</span>
         </div>
 
         <div className="dial-scrollbar flex h-52 flex-col gap-2.5 overflow-y-auto p-3.5">
@@ -130,7 +130,7 @@ export function FullChat({
                   : "dial-recessed text-[var(--dial-fg)]",
               )}
             >
-              <div className="mb-0.5 flex items-center justify-between gap-3 font-[family-name:var(--dial-font-mono)] text-[10px] opacity-75">
+              <div className="mb-0.5 flex items-center justify-between gap-3 font-[family-name:var(--dial-font-mono)] text-[11px] opacity-75">
                 <span className="font-bold">{m.author}</span>
                 <span className="dial-tabular">{m.time}</span>
               </div>
@@ -148,7 +148,7 @@ export function FullChat({
               if (e.key === "Enter") send();
             }}
             placeholder={`Transmit to #${activeChannel}...`}
-            className="dial-recessed h-9 flex-1 px-3 text-xs text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+            className="dial-recessed h-9 flex-1 px-3 text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]"
           />
           <button
             type="button"

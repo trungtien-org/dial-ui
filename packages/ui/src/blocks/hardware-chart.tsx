@@ -85,7 +85,7 @@ export function HardwareChart({
                 setMode(m);
               }}
               className={cn(
-                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold uppercase",
+                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
                 mode === m
                   ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                   : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
@@ -162,7 +162,7 @@ export function HardwareChart({
           )}
         </svg>
 
-        <div className="mt-1 flex justify-between px-2 font-[family-name:var(--dial-font-mono)] text-[10px] opacity-70">
+        <div className="mt-1 flex justify-between px-2 font-[family-name:var(--dial-font-mono)] text-[11px] opacity-70">
           {data.map((d, i) => (
             <button
               key={d.label}

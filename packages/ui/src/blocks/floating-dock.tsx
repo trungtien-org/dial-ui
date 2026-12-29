@@ -64,7 +64,7 @@ export function FloatingDock({
                 onSelectItem?.(item.id);
               }}
               className={cn(
-                "dial-tactile dial-focus-ring group relative flex h-11 w-11 cursor-pointer flex-col items-center justify-center rounded-[var(--dial-radius-sm)] border transition-all hover:-translate-y-1",
+                "dial-tactile dial-focus-ring group relative flex h-11 w-11 cursor-pointer flex-col items-center justify-center rounded-[var(--dial-radius-sm)] border transition-[transform,opacity,background-color,border-color,color,box-shadow] hover:-translate-y-1",
                 isActive
                   ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
                   : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]",
@@ -119,7 +119,7 @@ export function FolderDeck({
           <FolderIcon size={15} className="text-[var(--dial-accent)]" />
           {label}
         </span>
-        <span className="dial-etched text-[10px]">
+        <span className="dial-etched text-[11px]">
           {open ? "COLLAPSE" : `${cards.length} CARDS`}
         </span>
       </button>
@@ -128,7 +128,7 @@ export function FolderDeck({
         <div className="grid gap-1.5 sm:grid-cols-3">
           {cards.map((c) => (
             <div key={c.id} className="dial-recessed p-2.5 text-xs">
-              <div className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-accent)]">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent)]">
                 {c.code}
               </div>
               <div className="mt-0.5 font-semibold text-[var(--dial-fg)]">{c.title}</div>

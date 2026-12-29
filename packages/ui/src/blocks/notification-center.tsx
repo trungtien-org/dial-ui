@@ -54,7 +54,7 @@ export function NotificationCenter({
           <BellIcon size={15} className="text-[var(--dial-accent)]" />
           <span className="dial-etched">ANNUNCIATOR INBOX</span>
           {unreadCount > 0 && (
-            <span className="dial-tabular rounded-full bg-[var(--dial-accent)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-accent-fg)]">
+            <span className="dial-tabular rounded-full bg-[var(--dial-accent)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent-fg)]">
               {unreadCount}
             </span>
           )}
@@ -66,7 +66,7 @@ export function NotificationCenter({
             playSound("detent", 0.8);
             setItems((prev) => prev.map((i) => ({ ...i, read: true })));
           }}
-          className="inline-flex cursor-pointer items-center gap-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold text-[var(--dial-accent)] hover:underline"
+          className="inline-flex cursor-pointer items-center gap-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent)] hover:underline"
         >
           <CheckIcon size={12} /> ACK ALL
         </button>
@@ -82,7 +82,7 @@ export function NotificationCenter({
               setFilter(f);
             }}
             className={cn(
-              "cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold uppercase",
+              "cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
               filter === f
                 ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                 : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
@@ -122,7 +122,7 @@ export function NotificationCenter({
                 <div>
                   <div className="font-semibold text-[var(--dial-fg)]">{item.title}</div>
                   <div className="mt-0.5 text-[11px] text-[var(--dial-muted)]">{item.detail}</div>
-                  <div className="mt-1 font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+                  <div className="mt-1 font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
                     {item.time}
                   </div>
                 </div>

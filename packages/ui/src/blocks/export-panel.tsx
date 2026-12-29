@@ -73,7 +73,7 @@ export function ExportPanel({
                 setFormat(fmt);
               }}
               className={cn(
-                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold uppercase",
+                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
                 format === fmt
                   ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                   : "text-[var(--dial-muted)]",

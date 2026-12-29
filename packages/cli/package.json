@@ -1,6 +1,6 @@
 {
-  "name": "@dial-ui/cli",
-  "version": "2.0.0",
+  "name": "@trungtien-org/dial-ui-cli",
+  "version": "2.2.0",
   "description": "CLI and zero-dependency stdio MCP server for scaffolding and installing dial-ui tactile hardware components, registry items, and AI skills",
   "license": "MIT",
   "author": "trungtien-org",

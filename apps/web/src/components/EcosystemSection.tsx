@@ -31,10 +31,10 @@ export function EcosystemSection({
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <span className="dial-etched">{copy.eyebrow}</span>
-        <h2 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
+        <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
           {copy.title}
-        </h2>
-        <p className="max-w-2xl text-sm text-[var(--dial-muted)] leading-relaxed">
+        </h1>
+        <p className="max-w-3xl text-sm text-[var(--dial-muted)] leading-relaxed">
           {copy.subtitle}
         </p>
       </div>
@@ -42,42 +42,54 @@ export function EcosystemSection({
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>{copy.npmTitle}</CardTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              <CardTitle>{copy.shadcnTitle}</CardTitle>
+              <Badge variant="success" dot>
+                {lang === "vi" ? "CHẠY THẬT 100%" : "LIVE NOW"}
+              </Badge>
+            </div>
             <CardDescription>
               {lang === "vi"
-                ? "Cài đặt một lệnh duy nhất kèm CSS token đã biên dịch sẵn."
-                : "Single-command install with pre-compiled Tailwind v4 hardware styles."}
+                ? "Cài thẳng vào mọi dự án React 19 + Tailwind v4 với đầy đủ full-URL registryDependencies và alias @/."
+                : "Install directly into any React 19 + Tailwind v4 app with full-URL registryDependencies and standard @/ aliases."}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <CodeBlock
               language="bash"
-              code={`npm install dial-ui
+              code={`npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/dial-provider.json
+npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
+npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/field-recorder.json
 
-# In your root entry:
-import "dial-ui/styles.css";
-import { DialProvider, RotaryKnob, VuMeter } from "dial-ui";`}
+# In your global CSS:
+@import "./styles/dial/index.css";`}
             />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>{copy.cliTitle}</CardTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              <CardTitle>{copy.cliTitle}</CardTitle>
+              <Badge variant="outline">
+                {lang === "vi" ? "GITHUB / TARBALL" : "GITHUB / TARBALL"}
+              </Badge>
+            </div>
             <CardDescription>
               {lang === "vi"
-                ? "Chép thẳng mã nguồn về dự án qua @dial-ui/cli hoặc shadcn CLI."
-                : "Copy source directly into your repo with automatic dependency resolution."}
+                ? "Gói @trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.2.0) hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org). CLI đóng gói sẵn toàn bộ 102 mục & 8 skills trong dist/assets/."
+                : "@trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.2.0) currently ship via GitHub / local tarball (not yet published on npmjs.org). CLI bundles all 102 registry items & 8 skills inside dist/assets/."}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <CodeBlock
               language="bash"
-              code={`npx @dial-ui/cli init
-npx @dial-ui/cli add rotary-knob toggle-guard-switch oscilloscope-canvas
+              code={`git clone https://github.com/trungtien-org/dial-ui.git
+cd dial-ui && npm ci && npm run build
 
-# Or directly with shadcn CLI:
-npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json`}
+# Run standalone from any directory (e.g. /tmp):
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add rotary-knob field-recorder oscilloscope-canvas`}
             />
           </CardContent>
         </Card>
@@ -87,8 +99,8 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
             <CardTitle>{copy.mcpTitle}</CardTitle>
             <CardDescription>
               {lang === "vi"
-                ? "7 công cụ MCP & 3 tài nguyên JSON-RPC 2.0 không cần thư viện ngoài."
-                : "7 MCP tools & 3 JSON-RPC 2.0 resources with zero external runtime dependencies."}
+                ? "7 công cụ MCP & 3 tài nguyên JSON-RPC 2.0 không cần thư viện ngoài, chạy độc lập từ mọi thư mục nhờ tài nguyên đóng gói sẵn."
+                : "7 MCP tools & 3 JSON-RPC 2.0 resources with zero external runtime dependencies — runs standalone from any directory using bundled offline assets."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -97,8 +109,8 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
               code={`{
   "mcpServers": {
     "dial-ui": {
-      "command": "npx",
-      "args": ["-y", "@dial-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/dial-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }`}
@@ -111,8 +123,8 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
             <CardTitle>{copy.skillsTitle}</CardTitle>
             <CardDescription>
               {lang === "vi"
-                ? "Cài toàn bộ 8 kỹ năng bằng: npx @dial-ui/cli skill add all"
-                : "Install all 8 skills via: npx @dial-ui/cli skill add all"}
+                ? "Cài toàn bộ 8 kỹ năng bằng: node packages/cli/dist/index.js skill add all"
+                : "Install all 8 skills via: node packages/cli/dist/index.js skill add all"}
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2 sm:grid-cols-2">

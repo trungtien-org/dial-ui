@@ -8,13 +8,14 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "dial-provider"
+    "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
   ],
   "files": [
     {
       "path": "dial-ui/components/collapsible.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"collapsible\"\n * type=\"ui\"\n * title=\"Collapsible\"\n * description=\"Instrument inspection hatch built on @base-ui/react.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { cn } from \"../lib/cn\";\n\nexport const Collapsible = BaseCollapsible.Root;\nexport const CollapsibleTrigger = BaseCollapsible.Trigger;\n\nexport const CollapsibleContent = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>\n>(({ className, ...props }, ref) => (\n  <BaseCollapsible.Panel ref={ref} className={cn(\"pt-2\", className)} {...props} />\n));\nCollapsibleContent.displayName = \"CollapsibleContent\";\n"
+      "target": "src/components/ui/dial/collapsible.tsx",
+      "content": "/**\n * @registry\n * name=\"collapsible\"\n * type=\"ui\"\n * title=\"Collapsible\"\n * description=\"Instrument inspection hatch built on @base-ui/react.\"\n * dependencies=\"@base-ui/react\"\n */\n\nimport * as React from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { cn } from \"@/lib/dial/cn\";\n\nexport const Collapsible = BaseCollapsible.Root;\nexport const CollapsibleTrigger = BaseCollapsible.Trigger;\n\nexport const CollapsibleContent = React.forwardRef<\n  HTMLDivElement,\n  React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>\n>(({ className, ...props }, ref) => (\n  <BaseCollapsible.Panel ref={ref} className={cn(\"pt-2\", className)} {...props} />\n));\nCollapsibleContent.displayName = \"CollapsibleContent\";\n"
     }
   ]
 }

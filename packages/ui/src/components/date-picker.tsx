@@ -59,41 +59,39 @@ export function DatePicker({
 
   return (
     <div ref={ref} className={cn("relative inline-block w-full max-w-[260px]", className)}>
-      <button
-        type="button"
-        onClick={() => {
-          playSound("click");
-          setOpen((v) => !v);
-        }}
-        className="dial-recessed dial-focus-ring flex h-9 w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-xs font-medium text-[var(--dial-fg)]"
-      >
-        <span className="flex items-center gap-2 truncate">
-          <CalendarIcon size={14} className="text-[var(--dial-accent)]" />
+      <div className="dial-recessed flex h-9 w-full items-center justify-between gap-1 px-1">
+        <button
+          type="button"
+          onClick={() => {
+            playSound("click");
+            setOpen((v) => !v);
+          }}
+          className="dial-focus-ring flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 px-2 text-left text-xs font-medium text-[var(--dial-fg)]"
+        >
+          <CalendarIcon size={14} className="shrink-0 text-[var(--dial-accent)]" />
           <span
             className={cn(
-              "dial-tabular font-[family-name:var(--dial-font-mono)]",
+              "dial-tabular truncate font-[family-name:var(--dial-font-mono)]",
               !selected && "text-[var(--dial-muted)]",
             )}
           >
             {selected ? formatDate(selected, locale) : placeholder}
           </span>
-        </span>
+        </button>
         {selected && (
-          <span
-            role="button"
-            tabIndex={-1}
+          <button
+            type="button"
             aria-label="Clear date"
-            onClick={(e) => {
-              e.stopPropagation();
+            onClick={() => {
               playSound("click");
               update(null);
             }}
-            className="rounded p-0.5 text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+            className="dial-focus-ring inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
           >
             <CloseIcon size={12} />
-          </span>
+          </button>
         )}
-      </button>
+      </div>
 
       {open && (
         <div className="absolute left-0 top-[calc(100%+6px)] z-50 flex flex-col gap-1.5">

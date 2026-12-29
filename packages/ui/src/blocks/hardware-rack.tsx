@@ -94,10 +94,10 @@ export function HardwareRack({
             <SlottedScrew />
           ) : theme === "field" ? (
             <span aria-hidden="true" className="inline-flex items-center gap-1">
-              <span className="h-2 w-2 rounded-full bg-[#2e86ff]" />
-              <span className="h-2 w-2 rounded-full bg-[#e5a93b]" />
-              <span className="h-2 w-2 rounded-full bg-[#9ca3af]" />
-              <span className="h-2 w-2 rounded-full bg-[#ff5c28]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--dial-accent-2)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--dial-accent-3)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--dial-accent-4)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--dial-accent)]" />
             </span>
           ) : theme === "avionics" ? (
             <span
@@ -109,7 +109,7 @@ export function HardwareRack({
           ) : theme === "oscilloscope" ? (
             <span
               aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[#39ff88] shadow-[0_0_8px_#39ff88]"
+              className="h-2 w-2 rounded-full bg-[var(--dial-screen-fg)] shadow-[0_0_8px_var(--dial-screen-fg)]"
             />
           ) : (
             <span
@@ -122,14 +122,14 @@ export function HardwareRack({
             <span
               className={cn(
                 "font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.1em] uppercase",
-                theme === "oscilloscope" ? "text-[#39ff88]" : "text-[var(--dial-fg)]",
+                theme === "oscilloscope" ? "text-[var(--dial-screen-fg)]" : "text-[var(--dial-fg)]",
               )}
             >
               {title}
             </span>
           )}
           {modelCode && (
-            <span className="dial-badge rounded bg-[var(--dial-surface)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold text-[var(--dial-muted)] border border-[var(--dial-border)]">
+            <span className="dial-badge whitespace-nowrap rounded bg-[var(--dial-surface)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)] border border-[var(--dial-border)]">
               {modelCode}
             </span>
           )}
@@ -137,7 +137,7 @@ export function HardwareRack({
 
         <div className="flex items-center gap-2.5">
           {status && (
-            <span className="inline-flex items-center gap-1.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold tracking-wider text-[var(--dial-success)] uppercase">
+            <span className="inline-flex items-center gap-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-wider text-[var(--dial-success)] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--dial-success)] shadow-[0_0_6px_var(--dial-success)]" />
               {status}
             </span>
@@ -160,25 +160,25 @@ export function HardwareRack({
       {theme === "eurorack" ? (
         <div className="dial-brushed-metal flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)] px-4 py-1.5">
           <SlottedScrew />
-          <span className="font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold tracking-[0.16em] text-[var(--dial-muted)] uppercase">
+          <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.16em] text-[var(--dial-muted)] uppercase">
             3U EURORACK · ±12V ANALOG BUS · 84HP
           </span>
           <SlottedScrew />
         </div>
       ) : theme === "avionics" ? (
-        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)] px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold tracking-[0.16em] text-[var(--dial-accent)] uppercase">
+        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)] px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.16em] text-[var(--dial-accent)] uppercase">
           <span>SYS:NOMINAL</span>
           <span>MIL-STD-1553B</span>
           <span>NVIS-A</span>
         </div>
       ) : theme === "oscilloscope" ? (
-        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-screen-bg)]/70 px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold tracking-[0.14em] text-[#39ff88]/85 uppercase">
+        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-screen-bg)]/80 px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.14em] text-[var(--dial-screen-fg)]/85 uppercase">
           <span>P31 PHOSPHOR</span>
           <span>10×8 DIV GRATICULE</span>
           <span>CAL 1kHz 0.5V</span>
         </div>
       ) : theme === "field" ? (
-        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)]/50 px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold tracking-[0.16em] text-[var(--dial-muted)] uppercase">
+        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)]/50 px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.16em] text-[var(--dial-muted)] uppercase">
           <span>CNC 6061-T6</span>
           <span>OLED FLUSH</span>
           <span>24-BIT / 96kHz</span>
@@ -211,7 +211,7 @@ export function RackModule({ name, hp, className, children, ...props }: RackModu
         <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.1em] text-[var(--dial-fg)] uppercase">
           {name}
         </span>
-        {hp && <span className="dial-etched text-[10px]">{hp}</span>}
+        {hp && <span className="dial-etched text-[11px]">{hp}</span>}
       </div>
       {children}
     </div>

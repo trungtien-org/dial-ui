@@ -3,6 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
+      "@trungtien-org/dial-ui": ["../../packages/ui/src/index.ts"],
+      "@trungtien-org/dial-ui/icons": ["../../packages/ui/src/icons/index.ts"],
       "dial-ui": ["../../packages/ui/src/index.ts"],
       "dial-ui/icons": ["../../packages/ui/src/icons/index.ts"]
     }

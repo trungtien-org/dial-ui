@@ -18,11 +18,11 @@ export interface LedIndicatorProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 const COLOR_STYLES: Record<NonNullable<LedIndicatorProps["color"]>, string> = {
-  green: "bg-[#22e58b] shadow-[0_0_10px_#22e58b]",
-  amber: "bg-[#ffb020] shadow-[0_0_10px_#ffb020]",
-  red: "bg-[#ff4545] shadow-[0_0_10px_#ff4545]",
-  cyan: "bg-[#22d3ee] shadow-[0_0_10px_#22d3ee]",
-  blue: "bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]",
+  green: "bg-[var(--dial-success)] shadow-[0_0_10px_var(--dial-success)]",
+  amber: "bg-[var(--dial-warning)] shadow-[0_0_10px_var(--dial-warning)]",
+  red: "bg-[var(--dial-danger)] shadow-[0_0_10px_var(--dial-danger)]",
+  cyan: "bg-[var(--dial-info)] shadow-[0_0_10px_var(--dial-info)]",
+  blue: "bg-[var(--dial-accent-2)] shadow-[0_0_10px_var(--dial-accent-2)]",
   accent: "bg-[var(--dial-accent)] shadow-[0_0_10px_var(--dial-accent)]",
 };
 
@@ -43,7 +43,7 @@ export function LedIndicator({
         <span
           aria-hidden="true"
           className={cn(
-            "block rounded-full transition-all",
+            "block rounded-full transition-[background-color,box-shadow,opacity]",
             dotSize,
             on ? COLOR_STYLES[color] : "bg-[var(--dial-border-strong)]/40",
             on && pulse && "animate-pulse",

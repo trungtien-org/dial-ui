@@ -49,7 +49,7 @@ export function PalettePicker({
       <div className="flex items-center justify-between gap-2">
         <span className="dial-etched">CHASSIS FINISH MATRIX</span>
         {active && (
-          <span className="dial-screen px-2 py-0.5 text-[10px]">
+          <span className="dial-screen px-2 py-0.5 text-[11px]">
             {active.code} · {active.accent}
           </span>
         )}

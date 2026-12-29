@@ -54,7 +54,7 @@ export const TabsTrigger = React.forwardRef<
   <BaseTabs.Tab
     ref={ref}
     className={cn(
-      "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-radius-sm)] px-3 py-1.5 text-xs font-semibold tracking-wide text-[var(--dial-muted)] transition-all select-none",
+      "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-radius-sm)] px-3 py-1.5 text-xs font-semibold tracking-wide text-[var(--dial-muted)] transition-[transform,opacity,background-color,border-color,color,box-shadow] select-none",
       "hover:text-[var(--dial-fg)]",
       "data-[selected]:bg-[var(--dial-surface-elevated)] data-[selected]:text-[var(--dial-fg)] data-[selected]:shadow-[var(--dial-shadow)] data-[selected]:border data-[selected]:border-[var(--dial-border-strong)]",
       "dial-focus-ring",
@@ -69,6 +69,6 @@ export const TabsContent = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>
 >(({ className, ...props }, ref) => (
-  <BaseTabs.Panel ref={ref} className={cn("outline-none", className)} {...props} />
+  <BaseTabs.Panel ref={ref} className={cn("focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]", className)} {...props} />
 ));
 TabsContent.displayName = "TabsContent";

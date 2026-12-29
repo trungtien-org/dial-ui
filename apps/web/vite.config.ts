@@ -12,6 +12,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      "@trungtien-org/dial-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
+      "@trungtien-org/dial-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
       "dial-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
       "dial-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
     },

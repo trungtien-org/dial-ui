@@ -55,7 +55,7 @@ export function WeatherInstrument({
                 setIdx(i);
               }}
               className={cn(
-                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold uppercase",
+                "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase",
                 i === idx
                   ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                   : "text-[var(--dial-muted)]",
@@ -71,11 +71,11 @@ export function WeatherInstrument({
         <>
           <div className="dial-screen flex items-center justify-between gap-4 px-4 py-3">
             <div>
-              <div className="text-[10px] tracking-[0.12em] opacity-70">{st.city}</div>
+              <div className="text-[11px] tracking-[0.12em] opacity-70">{st.city}</div>
               <div className="dial-tabular text-3xl font-bold text-[var(--dial-screen-accent)]">
                 {st.tempC.toFixed(1)}°C
               </div>
-              <div className="mt-0.5 flex items-center gap-1.5 text-[10px] opacity-80">
+              <div className="mt-0.5 flex items-center gap-1.5 text-[11px] opacity-80">
                 <CloudIcon size={12} /> {st.condition}
               </div>
             </div>
@@ -93,7 +93,7 @@ export function WeatherInstrument({
 
           <div className="grid grid-cols-3 gap-2 text-xs">
             <div className="dial-recessed flex flex-col gap-0.5 p-2">
-              <span className="dial-etched flex items-center gap-1 text-[9px]">
+              <span className="dial-etched flex items-center gap-1 text-[11px]">
                 <ThermometerIcon size={10} /> BARO
               </span>
               <span className="dial-tabular font-[family-name:var(--dial-font-mono)] font-bold">
@@ -101,7 +101,7 @@ export function WeatherInstrument({
               </span>
             </div>
             <div className="dial-recessed flex flex-col gap-0.5 p-2">
-              <span className="dial-etched flex items-center gap-1 text-[9px]">
+              <span className="dial-etched flex items-center gap-1 text-[11px]">
                 <WindIcon size={10} /> WIND
               </span>
               <span className="dial-tabular font-[family-name:var(--dial-font-mono)] font-bold">
@@ -109,7 +109,7 @@ export function WeatherInstrument({
               </span>
             </div>
             <div className="dial-recessed flex flex-col gap-0.5 p-2">
-              <span className="dial-etched flex items-center gap-1 text-[9px]">
+              <span className="dial-etched flex items-center gap-1 text-[11px]">
                 <CompassIcon size={10} /> HDG
               </span>
               <span className="dial-tabular font-[family-name:var(--dial-font-mono)] font-bold">

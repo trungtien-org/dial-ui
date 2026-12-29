@@ -75,10 +75,10 @@ export function AnnouncementBar({
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <span
-          className="inline-flex items-center gap-1.5 rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.08em] uppercase text-white"
+          className="inline-flex items-center gap-1.5 rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.08em] uppercase text-white"
           style={{ backgroundColor: toneVar }}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-white/90" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--dial-screen-fg)]/90" />
           {badge}
         </span>
         <span className="text-[var(--dial-fg)]">{message}</span>

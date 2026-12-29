@@ -50,13 +50,13 @@ export function CodeBlock({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium opacity-80 transition hover:bg-white/10 hover:opacity-100"
+          className="inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium opacity-80 transition hover:bg-[var(--dial-screen-fg)]/10 hover:opacity-100"
         >
           {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
           <span>{copied ? "COPIED" : "COPY"}</span>
         </button>
       </div>
-      <pre className="dial-scrollbar overflow-x-auto p-4 text-xs leading-relaxed">
+      <pre className="dial-scrollbar overflow-x-auto whitespace-pre-wrap break-words p-4 text-xs leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>

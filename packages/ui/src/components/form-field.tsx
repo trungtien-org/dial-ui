@@ -41,7 +41,7 @@ export function FormField({
           {required && <span className="ml-0.5 text-[var(--dial-accent)]">*</span>}
         </Label>
         {error && (
-          <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-danger)] uppercase">
+          <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-danger)] uppercase">
             FAULT
           </span>
         )}
@@ -79,7 +79,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           type="search"
           value={value}
           onChange={onChange}
-          className="w-full bg-transparent text-sm text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+          className="w-full bg-transparent text-sm text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]"
           {...props}
         />
         {hasValue && onClear && (
@@ -149,7 +149,7 @@ export function NumberStepper({
       </button>
       <div className="dial-tabular flex min-w-[68px] items-center justify-center gap-1 px-2 font-[family-name:var(--dial-font-mono)] text-xs font-bold text-[var(--dial-fg)]">
         <span>{current}</span>
-        {unit && <span className="text-[10px] text-[var(--dial-muted)]">{unit}</span>}
+        {unit && <span className="text-[11px] text-[var(--dial-muted)]">{unit}</span>}
       </div>
       <button
         type="button"

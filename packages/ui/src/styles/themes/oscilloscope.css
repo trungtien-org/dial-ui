@@ -8,28 +8,29 @@
 [data-dial-theme="oscilloscope"],
 [data-dial-theme="oscilloscope"][data-dial-mode="light"] {
   --dial-font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
-  --dial-font-body: "Inter", "IBM Plex Sans", system-ui, sans-serif;
+  --dial-font-body: "IBM Plex Sans", "Inter", system-ui, sans-serif;
   --dial-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 
-  --dial-bg: #d7e6dd;
-  --dial-surface: #e9f3ed;
-  --dial-surface-elevated: #f5fbf7;
-  --dial-recessed: #c2d9cc;
+  /* Daylight Tektronix Lab Bench chassis with dark P31 CRT glass screens */
+  --dial-bg: #dce3e0;
+  --dial-surface: #eef2f0;
+  --dial-surface-elevated: #f8fbf9;
+  --dial-recessed: #cad4cf;
   --dial-screen-bg: #03110a;
   --dial-screen-fg: #39ff88;
   --dial-screen-accent: #38bdf8;
-  --dial-fg: #092419;
-  --dial-muted: #355d4c;
-  --dial-border: #87b59c;
-  --dial-border-strong: #467f62;
+  --dial-fg: #0b2218;
+  --dial-muted: #355447;
+  --dial-border: #96ada2;
+  --dial-border-strong: #4d7060;
 
-  --dial-accent: #098a52;
+  --dial-accent: #067343;
   --dial-accent-fg: #ffffff;
-  --dial-accent-2: #0c7ea8;
-  --dial-accent-3: #c27d08;
+  --dial-accent-2: #0a6e94;
+  --dial-accent-3: #a86b04;
   --dial-accent-4: #b83333;
 
-  --dial-success: #098a52;
+  --dial-success: #067343;
   --dial-warning: #c27d08;
   --dial-danger: #c42b2b;
   --dial-info: #0c7ea8;
@@ -60,43 +61,43 @@
 
   /* Panel: Curved CRT Glass Bezel + Embedded Lab Graticule */
   --dial-panel-radius: 16px;
-  --dial-panel-border-width: 1.5px;
-  --dial-panel-border-color: #6ea387;
+  --dial-panel-border-width: 1px;
+  --dial-panel-border-color: #7e9b8d;
   --dial-panel-bg-image:
-    radial-gradient(ellipse at 50% 45%, rgba(57, 255, 136, 0.08) 0%, transparent 72%),
-    linear-gradient(to right, rgba(9, 138, 82, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 138, 82, 0.085) 1px, transparent 1px);
+    radial-gradient(ellipse at 50% 45%, rgba(6, 115, 67, 0.05) 0%, transparent 72%),
+    linear-gradient(to right, rgba(6, 115, 67, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 115, 67, 0.07) 1px, transparent 1px);
   --dial-panel-bg-position: 0 0, 0 0, 0 0;
   --dial-panel-bg-size: 100% 100%, 28px 28px, 28px 28px;
   --dial-panel-bg-repeat: no-repeat, repeat, repeat;
   --dial-panel-shadow:
-    inset 0 0 18px rgba(9, 138, 82, 0.08),
+    inset 0 0 18px rgba(6, 115, 67, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     0 4px 12px rgba(9, 36, 25, 0.1);
   --dial-panel-elevated-shadow:
-    inset 0 0 22px rgba(9, 138, 82, 0.1),
+    inset 0 0 22px rgba(6, 115, 67, 0.08),
     0 16px 36px rgba(9, 36, 25, 0.18);
   --dial-card-clip: none;
 
   /* Curved Lab Instrument Channel Keys */
   --dial-btn-radius: 10px;
   --dial-btn-clip: none;
-  --dial-btn-border-width: 1.5px;
+  --dial-btn-border-width: 1px;
   --dial-btn-text-transform: none;
   --dial-btn-letter-spacing: 0.02em;
   --dial-btn-bg-image: none;
   --dial-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px rgba(9, 36, 25, 0.12);
-  --dial-btn-primary-shadow: 0 0 14px rgba(9, 138, 82, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  --dial-btn-hardware-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2.5px 0 #467f62;
+  --dial-btn-primary-shadow: 0 0 14px rgba(6, 115, 67, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --dial-btn-hardware-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 0 #4d7060;
 
   /* Luminous CRT Callout Badges & Curved Phosphor Screen */
   --dial-badge-radius: 10px;
   --dial-badge-clip: none;
-  --dial-badge-border-width: 1.5px;
+  --dial-badge-border-width: 1px;
   --dial-badge-text-shadow: none;
   --dial-badge-warning-bg-image: none;
   --dial-input-radius: 10px;
-  --dial-input-border-width: 1.5px;
+  --dial-input-border-width: 1px;
   --dial-recessed-radius: 10px;
   --dial-screen-radius: 12px;
   --dial-screen-border: #2c7a54;
@@ -178,7 +179,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
   --dial-btn-hardware-shadow:
     inset 0 0 14px rgba(57, 255, 136, 0.12),
-    0 2.5px 0 #0e3824,
+    0 2px 0 #0e3824,
     0 0 14px rgba(57, 255, 136, 0.2);
 
   --dial-badge-text-shadow: 0 0 8px rgba(57, 255, 136, 0.55);

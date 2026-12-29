@@ -83,16 +83,17 @@ export function FileDropzone({
 
   return (
     <div className={cn("flex flex-col gap-3", className)} {...props}>
-      <div
-        role="button"
-        tabIndex={0}
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        accept={accept}
+        onChange={(e) => ingest(e.target.files)}
+        className="hidden"
+      />
+      <button
+        type="button"
         onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -104,20 +105,12 @@ export function FileDropzone({
           ingest(e.dataTransfer.files);
         }}
         className={cn(
-          "dial-recessed dial-focus-ring flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-5 py-6 text-center transition",
+          "dial-recessed dial-focus-ring flex w-full cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-5 py-6 text-center transition-colors",
           dragging
             ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)]"
             : "border-[var(--dial-border-strong)] hover:border-[var(--dial-accent)]",
         )}
       >
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          accept={accept}
-          onChange={(e) => ingest(e.target.files)}
-          className="hidden"
-        />
         <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--dial-border-strong)] bg-[var(--dial-surface)] text-[var(--dial-accent)] shadow-[var(--dial-shadow)]">
           <UploadIcon size={18} />
         </span>
@@ -125,7 +118,7 @@ export function FileDropzone({
           {label}
         </div>
         <div className="text-[11px] text-[var(--dial-muted)]">{hint}</div>
-      </div>
+      </button>
 
       {error && (
         <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-danger)]">
@@ -144,7 +137,7 @@ export function FileDropzone({
                 <FileCodeIcon size={15} className="text-[var(--dial-accent)]" />
                 <div className="min-w-0">
                   <div className="truncate font-semibold text-[var(--dial-fg)]">{item.name}</div>
-                  <div className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+                  <div className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
                     {formatBytes(item.sizeBytes)} · {item.progress}% LOADED
                   </div>
                 </div>

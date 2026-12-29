@@ -84,7 +84,7 @@ export function DialPad({
       </div>
 
       <div className="dial-screen flex items-baseline justify-between px-3.5 py-2.5">
-        <span className="text-[10px] uppercase opacity-60">ENTRY</span>
+        <span className="text-[11px] uppercase opacity-60">ENTRY</span>
         <span className="text-xl font-bold tracking-wider dial-tabular">
           {value}
           <span className="ml-1.5 text-xs font-normal opacity-65">{unit}</span>
@@ -97,7 +97,7 @@ export function DialPad({
             item.tone === "accent"
               ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] border-[var(--dial-accent)]"
               : item.tone === "warn"
-                ? "bg-[var(--dial-accent-2)] text-[#181715] border-[var(--dial-accent-2)]"
+                ? "bg-[var(--dial-accent-2)] text-[var(--dial-fg)] border-[var(--dial-accent-2)]"
                 : item.tone === "muted"
                   ? "bg-[var(--dial-recessed)] text-[var(--dial-fg)] border-[var(--dial-border-strong)]"
                   : "bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] border-[var(--dial-border-strong)]";

@@ -137,10 +137,10 @@ export function FiveErasShowcase({
           {/* Perforated Braun Speaker Dot Grille */}
           <div className="flex items-center justify-between border-b border-[#cbc4b6] bg-[#f4f1e8] px-3.5 py-2.5">
             <div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.14em] text-[#1b1a17] uppercase">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[#1b1a17] uppercase">
                 01 · RAMS
               </div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold text-[#e84e1b]">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[#e84e1b]">
                 SK-4 / ET-66 · 1962
               </div>
             </div>
@@ -168,9 +168,9 @@ export function FiveErasShowcase({
             <div className="flex flex-col gap-2.5 rounded-[12px] border border-[#c7c0b2] bg-[#f8f6f0] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
               {/* Warm smoked-acrylic tuner strip */}
               <div className="flex items-center justify-between rounded-[7px] bg-[#1f1e1b] px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-xs text-[#f4efe4]">
-                <span className="text-[9px] tracking-widest text-[#a69f92]">FM</span>
+                <span className="text-[11px] tracking-widest text-[#a69f92]">FM</span>
                 <span className="dial-tabular font-bold tracking-wider text-[#f4efe4]">
-                  {ramsKey} <span className="text-[9px] text-[#e84e1b]">MHz</span>
+                  {ramsKey} <span className="text-[11px] text-[#e84e1b]">MHz</span>
                 </span>
               </div>
 
@@ -184,7 +184,7 @@ export function FiveErasShowcase({
                       playSound("click");
                       setRamsKey(btn.val);
                     }}
-                    className="dial-tactile flex h-7 w-full cursor-pointer items-center justify-center rounded-full border font-[family-name:var(--dial-font-mono)] text-[10px] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_0_rgba(27,26,23,0.28)]"
+                    className="dial-tactile flex h-7 w-full cursor-pointer items-center justify-center rounded-full border font-[family-name:var(--dial-font-mono)] text-[11px] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_0_rgba(27,26,23,0.28)]"
                     style={{
                       backgroundColor: btn.bg,
                       color: btn.fg,
@@ -228,10 +228,10 @@ export function FiveErasShowcase({
           {/* Laser-etched CNC Header */}
           <div className="flex items-center justify-between border-b border-[#c5cad2] bg-[#f5f6f7] px-3 py-2">
             <div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.14em] text-[#111317] uppercase">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[#111317] uppercase">
                 02 · FIELD
               </div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold text-[#2e86ff]">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[#2e86ff]">
                 OP-1 FIELD · CNC
               </div>
             </div>
@@ -260,7 +260,7 @@ export function FiveErasShowcase({
             <div className="flex flex-col gap-2.5 rounded-[4px] border border-[#c3c9d1] bg-[#f6f7f9] p-2">
               {/* True-black #070709 recessed OLED */}
               <div className="flex flex-col gap-1.5 rounded-[3px] border border-[#1d2129] bg-[#070709] p-2.5 font-[family-name:var(--dial-font-mono)] text-white shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)]">
-                <div className="flex items-center justify-between text-[9px] tracking-widest text-white/60">
+                <div className="flex items-center justify-between text-[11px] tracking-widest text-white/60">
                   <span>TAPE 01</span>
                   <span className="text-[#ff5c28]">● REC 124</span>
                 </div>
@@ -306,7 +306,7 @@ export function FiveErasShowcase({
                         style={{ backgroundColor: enc.color }}
                       />
                     </span>
-                    <span className="font-[family-name:var(--dial-font-mono)] text-[8px] font-bold text-[#5b626e]">
+                    <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#5b626e]">
                       {fieldEncoder[i]}
                     </span>
                   </button>
@@ -351,10 +351,10 @@ export function FiveErasShowcase({
           {/* Top 3U Mounting Rail */}
           <div className="flex items-center justify-between border-b border-[#3a4154] bg-[#12151c] px-6 py-2">
             <div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.14em] text-[#eef2f8] uppercase">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[#eef2f8] uppercase">
                 03 · EURORACK
               </div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold text-[#f59e0b]">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[#f59e0b]">
                 3U-RACK 84HP · ±12V
               </div>
             </div>
@@ -375,7 +375,7 @@ export function FiveErasShowcase({
             <div className="relative flex flex-col gap-2 rounded-[2px] border border-[#3e465a] bg-[#14171f]/90 p-2.5">
               <div className="flex items-center justify-between gap-2">
                 <RotaryKnob size="sm" defaultValue={68} detents={9} label="VCO" color="accent" />
-                <div className="flex flex-col items-end gap-1.5 font-[family-name:var(--dial-font-mono)] text-[9px]">
+                <div className="flex flex-col items-end gap-1.5 font-[family-name:var(--dial-font-mono)] text-[11px]">
                   <span className="inline-flex items-center gap-1.5 text-[#f59e0b]">
                     GATE
                     <span className="h-2 w-2 rounded-full bg-[#f59e0b] shadow-[0_0_8px_#f59e0b]" />
@@ -406,7 +406,7 @@ export function FiveErasShowcase({
                     <span className="flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#94a0b8] bg-[#1e2330] shadow-inner">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#05070b]" />
                     </span>
-                    <span className="font-[family-name:var(--dial-font-mono)] text-[8px] font-bold text-[#8a96ab]">
+                    <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#8a96ab]">
                       {j}
                     </span>
                   </div>
@@ -473,14 +473,14 @@ export function FiveErasShowcase({
 
           <div className="flex items-center justify-between border-b border-[#20364a] bg-[#0e1722] px-3.5 py-2">
             <div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.14em] text-[#e2f2f0] uppercase">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[#e2f2f0] uppercase">
                 04 · AVIONICS
               </div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[9px] font-bold text-[#18e07a]">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#18e07a]">
                 MFD-900 HUD · NVIS
               </div>
             </div>
-            <span className="border border-[#ffb020]/60 bg-[#ffb020]/15 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold text-[#ffb020]">
+            <span className="border border-[#ffb020]/60 bg-[#ffb020]/15 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#ffb020]">
               {avionicsArmed ? "ARMED" : "SAFE"}
             </span>
           </div>
@@ -521,12 +521,12 @@ export function FiveErasShowcase({
                     playSound(avionicsArmed ? "guard-close" : "guard-open");
                     setAvionicsArmed((v) => !v);
                   }}
-                  className="dial-tactile flex flex-1 cursor-pointer items-center justify-between border border-[#ff3b30]/70 bg-[#ff3b30]/20 px-2 py-1.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold tracking-wider text-[#ff736a] uppercase"
+                  className="dial-tactile flex flex-1 cursor-pointer items-center justify-between border border-[#ff3b30]/70 bg-[#ff3b30]/20 px-2 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-wider text-[#ff736a] uppercase"
                 >
                   <span>GUARD</span>
                   <span className="h-2.5 w-4 rounded-[1px] bg-[#ff3b30] shadow-[0_0_8px_#ff3b30]" />
                 </button>
-                <div className="flex items-center gap-1 border border-[#ffb020]/60 bg-[#ffb020]/15 px-2 py-1.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold text-[#ffb020]">
+                <div className="flex items-center gap-1 border border-[#ffb020]/60 bg-[#ffb020]/15 px-2 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#ffb020]">
                   <span>▲ CAUT</span>
                 </div>
               </div>
@@ -568,12 +568,12 @@ export function FiveErasShowcase({
           <div className="flex items-center justify-between border-b border-[#194f35] bg-[#061810] px-4 py-2.5">
             <div>
               <div
-                className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.12em] text-[#d9fce7] uppercase"
+                className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.12em] text-[#d9fce7] uppercase"
                 style={{ textShadow: "0 0 8px rgba(57,255,136,0.45)" }}
               >
                 05 · OSCILLOSCOPE
               </div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[9px] font-semibold text-[#39ff88]">
+              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[#39ff88]">
                 TEK-2465 CRT · P31
               </div>
             </div>
@@ -660,10 +660,10 @@ export function FiveErasShowcase({
                     </>
                   )}
                 </svg>
-                <span className="pointer-events-none absolute top-1 left-2 font-[family-name:var(--dial-font-mono)] text-[8px] font-bold text-[#39ff88]/85">
+                <span className="pointer-events-none absolute top-1 left-2 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#39ff88]/85">
                   CH1 2.0ms
                 </span>
-                <span className="pointer-events-none absolute top-1 right-2 font-[family-name:var(--dial-font-mono)] text-[8px] font-bold text-[#38bdf8]">
+                <span className="pointer-events-none absolute top-1 right-2 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[#38bdf8]">
                   TRIG
                 </span>
               </div>
@@ -678,7 +678,7 @@ export function FiveErasShowcase({
                       playSound("click");
                       setScopeMode(m);
                     }}
-                    className={`dial-tactile cursor-pointer rounded-[8px] border py-1 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold uppercase ${
+                    className={`dial-tactile cursor-pointer rounded-[8px] border py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase ${
                       scopeMode === m
                         ? "border-[#39ff88] bg-[#39ff88]/20 text-[#39ff88] shadow-[0_0_8px_rgba(57,255,136,0.3)]"
                         : "border-[#1a4b32] bg-[#071910] text-[#6cb08c]"

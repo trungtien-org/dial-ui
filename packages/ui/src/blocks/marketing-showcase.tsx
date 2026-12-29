@@ -42,7 +42,7 @@ export function MarketingShowcase({
               <div className="dial-tabular font-[family-name:var(--dial-font-mono)] text-base font-bold text-[var(--dial-fg)]">
                 {stat.v}
               </div>
-              <div className="dial-etched text-[9px]">{stat.k}</div>
+              <div className="dial-etched text-[11px]">{stat.k}</div>
             </div>
           ))}
         </div>

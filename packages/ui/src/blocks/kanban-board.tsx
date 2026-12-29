@@ -91,7 +91,7 @@ export function KanbanBoard({
               if (e.key === "Enter") addCard();
             }}
             placeholder="New work order..."
-            className="dial-recessed h-8 w-44 px-2.5 text-xs text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+            className="dial-recessed h-8 w-44 px-2.5 text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]"
           />
           <button
             type="button"
@@ -110,7 +110,7 @@ export function KanbanBoard({
             <div key={col.id} className="dial-recessed flex flex-col gap-2 p-2.5">
               <div className="flex items-center justify-between border-b border-[var(--dial-border)] pb-1.5">
                 <span className="dial-etched">{col.label}</span>
-                <span className="dial-tabular rounded bg-[var(--dial-surface)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)]">
+                <span className="dial-tabular rounded bg-[var(--dial-surface)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)]">
                   {items.length}
                 </span>
               </div>
@@ -122,7 +122,7 @@ export function KanbanBoard({
                     className="dial-panel flex flex-col gap-2 p-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-muted)]">
+                      <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-muted)]">
                         {card.code}
                       </span>
                       <span

@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "dial-ui",
+  "name": "@trungtien-org/dial-ui",
+  "version": "2.2.0",
   "homepage": "https://trungtien-org.github.io/dial-ui",
   "items": [
     {
@@ -14,37 +15,37 @@
         {
           "path": "dial-ui/styles/tokens.css",
           "type": "registry:file",
-          "target": "src/styles/tokens.css"
+          "target": "src/styles/dial/tokens.css"
         },
         {
           "path": "dial-ui/styles/themes/rams.css",
           "type": "registry:file",
-          "target": "src/styles/themes/rams.css"
+          "target": "src/styles/dial/themes/rams.css"
         },
         {
           "path": "dial-ui/styles/themes/field.css",
           "type": "registry:file",
-          "target": "src/styles/themes/field.css"
+          "target": "src/styles/dial/themes/field.css"
         },
         {
           "path": "dial-ui/styles/themes/eurorack.css",
           "type": "registry:file",
-          "target": "src/styles/themes/eurorack.css"
+          "target": "src/styles/dial/themes/eurorack.css"
         },
         {
           "path": "dial-ui/styles/themes/avionics.css",
           "type": "registry:file",
-          "target": "src/styles/themes/avionics.css"
+          "target": "src/styles/dial/themes/avionics.css"
         },
         {
           "path": "dial-ui/styles/themes/oscilloscope.css",
           "type": "registry:file",
-          "target": "src/styles/themes/oscilloscope.css"
+          "target": "src/styles/dial/themes/oscilloscope.css"
         },
         {
           "path": "dial-ui/styles/index.css",
           "type": "registry:file",
-          "target": "src/styles/index.css"
+          "target": "src/styles/dial/index.css"
         }
       ]
     },
@@ -52,34 +53,39 @@
       "name": "dial-provider",
       "type": "registry:ui",
       "title": "DialProvider, Physics & Web Audio Synth",
-      "description": "Context provider managing 5 hardware eras, light/dark modes, density, tactileFeel, reducedMotion, scoped preview stages (target='self'), catenary/spring physics, and zero-asset procedural Web Audio synthesis.",
+      "description": "Context provider managing 5 hardware eras, light/dark modes, density, tactileFeel, OS prefers-reduced-motion sync, scoped preview stages (target='self'), catenary/spring physics, and zero-asset procedural Web Audio synthesis.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-styles"
+        "https://trungtien-org.github.io/dial-ui/r/dial-styles.json"
       ],
       "files": [
         {
           "path": "dial-ui/lib/types.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "src/lib/dial/types.ts"
         },
         {
           "path": "dial-ui/lib/cn.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "src/lib/dial/cn.ts"
         },
         {
           "path": "dial-ui/lib/audio.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "src/lib/dial/audio.ts"
         },
         {
           "path": "dial-ui/lib/physics.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "src/lib/dial/physics.ts"
         },
         {
           "path": "dial-ui/provider/DialProvider.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/dial-provider.tsx"
         }
       ]
     },
@@ -93,11 +99,13 @@
       "files": [
         {
           "path": "dial-ui/icons/DialIcon.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/icons/DialIcon.tsx"
         },
         {
           "path": "dial-ui/icons/index.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/icons/index.ts"
         }
       ]
     },
@@ -110,13 +118,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/accordion.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/accordion.tsx"
         }
       ]
     },
@@ -130,14 +139,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "spinner"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/spinner.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/action-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/action-button.tsx"
         }
       ]
     },
@@ -150,12 +160,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/alert-dialog.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/alert-dialog.tsx"
         }
       ]
     },
@@ -168,12 +179,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/alert.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/alert.tsx"
         }
       ]
     },
@@ -187,12 +199,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/animated-number.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/animated-number.tsx"
         }
       ]
     },
@@ -206,13 +219,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/announcement-bar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/announcement-bar.tsx"
         }
       ]
     },
@@ -223,12 +237,13 @@
       "description": "Circular anodized bezel operator callsign avatar with optional online LED.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/avatar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/avatar.tsx"
         }
       ]
     },
@@ -241,12 +256,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/badge.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/badge.tsx"
         }
       ]
     },
@@ -260,13 +276,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/breadcrumb.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/breadcrumb.tsx"
         }
       ]
     },
@@ -279,12 +296,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/button.tsx"
         }
       ]
     },
@@ -298,13 +316,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/calendar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/calendar.tsx"
         }
       ]
     },
@@ -315,12 +334,13 @@
       "description": "Anodized hardware instrument panel with optional rack mounting screws and speaker-grille accent strip.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/card.tsx"
         }
       ]
     },
@@ -334,13 +354,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/carousel.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/carousel.tsx"
         }
       ]
     },
@@ -353,13 +374,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/checkbox.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/checkbox.tsx"
         }
       ]
     },
@@ -370,13 +392,14 @@
       "description": "Instrument screen code display with language tag and one-click copy.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/code-block.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/code-block.tsx"
         }
       ]
     },
@@ -389,12 +412,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/collapsible.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/collapsible.tsx"
         }
       ]
     },
@@ -408,13 +432,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/combobox.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/combobox.tsx"
         }
       ]
     },
@@ -428,14 +453,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "kbd"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/kbd.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/command-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/command-menu.tsx"
         }
       ]
     },
@@ -449,13 +475,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider",
-        "kbd"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/kbd.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/context-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/context-menu.tsx"
         }
       ]
     },
@@ -469,14 +496,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "calendar"
+        "https://trungtien-org.github.io/dial-ui/r/calendar.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/date-picker.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/date-picker.tsx"
         }
       ]
     },
@@ -489,13 +517,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/dialog.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/dialog.tsx"
         }
       ]
     },
@@ -509,13 +538,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/drawer.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/drawer.tsx"
         }
       ]
     },
@@ -528,12 +558,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/dropdown-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/dropdown-menu.tsx"
         }
       ]
     },
@@ -547,13 +578,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/file-dropzone.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/file-dropzone.tsx"
         }
       ]
     },
@@ -567,14 +599,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "label"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/label.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/form-field.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/form-field.tsx"
         }
       ]
     },
@@ -588,12 +621,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/hover-card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/hover-card.tsx"
         }
       ]
     },
@@ -607,12 +641,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/input-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/input-group.tsx"
         }
       ]
     },
@@ -623,12 +658,13 @@
       "description": "Recessed machined instrument text input with optional technical unit suffix (Hz, dB, ms, V).",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/input.tsx"
         }
       ]
     },
@@ -642,13 +678,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/json-inspector.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/json-inspector.tsx"
         }
       ]
     },
@@ -659,12 +696,13 @@
       "description": "Sculpted mechanical keycap shortcut indicator.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/kbd.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/kbd.tsx"
         }
       ]
     },
@@ -675,12 +713,13 @@
       "description": "Silkscreened faceplate label with optional hardware code legend.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/label.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/label.tsx"
         }
       ]
     },
@@ -694,13 +733,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/layout-primitives.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/layout-primitives.tsx"
         }
       ]
     },
@@ -714,12 +754,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/otp-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/otp-input.tsx"
         }
       ]
     },
@@ -733,13 +774,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/pagination.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/pagination.tsx"
         }
       ]
     },
@@ -752,12 +794,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/popover.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/popover.tsx"
         }
       ]
     },
@@ -770,12 +813,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/progress.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/progress.tsx"
         }
       ]
     },
@@ -788,12 +832,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/radio-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/radio-group.tsx"
         }
       ]
     },
@@ -807,13 +852,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/resizable.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/resizable.tsx"
         }
       ]
     },
@@ -826,12 +872,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/scroll-area.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/scroll-area.tsx"
         }
       ]
     },
@@ -845,13 +892,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/secret-field.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/secret-field.tsx"
         }
       ]
     },
@@ -864,13 +912,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/select.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/select.tsx"
         }
       ]
     },
@@ -883,12 +932,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/separator.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/separator.tsx"
         }
       ]
     },
@@ -901,13 +951,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/sheet.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/sheet.tsx"
         }
       ]
     },
@@ -918,12 +969,13 @@
       "description": "Calibrated anodized loading placeholder block.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/skeleton.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/skeleton.tsx"
         }
       ]
     },
@@ -936,12 +988,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/slider.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/slider.tsx"
         }
       ]
     },
@@ -952,12 +1005,13 @@
       "description": "Precision phase-ring radar sweep loading indicator.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/spinner.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/spinner.tsx"
         }
       ]
     },
@@ -970,12 +1024,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/switch.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/switch.tsx"
         }
       ]
     },
@@ -986,12 +1041,13 @@
       "description": "Precision telemetry & specification data table with tabular numeric columns.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/table.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/table.tsx"
         }
       ]
     },
@@ -1004,12 +1060,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/tabs.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/tabs.tsx"
         }
       ]
     },
@@ -1023,13 +1080,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/tag-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/tag-input.tsx"
         }
       ]
     },
@@ -1040,12 +1098,13 @@
       "description": "Recessed multi-line console and prompt input with crisp Vietnamese typography.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/textarea.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/textarea.tsx"
         }
       ]
     },
@@ -1056,13 +1115,14 @@
       "description": "Annunciator toast notification queue with tone LEDs and auto-dismiss.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/toast.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/toast.tsx"
         }
       ]
     },
@@ -1075,12 +1135,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/toggle-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/toggle-group.tsx"
         }
       ]
     },
@@ -1093,12 +1154,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/components/tooltip.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/tooltip.tsx"
         }
       ]
     },
@@ -1112,14 +1174,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "badge"
+        "https://trungtien-org.github.io/dial-ui/r/badge.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/ai-agent-card.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/ai-agent-card.tsx"
         }
       ]
     },
@@ -1130,12 +1193,13 @@
       "description": "Avionics cockpit backlit warning, caution, and nominal status annunciator matrix with Lamp Test button.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/annunciator-panel.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/annunciator-panel.tsx"
         }
       ]
     },
@@ -1149,13 +1213,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/app-shell.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/app-shell.tsx"
         }
       ]
     },
@@ -1169,13 +1234,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/audio-deck-player.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/audio-deck-player.tsx"
         }
       ]
     },
@@ -1189,14 +1255,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "otp-input"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/otp-input.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/auth-card.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/auth-card.tsx"
         }
       ]
     },
@@ -1210,13 +1277,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/control-center.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/control-center.tsx"
         }
       ]
     },
@@ -1230,12 +1298,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/data-flow.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/data-flow.tsx"
         }
       ]
     },
@@ -1249,15 +1318,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider",
-        "badge",
-        "pagination"
+        "https://trungtien-org.github.io/dial-ui/r/badge.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/pagination.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/data-table.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/data-table.tsx"
         }
       ]
     },
@@ -1265,15 +1335,16 @@
       "name": "detent-fader",
       "type": "registry:block",
       "title": "DetentFader",
-      "description": "Vertical or horizontal studio console fader with grooved metal cap, center detent snap, calibrated dB scale, and Web Audio detent feedback.",
+      "description": "Vertical studio console fader with era-adaptive machined cap, magnetic center detent snap, Shift+Arrow fine-tuning, Home/End/PageUp/PageDown, double-click reset, calibrated dB scale, and Web Audio detent feedback.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/detent-fader.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/detent-fader.tsx"
         }
       ]
     },
@@ -1284,12 +1355,13 @@
       "description": "Dieter Rams ET66-inspired color-coded convex precision numeric & frequency entry keypad.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/dial-pad.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/dial-pad.tsx"
         }
       ]
     },
@@ -1300,13 +1372,14 @@
       "description": "Teenage Engineering Field-inspired 4-encoder color-coded control strip paired with a flush deep OLED live parameter readout.",
       "dependencies": [],
       "registryDependencies": [
-        "rotary-knob",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/rotary-knob.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/encoder-bank.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/encoder-bank.tsx"
         }
       ]
     },
@@ -1320,12 +1393,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/execution-trace.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/execution-trace.tsx"
         }
       ]
     },
@@ -1339,13 +1413,35 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/export-panel.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/export-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-recorder",
+      "type": "registry:block",
+      "title": "FieldRecorder",
+      "description": "Portable motorized tape reel field recorder inspired by Teenage Engineering TP-7 & yeet/ui: spinning CNC aluminum platter, REC/PLAY/STOP/REW transport, 16-segment VU bar, input gain control, and playable Web Audio synth memo takes.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/blocks/field-recorder.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/field-recorder.tsx"
         }
       ]
     },
@@ -1359,13 +1455,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/floating-dock.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/floating-dock.tsx"
         }
       ]
     },
@@ -1379,13 +1476,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/focus-timer.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/focus-timer.tsx"
         }
       ]
     },
@@ -1399,13 +1497,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/full-chat.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/full-chat.tsx"
         }
       ]
     },
@@ -1419,13 +1518,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/hardware-404.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/hardware-404.tsx"
         }
       ]
     },
@@ -1439,12 +1539,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/hardware-chart.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/hardware-chart.tsx"
         }
       ]
     },
@@ -1455,12 +1556,13 @@
       "description": "Adaptive industrial instrument enclosure that morphs rails, screws, HUD brackets, perforated acoustic grilles, and CRT bezels across all 5 dial-ui eras.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/hardware-rack.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/hardware-rack.tsx"
         }
       ]
     },
@@ -1474,13 +1576,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/hardware-terminal.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/hardware-terminal.tsx"
         }
       ]
     },
@@ -1494,13 +1597,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/kanban-board.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/kanban-board.tsx"
         }
       ]
     },
@@ -1514,12 +1618,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/leaderboard.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/leaderboard.tsx"
         }
       ]
     },
@@ -1530,12 +1635,13 @@
       "description": "Recessed anodized bezel LED lamp with diffuse radial glow and optional pulse state.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/led-indicator.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/led-indicator.tsx"
         }
       ]
     },
@@ -1549,13 +1655,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/marketing-showcase.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/marketing-showcase.tsx"
         }
       ]
     },
@@ -1569,13 +1676,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/notification-center.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/notification-center.tsx"
         }
       ]
     },
@@ -1586,12 +1694,13 @@
       "description": "Tektronix-inspired HiDPI smooth vector CRT oscilloscope with 10×8 technical graticule, phosphor persistence glow, multiple waveforms, FM synthesis, Lissajous XY mode, and freeze toggle.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/oscilloscope-canvas.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/oscilloscope-canvas.tsx"
         }
       ]
     },
@@ -1605,13 +1714,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/palette-picker.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/palette-picker.tsx"
         }
       ]
     },
@@ -1622,12 +1732,13 @@
       "description": "Interactive Eurorack 3.5mm modular patch bay with catenary-curve gravity cables, animated CV signal pulses, click-or-drag patching, and Web Audio jack insertion acoustics.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/patch-cable-board.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/patch-cable-board.tsx"
         }
       ]
     },
@@ -1641,13 +1752,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/pricing-table.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/pricing-table.tsx"
         }
       ]
     },
@@ -1661,13 +1773,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/project-checklist.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/project-checklist.tsx"
         }
       ]
     },
@@ -1681,13 +1794,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/prompt-library.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/prompt-library.tsx"
         }
       ]
     },
@@ -1701,13 +1815,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/questionnaire.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/questionnaire.tsx"
         }
       ]
     },
@@ -1715,15 +1830,16 @@
       "name": "rotary-knob",
       "type": "registry:block",
       "title": "RotaryKnob",
-      "description": "Tactile machined rotary encoder with calibrated tick arc, knurled cap, detent stops, Shift fine-tune, wheel/drag/keyboard ARIA slider support, and Web Audio detent click.",
+      "description": "Tactile machined rotary encoder with calibrated tick arc, era-adaptive hardware cap geometry, detent stops, Shift+Arrow/Shift+Drag fine-tuning, Home/End/PageUp/PageDown, double-click reset, ARIA slider semantics, and Web Audio detent click.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/rotary-knob.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/rotary-knob.tsx"
         }
       ]
     },
@@ -1737,13 +1853,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/save-slots.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/save-slots.tsx"
         }
       ]
     },
@@ -1754,12 +1871,13 @@
       "description": "Precision geometric vector 7-segment LED/LCD digital readout with glowing active segments and subtle ghosted unlit segments.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/seven-segment-display.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/seven-segment-display.tsx"
         }
       ]
     },
@@ -1770,12 +1888,13 @@
       "description": "Real-time multi-band frequency spectrum analyzer with smooth peak caps and theme-reactive phosphor/OLED finish.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/spectrum-analyzer.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/spectrum-analyzer.tsx"
         }
       ]
     },
@@ -1789,12 +1908,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/stat-bar.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/stat-bar.tsx"
         }
       ]
     },
@@ -1805,13 +1925,14 @@
       "description": "Tactile 8-step or 16-step hardware drum/synth pattern sequencer with illuminated playhead and live Web Audio synth voice output.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/step-sequencer.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/step-sequencer.tsx"
         }
       ]
     },
@@ -1819,16 +1940,17 @@
       "name": "theme-console",
       "type": "registry:block",
       "title": "ThemeConsole",
-      "description": "Drop-in tactile hardware switcher bar for all 5 eras (Rams, Field, Eurorack, Avionics, Oscilloscope), Light/Dark mode, and Web Audio sound toggle.",
+      "description": "Drop-in tactile hardware switcher bar for all 5 eras (Rams, Field, Eurorack, Avionics, Oscilloscope), Light/Dark mode, and Web Audio sound toggle. Adapts cleanly on narrow mobile viewports so every era and active selection remains visible.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/theme-console.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/theme-console.tsx"
         }
       ]
     },
@@ -1842,12 +1964,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/timeline.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/timeline.tsx"
         }
       ]
     },
@@ -1858,12 +1981,13 @@
       "description": "Avionics-inspired two-step safety toggle switch with flip-up hazard-striped guard cover, heavy bat-handle lever, illuminated armed LED, and procedural guard/relay acoustics.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/toggle-guard-switch.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/toggle-guard-switch.tsx"
         }
       ]
     },
@@ -1877,12 +2001,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/uptime-heatmap.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/uptime-heatmap.tsx"
         }
       ]
     },
@@ -1893,12 +2018,13 @@
       "description": "Dual-mode VU meter supporting analog moving-coil needle with spring-damper physics and segmented LED peak-hold bar.",
       "dependencies": [],
       "registryDependencies": [
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/vu-meter.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/vu-meter.tsx"
         }
       ]
     },
@@ -1912,13 +2038,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dial-icons",
-        "dial-provider"
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
         {
           "path": "dial-ui/blocks/weather-instrument.tsx",
-          "type": "registry:block"
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/weather-instrument.tsx"
         }
       ]
     }

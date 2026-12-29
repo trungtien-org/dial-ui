@@ -94,7 +94,7 @@ export function AudioDeckPlayer({
           return (
             <span
               key={i}
-              className="flex-1 rounded-t-xs transition-all duration-150"
+              className="flex-1 rounded-t-xs transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-150"
               style={{
                 height: `${heightPct}%`,
                 backgroundColor: activeBar ? "var(--dial-screen-accent)" : "rgba(255,255,255,0.22)",

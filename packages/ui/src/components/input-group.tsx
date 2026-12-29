@@ -45,7 +45,7 @@ export const InputGroupInput = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "dial-tabular min-w-0 flex-1 bg-transparent px-3 text-sm text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]",
+      "dial-tabular min-w-0 flex-1 bg-transparent px-3 text-sm text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]",
       className,
     )}
     {...props}

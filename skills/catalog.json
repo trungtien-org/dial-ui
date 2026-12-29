@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-28",
+  "version": "2.2.0",
+  "updated": "2026-12-29",
   "repo": "trungtien-org/dial-ui",
   "total": 8,
   "counts": {
@@ -39,7 +39,7 @@
       "path": "skills/dial-5eras-tokens/SKILL.md",
       "script": "skills/dial-5eras-tokens/scripts/audit-tokens.mjs",
       "scriptCommand": "node .agents/skills/dial-5eras-tokens/scripts/audit-tokens.mjs packages/ui/src/components",
-      "installCommand": "npx @dial-ui/cli skill add 5eras-tokens",
+      "installCommand": "node packages/cli/dist/index.js skill add 5eras-tokens",
       "tags": ["themes", "tokens", "rams", "field", "eurorack", "avionics", "oscilloscope", "audit"]
     },
     {
@@ -56,7 +56,7 @@
       "path": "skills/dial-tactile-knobs/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @dial-ui/cli skill add tactile-knobs",
+      "installCommand": "node packages/cli/dist/index.js skill add tactile-knobs",
       "tags": ["knob", "fader", "detent", "aria", "slider", "ergonomics"]
     },
     {
@@ -73,7 +73,7 @@
       "path": "skills/dial-synth-patching/SKILL.md",
       "script": "skills/dial-synth-patching/scripts/patch-spec.mjs",
       "scriptCommand": "node .agents/skills/dial-synth-patching/scripts/patch-spec.mjs --preset fm-bell",
-      "installCommand": "npx @dial-ui/cli skill add synth-patching",
+      "installCommand": "node packages/cli/dist/index.js skill add synth-patching",
       "tags": ["eurorack", "catenary", "oscilloscope", "patch", "synth"]
     },
     {
@@ -90,7 +90,7 @@
       "path": "skills/dial-web-audio-sfx/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @dial-ui/cli skill add web-audio-sfx",
+      "installCommand": "node packages/cli/dist/index.js skill add web-audio-sfx",
       "tags": ["web-audio", "sfx", "detent", "synthesis", "ssr-safe"]
     },
     {
@@ -107,7 +107,7 @@
       "path": "skills/dial-avionics-guards/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @dial-ui/cli skill add avionics-guards",
+      "installCommand": "node packages/cli/dist/index.js skill add avionics-guards",
       "tags": ["avionics", "safety", "guard", "annunciator", "cockpit"]
     },
     {
@@ -124,7 +124,7 @@
       "path": "skills/dial-bilingual-tech-type/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @dial-ui/cli skill add bilingual-tech-type",
+      "installCommand": "node packages/cli/dist/index.js skill add bilingual-tech-type",
       "tags": ["vietnamese", "typography", "i18n", "tabular-nums"]
     },
     {
@@ -141,7 +141,7 @@
       "path": "skills/dial-registry-authoring/SKILL.md",
       "script": "skills/dial-registry-authoring/scripts/scaffold-item.mjs",
       "scriptCommand": "node .agents/skills/dial-registry-authoring/scripts/scaffold-item.mjs --name phase-meter --type block",
-      "installCommand": "npx @dial-ui/cli skill add registry-authoring",
+      "installCommand": "node packages/cli/dist/index.js skill add registry-authoring",
       "tags": ["registry", "shadcn", "scaffold", "cli"]
     },
     {
@@ -158,7 +158,7 @@
       "path": "skills/dial-mcp-integration/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @dial-ui/cli skill add mcp-integration",
+      "installCommand": "node packages/cli/dist/index.js skill add mcp-integration",
       "tags": ["mcp", "cli", "ai-native", "json-rpc"]
     }
   ]

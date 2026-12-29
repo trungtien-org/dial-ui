@@ -78,7 +78,7 @@ export function PromptLibrary({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search cartridges..."
-            className="w-40 bg-transparent text-xs text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+            className="w-40 bg-transparent text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]"
           />
         </div>
       </div>
@@ -88,10 +88,10 @@ export function PromptLibrary({
           <div key={item.id} className="dial-recessed flex flex-col justify-between gap-2.5 p-3">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-accent)]">
+                <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent)]">
                   {item.code}
                 </span>
-                <span className="rounded bg-[var(--dial-surface)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px] uppercase text-[var(--dial-muted)]">
+                <span className="rounded bg-[var(--dial-surface)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] uppercase text-[var(--dial-muted)]">
                   {item.category}
                 </span>
               </div>
@@ -111,7 +111,7 @@ export function PromptLibrary({
                   onLoadPrompt?.(item);
                   window.setTimeout(() => setCopiedId(null), 1300);
                 }}
-                className="dial-tactile inline-flex cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+                className="dial-tactile inline-flex cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
               >
                 {copiedId === item.id ? <CheckIcon size={11} /> : <CopyIcon size={11} />}
                 {copiedId === item.id ? "LOADED" : "COPY"}

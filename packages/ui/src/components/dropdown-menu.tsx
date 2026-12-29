@@ -27,7 +27,7 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       <BaseMenu.Positioner sideOffset={sideOffset} align={align} className="z-50">
         <BaseMenu.Popup
           ref={ref}
-          className={cn("dial-panel-elevated min-w-44 p-1 outline-none", className)}
+          className={cn("dial-panel-elevated min-w-44 p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]", className)}
           {...props}
         />
       </BaseMenu.Positioner>
@@ -50,7 +50,7 @@ export const DropdownMenuItem = React.forwardRef<
         onClick?.(e);
       }}
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-sm text-[var(--dial-fg)] outline-none select-none",
+        "flex cursor-pointer items-center justify-between gap-3 rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-sm text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] select-none",
         "data-[highlighted]:bg-[var(--dial-accent)] data-[highlighted]:text-[var(--dial-accent-fg)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className,

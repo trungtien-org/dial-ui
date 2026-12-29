@@ -121,9 +121,9 @@ export function DataFlow({
                 playSound("detent", 0.6);
                 setSelectedId(node.id);
               }}
-              style={{ left: `${node.x}%`, top: `${node.y}%` }}
+              style={{ left: `calc(${node.x}% - 60px)`, top: `calc(${node.y}% - 22px)`, minWidth: 120 }}
               className={cn(
-                "dial-panel dial-tactile dial-focus-ring absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer px-3 py-1.5 text-left transition",
+                "dial-panel dial-tactile dial-focus-ring absolute cursor-pointer px-3 py-1.5 text-left transition-colors",
                 isSelected && "border-[var(--dial-accent)] ring-2 ring-[var(--dial-accent)]/30",
               )}
             >
@@ -139,11 +139,11 @@ export function DataFlow({
                           : "var(--dial-accent-3)",
                   }}
                 />
-                <span className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)]">
+                <span className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)]">
                   {node.label}
                 </span>
               </div>
-              <div className="dial-tabular mt-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+              <div className="dial-tabular mt-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
                 {node.metric}
               </div>
             </button>

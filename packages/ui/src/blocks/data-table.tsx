@@ -117,7 +117,7 @@ export function DataTable({
                 setPage(1);
               }}
               placeholder="Filter nodes..."
-              className="w-36 bg-transparent text-xs text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+              className="w-36 bg-transparent text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]"
             />
           </div>
 
@@ -132,7 +132,7 @@ export function DataTable({
                   setPage(1);
                 }}
                 className={cn(
-                  "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold uppercase transition",
+                  "cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition",
                   statusFilter === st
                     ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                     : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",

@@ -65,7 +65,7 @@ export function SecretField({
               playSound("detent", revealed ? 0.3 : 0.75);
               setRevealed((r) => !r);
             }}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-white/10 text-[var(--dial-screen-fg)] transition hover:bg-white/20"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-[var(--dial-screen-fg)]/10 text-[var(--dial-screen-fg)] transition hover:bg-[var(--dial-screen-fg)]/20"
           >
             {revealed ? <EyeOffIcon size={13} /> : <EyeIcon size={13} />}
           </button>
@@ -73,7 +73,7 @@ export function SecretField({
             type="button"
             aria-label="Copy secret"
             onClick={() => void copy()}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-white/10 text-[var(--dial-screen-fg)] transition hover:bg-white/20"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-[var(--dial-screen-fg)]/10 text-[var(--dial-screen-fg)] transition hover:bg-[var(--dial-screen-fg)]/20"
           >
             {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
           </button>
@@ -85,7 +85,7 @@ export function SecretField({
                 playSound("toggle-on");
                 onRotate();
               }}
-              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-white/10 text-[var(--dial-screen-fg)] transition hover:bg-white/20"
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-[var(--dial-screen-fg)]/10 text-[var(--dial-screen-fg)] transition hover:bg-[var(--dial-screen-fg)]/20"
             >
               <RefreshIcon size={13} />
             </button>

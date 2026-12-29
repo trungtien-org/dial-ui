@@ -3,7 +3,7 @@
  * name="rotary-knob"
  * type="block"
  * title="RotaryKnob"
- * description="Tactile machined rotary encoder with calibrated tick arc, knurled cap, detent stops, Shift fine-tune, wheel/drag/keyboard ARIA slider support, and Web Audio detent click."
+ * description="Tactile machined rotary encoder with calibrated tick arc, era-adaptive hardware cap geometry, detent stops, Shift+Arrow/Shift+Drag fine-tuning, Home/End/PageUp/PageDown, double-click reset, ARIA slider semantics, and Web Audio detent click."
  */
 
 import * as React from "react";
@@ -77,7 +77,7 @@ export function RotaryKnob({
   className,
   "aria-label": ariaLabel,
 }: RotaryKnobProps) {
-  const { playSound } = useDial();
+  const { theme, playSound } = useDial();
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
   const [dragging, setDragging] = React.useState(false);
 
@@ -88,10 +88,11 @@ export function RotaryKnob({
   const dragStartRef = React.useRef<{ y: number; value: number } | null>(null);
 
   const commit = React.useCallback(
-    (rawNext: number) => {
-      const next = detents
+    (rawNext: number, fineStep?: number) => {
+      const effectiveStep = fineStep ?? step;
+      const next = detents && fineStep === undefined
         ? snapToDetents(rawNext, min, max, detents)
-        : snapToStep(rawNext, min, max, step);
+        : snapToStep(rawNext, min, max, effectiveStep);
       if (next === current) return;
 
       const nextNorm = normalizeValue(next, min, max);
@@ -120,11 +121,12 @@ export function RotaryKnob({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging || !dragStartRef.current || disabled) return;
     const dy = dragStartRef.current.y - e.clientY;
-    const sensitivity = e.shiftKey ? 520 : 170;
+    const sensitivity = e.shiftKey ? 560 : 165;
     const deltaNorm = dy / sensitivity;
     const startNorm = normalizeValue(dragStartRef.current.value, min, max);
     const nextVal = denormalizeValue(startNorm + deltaNorm, min, max);
-    commit(nextVal);
+    const fineStep = e.shiftKey && !detents ? Math.max(step / 5, (max - min) / 500) : undefined;
+    commit(nextVal, fineStep);
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -140,30 +142,37 @@ export function RotaryKnob({
     if (disabled) return;
     e.preventDefault();
     const dir = e.deltaY < 0 ? 1 : -1;
-    const inc = detents ? (max - min) / (detents - 1) : e.shiftKey ? step : step * 2;
-    commit(current + dir * inc);
+    const fine = e.shiftKey && !detents;
+    const inc = detents ? (max - min) / (detents - 1) : fine ? Math.max(step / 5, (max - min) / 400) : step * 2;
+    commit(current + dir * inc, fine ? inc : undefined);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return;
     const bigStep = detents ? (max - min) / (detents - 1) : (max - min) / 10;
-    const smallStep = detents ? (max - min) / (detents - 1) : step;
+    const baseStep = detents ? (max - min) / (detents - 1) : step;
+    const fineStep = !detents ? Math.max(step / 5, (max - min) / 400) : baseStep;
+    const delta = e.shiftKey ? fineStep : baseStep;
     let next: number | null = null;
-    if (e.key === "ArrowUp" || e.key === "ArrowRight") next = current + smallStep;
-    else if (e.key === "ArrowDown" || e.key === "ArrowLeft") next = current - smallStep;
+
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") next = current + delta;
+    else if (e.key === "ArrowDown" || e.key === "ArrowLeft") next = current - delta;
     else if (e.key === "PageUp") next = current + bigStep;
     else if (e.key === "PageDown") next = current - bigStep;
     else if (e.key === "Home") next = min;
     else if (e.key === "End") next = max;
+    else if (e.key === "Backspace" || e.key === "Delete") next = defaultValue;
+
     if (next !== null) {
       e.preventDefault();
-      commit(next);
+      commit(next, e.shiftKey && !detents ? fineStep : undefined);
     }
   };
 
   const handleDoubleClick = () => {
     if (disabled) return;
     commit(defaultValue);
+    playSound("click");
   };
 
   const px = SIZE_MAP[size];
@@ -178,9 +187,15 @@ export function RotaryKnob({
 
   const displayText = formatValue
     ? formatValue(current)
-    : `${Number.isInteger(step) ? Math.round(current) : current.toFixed(2)}${unit}`;
+    : `${Number.isInteger(step) && Number.isInteger(current) ? Math.round(current) : current.toFixed(2)}${unit}`;
 
   const tickCount = detents ?? 11;
+
+  // Era-distinct physical cap geometry
+  const capClip =
+    theme === "avionics"
+      ? "polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%)"
+      : undefined;
 
   return (
     <div
@@ -206,7 +221,7 @@ export function RotaryKnob({
         onWheel={handleWheel}
         onKeyDown={handleKeyDown}
         onDoubleClick={handleDoubleClick}
-        title="Drag vertically, scroll, or use arrows (Shift for fine, double-click to reset)"
+        title="Drag vertically, scroll, or use Arrow/Shift+Arrow/Home/End (double-click to reset)"
         className={cn(
           "dial-focus-ring relative flex items-center justify-center rounded-full touch-none",
           dragging ? "cursor-grabbing" : "cursor-ns-resize",
@@ -242,7 +257,7 @@ export function RotaryKnob({
             d={describeArc(50, 50, 38, -135, 135)}
             fill="none"
             stroke="var(--dial-track-bg)"
-            strokeWidth="4.2"
+            strokeWidth="4"
             strokeLinecap="round"
           />
 
@@ -252,7 +267,7 @@ export function RotaryKnob({
               d={describeArc(50, 50, 38, -135, angle)}
               fill="none"
               stroke={colorVar}
-              strokeWidth="4.2"
+              strokeWidth="4"
               strokeLinecap="round"
             />
           )}
@@ -268,22 +283,35 @@ export function RotaryKnob({
           />
         </svg>
 
-        {/* Machined rotating knob cap */}
+        {/* Era-adaptive machined rotating knob cap */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute flex items-center justify-center rounded-full border border-[var(--dial-knob-ring)] shadow-[0_4px_10px_rgba(0,0,0,0.32),inset_0_1px_1px_rgba(255,255,255,0.35)]"
+          className={cn(
+            "pointer-events-none absolute flex items-center justify-center border border-[var(--dial-knob-ring)] shadow-[0_4px_10px_rgba(0,0,0,0.32),inset_0_1px_1px_rgba(255,255,255,0.35)]",
+            theme === "avionics" ? "rounded-[2px]" : "rounded-full",
+            theme === "eurorack" && "ring-2 ring-[var(--dial-border-strong)]/60 ring-offset-1 ring-offset-[var(--dial-recessed)]",
+            theme === "oscilloscope" && "ring-1 ring-[var(--dial-accent)]/50",
+          )}
           style={{
             width: px * 0.58,
             height: px * 0.58,
             background: "var(--dial-knob-body)",
+            clipPath: capClip,
             transform: `rotate(${angle}deg)`,
           }}
         >
-          {/* Indicator notch */}
-          <span
-            className="absolute top-1.5 h-[32%] w-[2.5px] rounded-full"
-            style={{ backgroundColor: color === "accent" ? "var(--dial-knob-pointer)" : colorVar }}
-          />
+          {/* Era-specific indicator notch / pip */}
+          {theme === "rams" ? (
+            <span
+              className="absolute top-1.5 h-2 w-2 rounded-full"
+              style={{ backgroundColor: color === "accent" ? "var(--dial-knob-pointer)" : colorVar }}
+            />
+          ) : (
+            <span
+              className="absolute top-1.5 h-[32%] w-[3px] rounded-full"
+              style={{ backgroundColor: color === "accent" ? "var(--dial-knob-pointer)" : colorVar }}
+            />
+          )}
         </div>
       </div>
 

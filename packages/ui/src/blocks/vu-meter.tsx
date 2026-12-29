@@ -123,7 +123,7 @@ export function VuMeter({
         <div className="dial-screen flex flex-col gap-1.5 p-2.5">
           {channels.map((ch) => (
             <div key={ch.id} className="flex items-center gap-2">
-              <span className="w-3 text-[10px] font-bold opacity-75">{ch.id}</span>
+              <span className="w-3 text-[11px] font-bold opacity-75">{ch.id}</span>
               <div className="grid flex-1 grid-cols-16 gap-1">
                 {Array.from({ length: segments }).map((_, idx) => {
                   const segPct = ((idx + 1) / segments) * 100;
@@ -139,8 +139,8 @@ export function VuMeter({
                     <span
                       key={idx}
                       className={cn(
-                        "h-3.5 rounded-[1.5px] transition-opacity duration-75",
-                        isLit || isPeak ? tone : "bg-white/10",
+                        "h-3.5 rounded-[2px] transition-opacity duration-75",
+                        isLit || isPeak ? tone : "bg-[var(--dial-screen-fg)]/10",
                         !isLit && isPeak && "opacity-90",
                       )}
                     />

@@ -26,7 +26,7 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
     >
       <span>{children}</span>
       {code && (
-        <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-medium uppercase tracking-widest text-[var(--dial-muted)]">
+        <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-medium uppercase tracking-widest text-[var(--dial-muted)]">
           {code}
         </span>
       )}

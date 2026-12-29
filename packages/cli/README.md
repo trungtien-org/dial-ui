@@ -1,23 +1,31 @@
-# `@dial-ui/cli`
+# `@trungtien-org/dial-ui-cli` (v2.2.0)
 
-CLI & zero-dependency stdio MCP Server for **`dial-ui`** — Tactile Hardware & Synth UI Library for React 19 + Tailwind CSS v4.
+Standalone CLI & zero-dependency stdio MCP Server for **`dial-ui`** — Tactile Hardware & Synth UI Library for React 19 + Tailwind CSS v4.
 
-## Usage
+Ships with bundled offline Registry JSON assets (`102+` items), `llms.txt`, and all 8 modular `dial-*` AI skills inside `dist/assets/` (with automatic fallback to `https://trungtien-org.github.io/dial-ui/r/`).
+
+> Note: `@trungtien-org/dial-ui-cli` is currently distributed via GitHub / local build (`node packages/cli/dist/index.js`) and is not yet published to `npmjs.org`. For zero-install usage in any React + Tailwind v4 project, use the shadcn Registry URL directly:
+>
+> ```bash
+> npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
+> ```
+
+## CLI & MCP Commands
 
 ```bash
 # Configure @dial-ui registry in components.json
-npx @dial-ui/cli init
+dial-ui init
 
-# List all components & tactile hardware blocks
-npx @dial-ui/cli list
+# List all components & tactile hardware blocks (works offline from anywhere)
+dial-ui list
 
 # Install registry items with automatic dependency resolution
-npx @dial-ui/cli add rotary-knob detent-fader toggle-guard-switch oscilloscope-canvas
+dial-ui add rotary-knob detent-fader field-recorder oscilloscope-canvas
 
-# Install modular AI skills (dial-*)
-npx @dial-ui/cli skill list
-npx @dial-ui/cli skill add all
+# List and install modular AI skills (dial-*)
+dial-ui skill list
+dial-ui skill add all
 
 # Start built-in stdio MCP server (JSON-RPC 2.0)
-npx @dial-ui/cli mcp
+dial-ui mcp
 ```
