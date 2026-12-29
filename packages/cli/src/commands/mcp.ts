@@ -7,7 +7,7 @@ import {
 } from "./skill";
 
 declare const __DIAL_CLI_VERSION__: string | undefined;
-const CLI_VERSION = typeof __DIAL_CLI_VERSION__ === "string" ? __DIAL_CLI_VERSION__ : "2.2.0";
+const CLI_VERSION = typeof __DIAL_CLI_VERSION__ === "string" ? __DIAL_CLI_VERSION__ : "2.3.0";
 
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {

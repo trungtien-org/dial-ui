@@ -14,6 +14,9 @@ import { cn } from "../lib/cn";
 import { useDial } from "../provider/DialProvider";
 
 export type FieldRecorderState = "stopped" | "recording" | "playing" | "paused";
+export type FieldTapeSpeed = 0.5 | 1 | 1.5;
+
+const TAPE_SPEEDS: readonly FieldTapeSpeed[] = [0.5, 1, 1.5];
 
 export interface FieldRecorderProps extends React.HTMLAttributes<HTMLDivElement> {
   modelLabel?: string;
@@ -59,6 +62,7 @@ export function FieldRecorder({
   const [events, setEvents] = React.useState<RecordedEvent[]>(DEFAULT_TAKE);
   const [activePad, setActivePad] = React.useState<string | null>(null);
   const [braking, setBraking] = React.useState(false);
+  const [tapeSpeed, setTapeSpeed] = React.useState<FieldTapeSpeed>(1);
 
   const startRef = React.useRef<number>(0);
   const lastFrameRef = React.useRef<number>(0);
@@ -120,7 +124,7 @@ export function FieldRecorder({
       const dt = Math.min(0.08, (now - lastFrameRef.current) / 1000);
       lastFrameRef.current = now;
 
-      const speed = braking ? 0 : transport === "recording" ? 78 : 64;
+      const speed = braking ? 0 : (transport === "recording" ? 78 : 64) * tapeSpeed;
       if (!reducedMotion) {
         setReelAngle((a) => (a + dt * speed) % 360);
       }
@@ -135,8 +139,8 @@ export function FieldRecorder({
         } else if (transport === "playing") {
           const take = events.length > 0 ? events : DEFAULT_TAKE;
           const totalDur = Math.max(2400, (take[take.length - 1]?.offsetMs ?? 1800) + 600);
-          const loopTime = nextElapsed % totalDur;
-          if (loopTime < 60 && playIdxRef.current > 0) {
+          const loopTime = (nextElapsed * tapeSpeed) % totalDur;
+          if (loopTime < 60 * tapeSpeed && playIdxRef.current > 0) {
             playIdxRef.current = 0;
           }
           const nextEv = take[playIdxRef.current];
@@ -144,11 +148,11 @@ export function FieldRecorder({
             playIdxRef.current += 1;
             const vol = Math.max(0.04, Math.min(0.22, (gain / 100) * 0.18));
             dialAudio.playSynthTone({
-              frequency: nextEv.freq,
-              waveform: "triangle",
-              cutoff: 1400 + gain * 24,
+              frequency: nextEv.freq * tapeSpeed,
+              waveform: tapeSpeed < 1 ? "sine" : "triangle",
+              cutoff: (1400 + gain * 24) * tapeSpeed,
               resonance: 2,
-              duration: 0.25,
+              duration: 0.25 / Math.max(0.5, tapeSpeed),
               volume: vol,
             });
             setActivePad(nextEv.label);
@@ -168,7 +172,7 @@ export function FieldRecorder({
 
     rafId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafId);
-  }, [braking, events, gain, reducedMotion, transport]);
+  }, [braking, events, gain, reducedMotion, tapeSpeed, transport]);
 
   const handleRec = () => {
     playSound("toggle-on");
@@ -246,8 +250,17 @@ export function FieldRecorder({
             onPointerUp={() => setBraking(false)}
             onPointerLeave={() => setBraking(false)}
             aria-label="Tape reel platter (hold to brake)"
-            className="dial-recessed dial-focus-ring relative flex h-32 w-32 cursor-pointer items-center justify-center rounded-full p-2"
+            className="dial-recessed dial-focus-ring relative flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-full p-2 shadow-[inset_0_3px_8px_rgba(0,0,0,0.45)]"
           >
+            {/* Stationary brushed-metal conic light sheen over the spinning platter */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 z-10 rounded-full opacity-35"
+              style={{
+                background:
+                  "conic-gradient(from 310deg, rgba(255,255,255,0.45) 0deg, rgba(255,255,255,0.03) 75deg, rgba(0,0,0,0.22) 155deg, rgba(255,255,255,0.34) 235deg, rgba(0,0,0,0.16) 305deg, rgba(255,255,255,0.45) 360deg)",
+              }}
+            />
             <svg
               viewBox="0 0 120 120"
               className="h-full w-full"
@@ -303,8 +316,35 @@ export function FieldRecorder({
             </svg>
           </button>
           <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)] uppercase">
-            {braking ? "PLATTER BRAKE" : transport === "stopped" ? "REEL IDLE" : "MOTOR LOCKED"}
+            {braking
+              ? "PLATTER BRAKE"
+              : transport === "stopped"
+                ? `REEL IDLE · ${tapeSpeed}x`
+                : `MOTOR LOCKED · ${tapeSpeed}x`}
           </span>
+
+          {/* Tape Speed Selector (0.5x Lo-Fi / 1x / 1.5x) */}
+          <div className="dial-recessed inline-flex items-center gap-1 p-1" role="group" aria-label="Tape playback speed">
+            {TAPE_SPEEDS.map((spd) => (
+              <button
+                key={spd}
+                type="button"
+                aria-pressed={tapeSpeed === spd}
+                onClick={() => {
+                  setTapeSpeed(spd);
+                  playSound("detent", spd / 1.5);
+                }}
+                className={cn(
+                  "dial-btn dial-focus-ring cursor-pointer px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold transition-colors",
+                  tapeSpeed === spd
+                    ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                    : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
+                )}
+              >
+                {spd}x
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Flush OLED Screen + VU Bar + Gain */}

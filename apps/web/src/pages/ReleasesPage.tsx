@@ -14,9 +14,34 @@ interface ReleaseItem {
 
 const RELEASES: ReleaseItem[] = [
   {
-    version: "v2.2.0",
+    version: "v2.3.0",
     date: "2026-12-29",
     tag: "LATEST",
+    summaryEn:
+      "Direct competitor field study & tactile hardware craft polish: stationary studio lighting on RotaryKnob, sculpted concave DetentFader with mouse-wheel parity, FieldRecorder 0.5x/1x/1.5x tape speed, PatchCableBoard drag-to-patch + animated CV pulses, Hero playable ARP/CHORD patch presets, and flagship README overhaul.",
+    summaryVi:
+      "Khảo sát trực tiếp đối thủ & nâng tầm độ chân thực phần cứng: ánh sáng kim loại cố định trên RotaryKnob, nắp fader vát lõm kèm cuộn chuột trên DetentFader, tốc độ băng 0.5x/1x/1.5x cho FieldRecorder, kéo-cắm dây & xung CV sống động trên PatchCableBoard, chế độ PLAY ARP/CHORD + 4 patch preset trên Hero, và viết lại README chuẩn chỉnh.",
+    highlightsEn: [
+      "RotaryKnob: decoupled stationary top-left studio lighting, conic brushed-aluminum sheen, and lower-right cast shadow from the rotating indicator notch; added calibrated major/minor vernier ticks, ergonomic vertical+diagonal drag, and live FINE Shift-drag readout.",
+      "DetentFader: added sculpted dual-bevel concave metallic cap, highlighted magnetic detent ticks, and mouse-wheel scroll control with Shift fine-tuning.",
+      "FieldRecorder: added brushed metallic platter sheen and live tape speed selector (0.5x lo-fi / 1x / 1.5x) modulating reel RPM, playback tempo, and Web Audio pitch.",
+      "PatchCableBoard: added live pointer drag-to-patch catenary preview cables, machined hex-nut 3.5mm jack collars, and animated CV signal pulses along active cables (respecting prefers-reduced-motion).",
+      "Hero Synth Instrument: added 4 quick-switch patch presets (BRAUN BELL, OP-1 LEAD, ACID 303, CRT DRONE), CHORD triad voice mode, and one-click PLAY ARP live arpeggiator synced to OscilloscopeCanvas & VuMeter.",
+      "Published docs/competitor-study.md and overhauled README.md & package READMEs with fresh v2.3.0 showcase screenshots, complete 102-item catalog links, AI-Native CLI/MCP/Skills guide, and trungtien-org sister libraries matrix.",
+    ],
+    highlightsVi: [
+      "RotaryKnob: tách rời ánh sáng kim loại phay xước và bóng đổ cố định khỏi vạch chỉ xoay; bổ sung vạch chia độ lớn/nhỏ, thao tác kéo mượt và nhãn FINE khi giữ Shift.",
+      "DetentFader: nâng cấp nắp trượt vát lõm 2 mặt phản quang, nhấn mạnh vạch detent trung tâm và bổ sung điều khiển bằng con lăn chuột (hỗ trợ Shift chỉnh tinh).",
+      "FieldRecorder: thêm lớp ánh kim loại cố định trên cuộn băng quay và nút chuyển tốc độ băng trực tiếp 0.5x / 1x / 1.5x thay đổi tốc độ quay & cao độ âm thanh thật.",
+      "PatchCableBoard: hỗ trợ kéo dây trực tiếp từ giắc sang giắc kèm dây xem trước, cổ ren 3.5mm và các xung tín hiệu CV chạy dọc theo dây (tôn trọng prefers-reduced-motion).",
+      "Đàn Synth trên Hero: thêm 4 patch preset chuyển tức thì (BRAUN BELL, OP-1 LEAD, ACID 303, CRT DRONE), chế độ hợp âm CHORD và nút PLAY ARP phát vòng arpeggio đồng bộ máy đo sóng & VU.",
+      "Xuất bản docs/competitor-study.md và viết lại toàn diện README.md + README các gói với ảnh chụp v2.3.0 mới nhất, danh mục 102+ mục đầy đủ và bảng hệ sinh thái 7 thư viện trungtien-org.",
+    ],
+  },
+  {
+    version: "v2.2.0",
+    date: "2026-12-29",
+    tag: "DISTRIBUTION",
     summaryEn:
       "Production distribution overhaul, full SPA docs router, FieldRecorder block, playable landing synth, WCAG AA contrast across all 10 theme × mode pairs, and Knowns UI Skills (knu-*) compliance.",
     summaryVi:

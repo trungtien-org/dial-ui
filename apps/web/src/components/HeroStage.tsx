@@ -14,7 +14,7 @@ import {
   useDial,
   type OscilloscopeWaveform,
 } from "dial-ui";
-import { CheckIcon, CopyIcon, SparkIcon } from "dial-ui/icons";
+import { CheckIcon, CopyIcon, PlayIcon, SparkIcon, StopIcon } from "dial-ui/icons";
 import type { CopyDict } from "../i18n";
 
 const WAVEFORMS: OscilloscopeWaveform[] = ["sine", "fm", "sawtooth", "lissajous"];
@@ -41,6 +41,66 @@ const SYNTH_KEYS: Array<{
 ];
 
 const KEY_TO_NOTE = new Map(SYNTH_KEYS.map((k) => [k.keyChar.toLowerCase(), k]));
+const NOTE_BY_NAME = new Map(SYNTH_KEYS.map((k) => [k.note, k]));
+
+interface SynthPatchPreset {
+  id: string;
+  label: string;
+  waveform: OscilloscopeWaveform;
+  freq: number;
+  amp: number;
+  mod: number;
+  bpm: number;
+  chord: boolean;
+  arpPattern: string[];
+}
+
+const PATCH_PRESETS: SynthPatchPreset[] = [
+  {
+    id: "braun-bell",
+    label: "BRAUN BELL",
+    waveform: "fm",
+    freq: 2.6,
+    amp: 0.76,
+    mod: 0.35,
+    bpm: 112,
+    chord: false,
+    arpPattern: ["C4", "E4", "G4", "B4", "C5", "B4", "G4", "E4"],
+  },
+  {
+    id: "op1-lead",
+    label: "OP-1 LEAD",
+    waveform: "sine",
+    freq: 3.4,
+    amp: 0.82,
+    mod: 0.25,
+    bpm: 124,
+    chord: true,
+    arpPattern: ["D4", "F4", "A4", "C5", "A4", "G4", "E4", "C4"],
+  },
+  {
+    id: "acid-303",
+    label: "ACID 303",
+    waveform: "sawtooth",
+    freq: 4.2,
+    amp: 0.86,
+    mod: 0.65,
+    bpm: 132,
+    chord: false,
+    arpPattern: ["C4", "C4", "D#4", "G4", "C5", "G4", "F4", "D#4"],
+  },
+  {
+    id: "crt-drone",
+    label: "CRT DRONE",
+    waveform: "lissajous",
+    freq: 1.8,
+    amp: 0.72,
+    mod: 0.55,
+    bpm: 88,
+    chord: true,
+    arpPattern: ["C4", "G4", "A4", "E4", "F4", "C5", "G4", "D4"],
+  },
+];
 
 const INSTALL_CMD =
   "npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json";
@@ -54,21 +114,39 @@ export function HeroStage({
   onExploreStudios: () => void;
   onExploreComponents: () => void;
 }) {
-  const { theme, mode } = useDial();
+  const { theme, mode, playSound } = useDial();
   const meta = DIAL_THEME_META[theme];
 
+  const [activePresetId, setActivePresetId] = React.useState<string>("braun-bell");
   const [freq, setFreq] = React.useState(2.6);
   const [amp, setAmp] = React.useState(0.76);
-  const [mod, setMod] = React.useState(0.32);
+  const [mod, setMod] = React.useState(0.35);
   const [waveform, setWaveform] = React.useState<OscilloscopeWaveform>("fm");
+  const [chordMode, setChordMode] = React.useState(false);
+  const [arpRunning, setArpRunning] = React.useState(false);
+  const [arpStep, setArpStep] = React.useState(0);
   const [overdriveArmed, setOverdriveArmed] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
   const [activeNote, setActiveNote] = React.useState<string | null>(null);
   const [activeHz, setActiveHz] = React.useState<number | null>(null);
   const [noteImpulse, setNoteImpulse] = React.useState(0);
 
+  const activePreset =
+    PATCH_PRESETS.find((p) => p.id === activePresetId) ?? PATCH_PRESETS[0];
+
+  const noteTimerRef = React.useRef<number | null>(null);
+  const arpStepRef = React.useRef<number>(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (noteTimerRef.current !== null) {
+        window.clearTimeout(noteTimerRef.current);
+      }
+    };
+  }, []);
+
   const playSynthKey = React.useCallback(
-    (entry: { note: string; hz: number }) => {
+    (entry: { note: string; hz: number }, forceChord?: boolean) => {
       const oscType: OscillatorType =
         waveform === "sawtooth"
           ? "sawtooth"
@@ -78,24 +156,81 @@ export function HeroStage({
               ? "square"
               : "sine";
       const pitchHz = overdriveArmed ? entry.hz * 1.5 : entry.hz;
-      dialAudio.playSynthTone({
-        frequency: pitchHz,
-        waveform: oscType,
-        cutoff: 700 + freq * 900 + mod * 1800,
-        resonance: 2 + mod * 8,
-        duration: 0.28,
-        volume: Math.max(0.05, Math.min(0.24, amp * 0.2)),
-      });
+      const cutoff = 700 + freq * 900 + mod * 1800;
+      const resonance = 2 + mod * 8;
+      const vol = Math.max(0.05, Math.min(0.24, amp * 0.2));
+
+      if (forceChord ?? chordMode) {
+        dialAudio.playChordTone({
+          frequencies: [pitchHz, pitchHz * 1.2599, pitchHz * 1.4983],
+          waveform: oscType,
+          cutoff,
+          resonance,
+          duration: 0.34,
+          volume: vol,
+        });
+      } else {
+        dialAudio.playSynthTone({
+          frequency: pitchHz,
+          waveform: oscType,
+          cutoff,
+          resonance,
+          duration: 0.28,
+          volume: vol,
+          detuneCents: 6,
+          subMix: overdriveArmed ? 0.28 : 0.16,
+        });
+      }
+
       setActiveNote(entry.note);
       setActiveHz(pitchHz);
       setNoteImpulse(18);
-      window.setTimeout(() => {
+      if (noteTimerRef.current !== null) window.clearTimeout(noteTimerRef.current);
+      noteTimerRef.current = window.setTimeout(() => {
         setActiveNote((curr) => (curr === entry.note ? null : curr));
         setNoteImpulse(0);
-      }, 240);
+      }, 220);
     },
-    [amp, freq, mod, overdriveArmed, waveform],
+    [amp, chordMode, freq, mod, overdriveArmed, waveform],
   );
+
+  // Live arpeggiator loop (starts strictly on user click; responds live to knob/preset changes)
+  React.useEffect(() => {
+    if (!arpRunning) return;
+    const stepMs = Math.max(115, Math.round((60_000 / activePreset.bpm) / 2));
+    const fireStep = () => {
+      const pattern = activePreset.arpPattern;
+      const idx = arpStepRef.current % pattern.length;
+      const noteName = pattern[idx];
+      const entry = NOTE_BY_NAME.get(noteName);
+      if (entry) {
+        playSynthKey(entry);
+      }
+      setArpStep(idx);
+      arpStepRef.current = (idx + 1) % pattern.length;
+    };
+
+    fireStep();
+    const timer = window.setInterval(fireStep, stepMs);
+    return () => window.clearInterval(timer);
+  }, [activePreset, arpRunning, playSynthKey]);
+
+  const applyPreset = (preset: SynthPatchPreset) => {
+    playSound("detent", 0.6);
+    setActivePresetId(preset.id);
+    setWaveform(preset.waveform);
+    setFreq(preset.freq);
+    setAmp(preset.amp);
+    setMod(preset.mod);
+    setChordMode(preset.chord);
+    arpStepRef.current = 0;
+    setArpStep(0);
+    // Audition root note immediately when not already looping
+    if (!arpRunning) {
+      const firstNote = NOTE_BY_NAME.get(preset.arpPattern[0]);
+      if (firstNote) playSynthKey(firstNote, preset.chord);
+    }
+  };
 
   // Computer keyboard playback (A S D F G H J K + W E T Y U) when not typing in an input
   React.useEffect(() => {
@@ -193,7 +328,7 @@ export function HeroStage({
           <Badge variant="accent" dot>
             {copy.badge}
           </Badge>
-          <Badge variant="outline">v2.2.0</Badge>
+          <Badge variant="outline">v2.3.0</Badge>
         </div>
 
         <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-3xl font-bold tracking-tight text-[var(--dial-fg)] leading-[1.12] sm:text-[2.7rem]">
@@ -259,9 +394,74 @@ export function HeroStage({
         <HardwareRack
           title={copy.deckTitle}
           modelCode={meta.modelCode}
-          status={activeNote ? `NOTE ${activeNote}` : overdriveArmed ? "OVERDRIVE" : "LOCKED"}
+          status={
+            arpRunning
+              ? `ARP ${activePreset.bpm} BPM`
+              : activeNote
+                ? `NOTE ${activeNote}`
+                : overdriveArmed
+                  ? "OVERDRIVE"
+                  : activePreset.label
+          }
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3.5">
+            {/* Instant 3-Second Hook: 4 Quick-Switch Patch Presets + Live PLAY ARP & CHORD */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="dial-recessed inline-flex flex-wrap gap-1 p-1" role="group" aria-label="Synth patch presets">
+                {PATCH_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    aria-pressed={activePresetId === preset.id}
+                    onClick={() => applyPreset(preset)}
+                    className={`dial-btn dial-focus-ring cursor-pointer px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
+                      activePresetId === preset.id
+                        ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                        : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-pressed={chordMode}
+                  onClick={() => {
+                    playSound("click");
+                    setChordMode((c) => !c);
+                  }}
+                  data-variant="hardware"
+                  className={`dial-btn dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1 border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
+                    chordMode
+                      ? "border-[var(--dial-accent-2)] bg-[var(--dial-accent-2)] text-[var(--dial-accent-fg)]"
+                      : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]"
+                  }`}
+                >
+                  CHORD
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={arpRunning}
+                  onClick={() => {
+                    playSound(arpRunning ? "toggle-off" : "toggle-on");
+                    setArpRunning((r) => !r);
+                  }}
+                  data-variant={arpRunning ? "primary" : "hardware"}
+                  className={`dial-btn dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 border px-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
+                    arpRunning
+                      ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                      : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+                  }`}
+                >
+                  {arpRunning ? <StopIcon size={12} /> : <PlayIcon size={12} />}
+                  <span>{arpRunning ? "STOP ARP" : "PLAY ARP"}</span>
+                </button>
+              </div>
+            </div>
+
             <OscilloscopeCanvas
               waveform={waveform}
               frequency={
@@ -273,9 +473,15 @@ export function HeroStage({
               }
               amplitude={overdriveArmed ? Math.min(0.98, amp + 0.16) : amp}
               modulation={overdriveArmed ? Math.min(1, mod + 0.35) : mod}
-              secondaryTrace={overdriveArmed || Boolean(activeNote)}
-              label={activeNote ? `${eraScreenLabel} · ${activeNote}` : eraScreenLabel}
-              height={164}
+              secondaryTrace={overdriveArmed || Boolean(activeNote) || arpRunning}
+              label={
+                arpRunning
+                  ? `${eraScreenLabel} · ARP ${arpStep + 1}/8 · ${activeNote ?? activePreset.label}`
+                  : activeNote
+                    ? `${eraScreenLabel} · ${activeNote}`
+                    : eraScreenLabel
+              }
+              height={156}
             />
 
             {/* Waveform Bank + Readout */}
@@ -302,9 +508,15 @@ export function HeroStage({
             {/* Playable 1-Octave Tactile Synth Keyboard (Mouse + Keyboard A..K / W E T Y U) */}
             <div className="dial-recessed flex flex-col gap-2 p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="dial-etched">PLAYABLE SYNTH KEYS (A–K / W·E·T·Y·U)</span>
+                <span className="dial-etched">
+                  PLAYABLE SYNTH KEYS (A–K / W·E·T·Y·U){chordMode ? " · TRIAD CHORD" : ""}
+                </span>
                 <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent)]">
-                  {activeNote ? `PLAYING ${activeNote}` : "CLICK OR PRESS KEYS"}
+                  {arpRunning
+                    ? `ARP ${activePreset.bpm} BPM · ${activeNote ?? "LOCK"}`
+                    : activeNote
+                      ? `PLAYING ${activeNote}`
+                      : "CLICK KEYS OR PLAY ARP"}
                 </span>
               </div>
               <div className="grid grid-cols-8 gap-1">
@@ -406,7 +618,7 @@ export function HeroStage({
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[var(--dial-muted)]">
               <div className="flex items-center gap-3">
-                <LedIndicator on color="green" label="CLOCK" size="sm" />
+                <LedIndicator on color="green" pulse={arpRunning} label="CLOCK" size="sm" />
                 <LedIndicator on={overdriveArmed} color="red" pulse={overdriveArmed} label="CLIP" size="sm" />
               </div>
               <span>{copy.deckHint}</span>

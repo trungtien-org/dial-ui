@@ -3,7 +3,7 @@
  * name="detent-fader"
  * type="block"
  * title="DetentFader"
- * description="Vertical studio console fader with era-adaptive machined cap, magnetic center detent snap, Shift+Arrow fine-tuning, Home/End/PageUp/PageDown, double-click reset, calibrated dB scale, and Web Audio detent feedback."
+ * description="Vertical studio console fader with sculpted dual-bevel concave cap, magnetic center detent snap, mouse-wheel & Shift fine-tuning, Home/End/PageUp/PageDown, double-click reset, calibrated dB scale, and Web Audio detent feedback."
  */
 
 import * as React from "react";
@@ -47,6 +47,7 @@ export function DetentFader({
 }: DetentFaderProps) {
   const { theme, playSound } = useDial();
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
+  const [dragging, setDragging] = React.useState(false);
   const trackRef = React.useRef<HTMLDivElement | null>(null);
   const lastBucketRef = React.useRef<number>(-1);
   const dragFineRef = React.useRef<{ startY: number; startVal: number } | null>(null);
@@ -99,6 +100,7 @@ export function DetentFader({
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     e.currentTarget.focus();
+    setDragging(true);
     dragFineRef.current = { startY: e.clientY, startVal: current };
     updateFromClientY(e.clientY, e.shiftKey);
   };
@@ -109,7 +111,17 @@ export function DetentFader({
   };
 
   const handlePointerUp = () => {
+    setDragging(false);
     dragFineRef.current = null;
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    e.preventDefault();
+    const dir = e.deltaY < 0 ? 1 : -1;
+    const fineStep = Math.max(step / 5, (max - min) / 400);
+    const inc = e.shiftKey ? fineStep : step * 2;
+    commit(current + dir * inc, e.shiftKey ? fineStep : undefined);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -147,6 +159,7 @@ export function DetentFader({
 
   const detentNorm =
     detentValue !== undefined ? normalizeValue(detentValue, min, max) : null;
+  const atDetent = detentValue !== undefined && Math.abs(current - detentValue) < 1e-6;
 
   const capRadiusClass =
     theme === "rams"
@@ -156,6 +169,41 @@ export function DetentFader({
         : theme === "oscilloscope"
           ? "rounded-[8px]"
           : "rounded-[3px]";
+
+  const renderScaleTicks = (side: "left" | "right") => (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "relative flex flex-col justify-between",
+        side === "left" ? "items-end" : "items-start",
+      )}
+      style={{ height }}
+    >
+      {Array.from({ length: 13 }).map((_, idx) => {
+        const isMajor = idx === 0 || idx === 6 || idx === 12;
+        const isMid = idx % 3 === 0 && !isMajor;
+        return (
+          <span
+            key={idx}
+            className={cn(
+              "block bg-[var(--dial-border-strong)]",
+              isMajor ? "h-[2px] w-3 opacity-90" : isMid ? "h-px w-2 opacity-65" : "h-px w-1 opacity-40",
+            )}
+          />
+        );
+      })}
+      {detentNorm !== null && (
+        <span
+          className="pointer-events-none absolute h-[2px] w-3.5 rounded-full"
+          style={{
+            bottom: `${detentNorm * 100}%`,
+            backgroundColor: atDetent ? colorVar : "var(--dial-accent)",
+            opacity: atDetent ? 1 : 0.72,
+          }}
+        />
+      )}
+    </div>
+  );
 
   return (
     <div
@@ -170,22 +218,7 @@ export function DetentFader({
       </span>
 
       <div className="flex items-center gap-2">
-        {/* Calibrated left tick scale */}
-        <div
-          aria-hidden="true"
-          className="flex flex-col justify-between"
-          style={{ height }}
-        >
-          {Array.from({ length: 11 }).map((_, idx) => (
-            <span
-              key={idx}
-              className={cn(
-                "block h-px bg-[var(--dial-border-strong)]",
-                idx % 5 === 0 ? "w-2.5 opacity-90" : "w-1.5 opacity-50",
-              )}
-            />
-          ))}
-        </div>
+        {renderScaleTicks("left")}
 
         {/* Slotted fader track */}
         <div
@@ -202,17 +235,25 @@ export function DetentFader({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onWheel={handleWheel}
           onKeyDown={handleKeyDown}
           onDoubleClick={() => {
             commit(detentValue ?? defaultValue);
             playSound("click");
           }}
-          title="Drag vertically or use Arrow/Shift+Arrow/Home/End (double-click to reset)"
-          className="dial-focus-ring relative flex w-10 cursor-ns-resize items-center justify-center touch-none"
+          title="Drag vertically, scroll wheel, or use Arrow/Shift+Arrow/Home/End (double-click to reset)"
+          className={cn(
+            "dial-focus-ring relative flex w-10 items-center justify-center touch-none",
+            dragging ? "cursor-grabbing" : "cursor-ns-resize",
+          )}
           style={{ height }}
         >
-          {/* Recessed slot channel */}
-          <div className="dial-recessed relative h-full w-2.5 overflow-hidden rounded-full">
+          {/* Deep recessed slot channel with subtle metallic inner lip */}
+          <div className="dial-recessed relative h-full w-3 overflow-hidden rounded-full border border-[var(--dial-border-strong)]/60 shadow-[inset_0_2px_6px_rgba(0,0,0,0.42)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-1 left-1/2 w-px -translate-x-1/2 bg-black/30"
+            />
             <div
               className="absolute right-0 bottom-0 left-0 rounded-full transition-[height] duration-75"
               style={{
@@ -226,48 +267,44 @@ export function DetentFader({
           {detentNorm !== null && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 left-0 h-px bg-[var(--dial-accent)]/70"
-              style={{ bottom: `${detentNorm * 100}%` }}
+              className="pointer-events-none absolute right-0 left-0 h-[2px] opacity-80"
+              style={{
+                bottom: `${detentNorm * 100}%`,
+                backgroundColor: atDetent ? colorVar : "var(--dial-accent)",
+              }}
             />
           )}
 
-          {/* Era-adaptive machined console fader cap */}
+          {/* Sculpted era-adaptive dual-bevel concave studio console fader cap */}
           <div
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute left-1/2 flex h-7 w-9 -translate-x-1/2 translate-y-1/2 flex-col items-center justify-center gap-0.5 border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] shadow-[0_3px_8px_rgba(0,0,0,0.32),inset_0_1px_0_var(--dial-bevel-light)]",
+              "pointer-events-none absolute left-1/2 flex h-7 w-9 -translate-x-1/2 translate-y-1/2 flex-col items-center justify-between overflow-hidden border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] py-1 transition-shadow duration-150",
               capRadiusClass,
             )}
             style={{
               bottom: `${norm * 100}%`,
+              backgroundImage:
+                "linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(0,0,0,0.12) 44%, rgba(0,0,0,0.22) 50%, rgba(255,255,255,0.16) 58%, rgba(0,0,0,0.18) 100%)",
+              boxShadow: dragging
+                ? `0 6px 12px rgba(0,0,0,0.42), inset 0 1px 0 var(--dial-bevel-light), 0 0 0 1px ${colorVar}`
+                : "0 4px 9px rgba(0,0,0,0.36), inset 0 1px 0 var(--dial-bevel-light), inset 0 -1px 0 rgba(0,0,0,0.25)",
               clipPath:
                 theme === "avionics"
                   ? "polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px)"
                   : undefined,
             }}
           >
-            <span className="h-px w-5 bg-[var(--dial-border-strong)]/60" />
-            <span className="h-[2px] w-6 rounded-full" style={{ backgroundColor: colorVar }} />
-            <span className="h-px w-5 bg-[var(--dial-border-strong)]/60" />
+            <span className="h-px w-6 bg-[var(--dial-border-strong)]/55" />
+            <span
+              className="h-[2px] w-7 rounded-full shadow-[0_0_4px_rgba(0,0,0,0.35)]"
+              style={{ backgroundColor: colorVar }}
+            />
+            <span className="h-px w-6 bg-[var(--dial-border-strong)]/55" />
           </div>
         </div>
 
-        {/* Right tick scale */}
-        <div
-          aria-hidden="true"
-          className="flex flex-col justify-between"
-          style={{ height }}
-        >
-          {Array.from({ length: 11 }).map((_, idx) => (
-            <span
-              key={idx}
-              className={cn(
-                "block h-px bg-[var(--dial-border-strong)]",
-                idx % 5 === 0 ? "w-2.5 opacity-90" : "w-1.5 opacity-50",
-              )}
-            />
-          ))}
-        </div>
+        {renderScaleTicks("right")}
       </div>
 
       {label && <span className="dial-etched text-center">{label}</span>}

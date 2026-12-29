@@ -189,7 +189,7 @@ class DialAudioEngine {
     this.playDetent(0.62, volume);
   }
 
-  /** Analog synth tone for StepSequencer & Modular Patch Lab */
+  /** Analog synth tone for StepSequencer, Hero Synth, FieldRecorder & Modular Patch Lab */
   playSynthTone(options: {
     frequency?: number;
     waveform?: OscillatorType;
@@ -197,6 +197,10 @@ class DialAudioEngine {
     resonance?: number;
     duration?: number;
     volume?: number;
+    /** Subtle detuned second oscillator in cents for lush analog unison warmth */
+    detuneCents?: number;
+    /** Optional sub-octave harmonic blend (0..0.6) */
+    subMix?: number;
   } = {}): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -208,6 +212,8 @@ class DialAudioEngine {
       resonance = 4,
       duration = 0.18,
       volume = 0.14,
+      detuneCents = 5,
+      subMix = 0.18,
     } = options;
 
     const t = ctx.currentTime;
@@ -230,11 +236,67 @@ class DialAudioEngine {
     amp.gain.exponentialRampToValueAtTime(0.0001, t + duration);
 
     osc.connect(filter);
+
+    // Optional warm detuned unison layer
+    let detuneOsc: OscillatorNode | null = null;
+    if (detuneCents > 0) {
+      detuneOsc = ctx.createOscillator();
+      detuneOsc.type = waveform;
+      detuneOsc.frequency.setValueAtTime(frequency, t);
+      detuneOsc.detune.setValueAtTime(detuneCents, t);
+      const detuneGain = ctx.createGain();
+      detuneGain.gain.setValueAtTime(0.38, t);
+      detuneOsc.connect(detuneGain);
+      detuneGain.connect(filter);
+    }
+
+    // Optional warm sub-octave body
+    let subOsc: OscillatorNode | null = null;
+    if (subMix > 0) {
+      subOsc = ctx.createOscillator();
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(Math.max(40, frequency * 0.5), t);
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(Math.min(0.6, subMix), t);
+      subOsc.connect(subGain);
+      subGain.connect(filter);
+    }
+
     filter.connect(amp);
     amp.connect(ctx.destination);
 
     osc.start(t);
     osc.stop(t + duration + 0.02);
+    if (detuneOsc) {
+      detuneOsc.start(t);
+      detuneOsc.stop(t + duration + 0.02);
+    }
+    if (subOsc) {
+      subOsc.start(t);
+      subOsc.stop(t + duration + 0.02);
+    }
+  }
+
+  /** Play a warm polyphonic triad chord (e.g. Hero Synth CHORD mode) */
+  playChordTone(options: {
+    frequencies: number[];
+    waveform?: OscillatorType;
+    cutoff?: number;
+    resonance?: number;
+    duration?: number;
+    volume?: number;
+  }): void {
+    const { frequencies, volume = 0.14, ...rest } = options;
+    const perVoice = volume / Math.max(1, Math.sqrt(frequencies.length));
+    for (const freq of frequencies) {
+      this.playSynthTone({
+        ...rest,
+        frequency: freq,
+        volume: perVoice,
+        detuneCents: 3,
+        subMix: 0.08,
+      });
+    }
   }
 
   play(kind: TactileSoundKind, normalizedValue = 0.5): void {

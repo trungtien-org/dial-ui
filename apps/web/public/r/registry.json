@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@trungtien-org/dial-ui",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "homepage": "https://trungtien-org.github.io/dial-ui",
   "items": [
     {
@@ -1335,7 +1335,7 @@
       "name": "detent-fader",
       "type": "registry:block",
       "title": "DetentFader",
-      "description": "Vertical studio console fader with era-adaptive machined cap, magnetic center detent snap, Shift+Arrow fine-tuning, Home/End/PageUp/PageDown, double-click reset, calibrated dB scale, and Web Audio detent feedback.",
+      "description": "Vertical studio console fader with sculpted dual-bevel concave cap, magnetic center detent snap, mouse-wheel & Shift fine-tuning, Home/End/PageUp/PageDown, double-click reset, calibrated dB scale, and Web Audio detent feedback.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
@@ -1729,7 +1729,7 @@
       "name": "patch-cable-board",
       "type": "registry:block",
       "title": "PatchCableBoard",
-      "description": "Interactive Eurorack 3.5mm modular patch bay with catenary-curve gravity cables, animated CV signal pulses, click-or-drag patching, and Web Audio jack insertion acoustics.",
+      "description": "Interactive Eurorack 3.5mm modular patch bay with catenary-curve gravity cables, live pointer drag-to-patch preview, animated CV signal pulses, machined hex-nut bushings, click-to-patch, and Web Audio jack insertion acoustics.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
@@ -1830,7 +1830,7 @@
       "name": "rotary-knob",
       "type": "registry:block",
       "title": "RotaryKnob",
-      "description": "Tactile machined rotary encoder with calibrated tick arc, era-adaptive hardware cap geometry, detent stops, Shift+Arrow/Shift+Drag fine-tuning, Home/End/PageUp/PageDown, double-click reset, ARIA slider semantics, and Web Audio detent click.",
+      "description": "Tactile machined rotary encoder with stationary top-left studio lighting, conic brushed-metal sheen, calibrated major/minor tick arc, era-adaptive cap geometry, detent stops, Shift fine-tuning, Home/End/PageUp/PageDown, double-click reset, ARIA slider semantics, and Web Audio detent click.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"

@@ -4,7 +4,7 @@ import { runMcpServer } from "./commands/mcp";
 import { findLocalRegistryDir, handleSkillCommand } from "./commands/skill";
 
 declare const __DIAL_CLI_VERSION__: string | undefined;
-const CLI_VERSION = typeof __DIAL_CLI_VERSION__ === "string" ? __DIAL_CLI_VERSION__ : "2.2.0";
+const CLI_VERSION = typeof __DIAL_CLI_VERSION__ === "string" ? __DIAL_CLI_VERSION__ : "2.3.0";
 
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/dial-ui/r";
 const COMPONENTS_CONFIG_FILE = "components.json";

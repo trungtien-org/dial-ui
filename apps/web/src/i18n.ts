@@ -117,7 +117,7 @@ export const COPY: Record<Lang, CopyDict> = {
       installHint:
         "Recommended: install any of 102 items directly via shadcn Registry URL. (@trungtien-org/dial-ui & CLI currently ship via GitHub / tarball; npmjs.org publish pending.)",
       deckTitle: "LIVE SYNTH INSTRUMENT · MODEL DL-02",
-      deckHint: "Play keys (A–K), twist knobs, lift BOOST guard, or switch eras above.",
+      deckHint: "Hit PLAY ARP, switch patch presets, play keys (A–K), twist knobs, or flip BOOST.",
       stats: {
         themes: "5 Eras × Light/Dark",
         components: "54 Accessible Base UI",
@@ -178,7 +178,7 @@ export const COPY: Record<Lang, CopyDict> = {
       bench: "Field Instrument Workbench",
     },
     ecosystem: {
-      eyebrow: "AI-NATIVE ECOSYSTEM · v2.2.0",
+      eyebrow: "AI-NATIVE ECOSYSTEM · v2.3.0",
       title: "Install via shadcn Registry, standalone CLI, MCP, or Skills.",
       subtitle:
         "Designed for both human craftspeople and AI coding agents: 100% real shadcn /r/*.json endpoints with full-URL dependencies, llms.txt, offline-bundled stdio MCP server, and 8 modular dial-* skills.",
@@ -188,7 +188,7 @@ export const COPY: Record<Lang, CopyDict> = {
       skillsTitle: "4. Modular AI Skills (8 dial-*)",
     },
     footer: {
-      note: "dial-ui v2.2.0 — Open-source tactile hardware & analog synth UI library under trungtien-org. Crafted with smooth vector geometry, zero pixel art.",
+      note: "dial-ui v2.3.0 — Open-source tactile hardware & analog synth UI library under trungtien-org. Crafted with smooth vector geometry, zero pixel art.",
       links: {
         releases: "Releases",
         registry: "Registry JSON",
@@ -218,7 +218,7 @@ export const COPY: Record<Lang, CopyDict> = {
       installHint:
         "Khuyên dùng: cài trực tiếp 102 mục qua URL Registry của shadcn. (Gói @trungtien-org/dial-ui & CLI hiện phân phối qua GitHub/tarball, chưa publish npmjs.org.)",
       deckTitle: "NHẠC CỤ SYNTH TRỰC TIẾP · MẪU DL-02",
-      deckHint: "Bấm phím đàn (A–K), xoay núm, bật nắp BOOST hoặc đổi kỷ nguyên ở trên.",
+      deckHint: "Nhấn PLAY ARP, đổi patch preset, bấm phím (A–K), xoay núm hoặc bật nắp BOOST.",
       stats: {
         themes: "5 Kỷ nguyên × Sáng/Tối",
         components: "54 Base UI Chuẩn A11y",
@@ -279,7 +279,7 @@ export const COPY: Record<Lang, CopyDict> = {
       bench: "Bàn Đo Kỹ thuật Trường (ET-66)",
     },
     ecosystem: {
-      eyebrow: "HỆ SINH THÁI AI-NATIVE · v2.2.0",
+      eyebrow: "HỆ SINH THÁI AI-NATIVE · v2.3.0",
       title: "Cài ngay qua shadcn Registry, CLI độc lập, MCP hoặc Skills.",
       subtitle:
         "Thiết kế cho cả kỹ sư giao diện lẫn AI coding agent: endpoint /r/*.json chuẩn shadcn với full-URL dependencies, llms.txt, máy chủ MCP stdio đóng gói sẵn tài nguyên offline và bộ 8 kỹ năng dial-*.",
@@ -289,7 +289,7 @@ export const COPY: Record<Lang, CopyDict> = {
       skillsTitle: "4. Bộ 8 Kỹ năng AI Mô-đun (dial-*)",
     },
     footer: {
-      note: "dial-ui v2.2.0 — Thư viện UI phần cứng xúc giác & synth analog mã nguồn mở thuộc trungtien-org. Đồ họa vector mượt chuẩn xác, hoàn toàn không phải pixel art.",
+      note: "dial-ui v2.3.0 — Thư viện UI phần cứng xúc giác & synth analog mã nguồn mở thuộc trungtien-org. Đồ họa vector mượt chuẩn xác, hoàn toàn không phải pixel art.",
       links: {
         releases: "Phát hành",
         registry: "Registry JSON",

@@ -1,31 +1,56 @@
-# `@trungtien-org/dial-ui-cli` (v2.2.0)
+# `@trungtien-org/dial-ui-cli` (`v2.3.0`)
 
-Standalone CLI & zero-dependency stdio MCP Server for **`dial-ui`** — Tactile Hardware & Synth UI Library for React 19 + Tailwind CSS v4.
+Standalone offline-bundled CLI & zero-dependency stdio MCP Server for **`dial-ui`** — Tactile Hardware & Analog Synth UI Library for React 19 + Tailwind CSS v4.
 
-Ships with bundled offline Registry JSON assets (`102+` items), `llms.txt`, and all 8 modular `dial-*` AI skills inside `dist/assets/` (with automatic fallback to `https://trungtien-org.github.io/dial-ui/r/`).
+Bundles all **`102` Registry JSON items**, **`llms.txt`**, and all **`8` modular `dial-*` AI skills** directly inside `dist/assets/` (with automatic remote fallback to `https://trungtien-org.github.io/dial-ui/r/`), so every CLI command and MCP tool works reliably from any directory outside the monorepo (including `/tmp`).
 
-> Note: `@trungtien-org/dial-ui-cli` is currently distributed via GitHub / local build (`node packages/cli/dist/index.js`) and is not yet published to `npmjs.org`. For zero-install usage in any React + Tailwind v4 project, use the shadcn Registry URL directly:
+> **Distribution status:** `@trungtien-org/dial-ui-cli` (`v2.3.0`) is currently distributed via **GitHub source / local build (`node packages/cli/dist/index.js`)** and has **not yet been published to `npmjs.org`**. For instant zero-install component installation in any React 19 + Tailwind v4 project, use the `shadcn` Registry URL directly:
 >
 > ```bash
 > npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
 > ```
 
-## CLI & MCP Commands
+---
+
+## CLI Commands
 
 ```bash
-# Configure @dial-ui registry in components.json
-dial-ui init
+# Check version (2.3.0)
+node packages/cli/dist/index.js --version
 
-# List all components & tactile hardware blocks (works offline from anywhere)
-dial-ui list
+# Configure @dial-ui registry in components.json
+node packages/cli/dist/index.js init
+
+# List all 102 registry items (works offline from any directory)
+node packages/cli/dist/index.js list
 
 # Install registry items with automatic dependency resolution
-dial-ui add rotary-knob detent-fader field-recorder oscilloscope-canvas
+node packages/cli/dist/index.js add rotary-knob detent-fader field-recorder patch-cable-board
 
-# List and install modular AI skills (dial-*)
-dial-ui skill list
-dial-ui skill add all
+# List and install modular AI skills (8 dial-* skills)
+node packages/cli/dist/index.js skill list
+node packages/cli/dist/index.js skill add all
 
-# Start built-in stdio MCP server (JSON-RPC 2.0)
-dial-ui mcp
+# Start built-in stdio MCP server (JSON-RPC 2.0, 7 tools + 3 resources)
+node packages/cli/dist/index.js mcp
 ```
+
+## Stdio MCP Server (`mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "dial-ui": {
+      "command": "node",
+      "args": ["/path/to/dial-ui/packages/cli/dist/index.js", "mcp"]
+    }
+  }
+}
+```
+
+- **7 Tools:** `list_components`, `search_components`, `get_component`, `list_themes_and_tokens`, `list_skills`, `get_skill`, `generate_synth_patch_spec`
+- **3 Resources:** `dial-ui://registry`, `dial-ui://themes`, `dial-ui://skills`
+
+## License
+
+MIT © 2026 [trungtien-org](https://github.com/trungtien-org). See [LICENSE](./LICENSE).
