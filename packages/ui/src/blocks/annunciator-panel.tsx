@@ -67,7 +67,7 @@ export function AnnunciatorPanel({
             if (e.key === " " || e.key === "Enter") setLampTest(true);
           }}
           onKeyUp={() => setLampTest(false)}
-          className="dial-tactile dial-focus-ring cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-widest text-[var(--dial-fg)] uppercase"
+          className="dial-tactile dial-focus-ring cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-widest text-[var(--dial-fg)] uppercase"
         >
           LAMP TEST
         </button>
@@ -83,7 +83,7 @@ export function AnnunciatorPanel({
               onItemClick?.(item.id);
             }}
             className={cn(
-              "dial-focus-ring flex min-h-11 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border px-2.5 py-2 text-center font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.09em] uppercase transition-all",
+              "dial-focus-ring flex min-h-11 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border px-2.5 py-2 text-center font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.09em] uppercase transition-[transform,opacity,background-color,border-color,color,box-shadow]",
               toneClass(item.state),
             )}
           >

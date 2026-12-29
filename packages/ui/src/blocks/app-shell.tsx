@@ -67,7 +67,7 @@ export function AppShell({
             {brand}
           </span>
         </div>
-        <div className="flex items-center gap-2 font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+        <div className="flex items-center gap-2 font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
           <span className="h-2 w-2 rounded-full bg-[var(--dial-success)] shadow-[0_0_6px_var(--dial-success)]" />
           <span>BUS NOMINAL</span>
         </div>
@@ -77,7 +77,7 @@ export function AppShell({
       <div className="flex flex-1 flex-col sm:flex-row">
         <aside
           className={cn(
-            "border-b border-[var(--dial-border)] bg-[var(--dial-recessed)] p-2 transition-all sm:border-r sm:border-b-0",
+            "border-b border-[var(--dial-border)] bg-[var(--dial-recessed)] p-2 transition-[transform,opacity,background-color,border-color,color,box-shadow] sm:border-r sm:border-b-0",
             collapsed ? "sm:w-14" : "sm:w-44",
           )}
         >
@@ -105,7 +105,7 @@ export function AppShell({
                     {!collapsed && <span className="truncate">{item.label}</span>}
                   </span>
                   {!collapsed && item.badge && (
-                    <span className="rounded bg-black/15 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px]">
+                    <span className="rounded bg-black/15 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px]">
                       {item.badge}
                     </span>
                   )}

@@ -43,7 +43,7 @@ export function StatBar({ stats = DEFAULT_STATS, className, ...props }: StatBarP
             {item.delta && (
               <span
                 className={cn(
-                  "dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] font-bold",
+                  "dial-tabular font-[family-name:var(--dial-font-mono)] text-[11px] font-bold",
                   item.positive ? "text-[var(--dial-success)]" : "text-[var(--dial-danger)]",
                 )}
               >

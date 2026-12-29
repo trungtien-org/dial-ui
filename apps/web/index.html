@@ -3,17 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dial-ui — Tactile Hardware &amp; Synth UI Library</title>
+    <title>dial-ui — Tactile Hardware &amp; Synth UI Library (v2.2)</title>
     <meta
       name="description"
-      content="Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 across 5 hardware eras (Rams, Field, Eurorack, Avionics, Oscilloscope)."
+      content="Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 across 5 hardware eras (Rams, Field, Eurorack, Avionics, Oscilloscope). 102 shadcn-compatible registry items."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="dial-ui" />
+    <meta property="og:title" content="dial-ui — Tactile Hardware &amp; Synth UI Library" />
+    <meta
+      property="og:description"
+      content="One unified React 19 + Tailwind v4 hardware component API across 5 industrial eras (Rams, Field, Eurorack, Avionics, Oscilloscope) with playable Web Audio acoustics and shadcn Registry JSON."
+    />
+    <meta property="og:url" content="https://trungtien-org.github.io/dial-ui/" />
+    <meta property="og:image" content="https://trungtien-org.github.io/dial-ui/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="dial-ui — Tactile Hardware &amp; Synth UI Library" />
+    <meta
+      name="twitter:description"
+      content="Tactile hardware & analog synth React 19 + Tailwind v4 UI library across 5 eras with playable synth instruments and 102 shadcn registry items."
+    />
+    <meta name="twitter:image" content="https://trungtien-org.github.io/dial-ui/og.png" />
+    <meta name="theme-color" content="#eae6dc" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var spa = params.get("spa");
+          if (spa && spa.startsWith("/")) {
+            var base = window.location.pathname.replace(/\/+$/, "");
+            window.history.replaceState(null, "", base + spa);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="dial-chassis min-h-screen antialiased">
     <div id="root"></div>

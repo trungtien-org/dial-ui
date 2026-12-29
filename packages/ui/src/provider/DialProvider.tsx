@@ -68,10 +68,10 @@ export function DialProvider({
   defaultTactileFeel = "crisp",
   tactileFeel: controlledFeel,
   onTactileFeelChange,
-  defaultSound = true,
+  defaultSound = false,
   sound: controlledSound,
   onSoundChange,
-  defaultReducedMotion = false,
+  defaultReducedMotion,
   reducedMotion: controlledReducedMotion,
   target = "root",
   className,
@@ -81,8 +81,34 @@ export function DialProvider({
   const [uncontrolledDensity, setUncontrolledDensity] = React.useState<DialDensity>(defaultDensity);
   const [uncontrolledFeel, setUncontrolledFeel] = React.useState<DialTactileFeel>(defaultTactileFeel);
   const [uncontrolledSound, setUncontrolledSound] = React.useState<boolean>(defaultSound);
-  const [uncontrolledReducedMotion, setUncontrolledReducedMotion] =
-    React.useState<boolean>(defaultReducedMotion);
+  const [uncontrolledReducedMotion, setUncontrolledReducedMotion] = React.useState<boolean>(() => {
+    if (defaultReducedMotion !== undefined) return defaultReducedMotion;
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    return false;
+  });
+
+  // Live-sync OS prefers-reduced-motion preference when not explicitly controlled
+  React.useEffect(() => {
+    if (
+      controlledReducedMotion !== undefined ||
+      defaultReducedMotion !== undefined ||
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return;
+    }
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (event: MediaQueryListEvent) => {
+      setUncontrolledReducedMotion(event.matches);
+    };
+    setUncontrolledReducedMotion(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => {
+      mq.removeEventListener?.("change", onChange);
+    };
+  }, [controlledReducedMotion, defaultReducedMotion]);
 
   const theme = controlledTheme ?? uncontrolledTheme;
   const mode = controlledMode ?? uncontrolledMode;

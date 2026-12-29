@@ -50,7 +50,7 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
             <div className="font-[family-name:var(--dial-font-display)] text-sm font-bold text-[var(--dial-fg)]">
               Operator Console
             </div>
-            <div className="dial-etched text-[9px]">
+            <div className="dial-etched text-[11px]">
               {unlocked ? "CLEARANCE GRANTED" : "LEVEL-2 AUTH REQUIRED"}
             </div>
           </div>
@@ -88,7 +88,7 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="dial-recessed h-9 px-3 text-xs text-[var(--dial-fg)] outline-none focus:border-[var(--dial-accent)]"
+                className="dial-recessed h-9 px-3 text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] focus:border-[var(--dial-accent)]"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -97,7 +97,7 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="dial-recessed h-9 px-3 text-xs text-[var(--dial-fg)] outline-none focus:border-[var(--dial-accent)]"
+                className="dial-recessed h-9 px-3 text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] focus:border-[var(--dial-accent)]"
               />
             </div>
           </>

@@ -89,7 +89,7 @@ export function TagInput({
         }}
         placeholder={tags.length >= maxTags ? "MAX TAGS REACHED" : placeholder}
         disabled={tags.length >= maxTags}
-        className="min-w-[120px] flex-1 bg-transparent text-xs text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+        className="min-w-[120px] flex-1 bg-transparent text-xs text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]"
       />
     </div>
   );

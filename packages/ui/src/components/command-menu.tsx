@@ -110,12 +110,16 @@ export function CommandMenu({
           role="dialog"
           aria-modal="true"
           aria-label="Command menu"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-[12vh] backdrop-blur-[2px]"
-          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]"
         >
+          <button
+            type="button"
+            aria-label="Dismiss command menu"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
+          />
           <div
-            className="dial-panel-elevated w-full max-w-lg overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="dial-panel-elevated relative z-10 w-full max-w-lg overflow-hidden"
             onKeyDown={(e) => {
               if (e.key === "Escape") setOpen(false);
               if (e.key === "ArrowDown") {
@@ -136,14 +140,13 @@ export function CommandMenu({
               <SearchIcon size={16} className="text-[var(--dial-accent)]" />
               <input
                 type="text"
-                autoFocus
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setActiveIndex(0);
                 }}
                 placeholder={placeholder}
-                className="w-full bg-transparent text-sm text-[var(--dial-fg)] outline-none placeholder:text-[var(--dial-muted)]"
+                className="dial-focus-ring w-full bg-transparent text-sm text-[var(--dial-fg)] placeholder:text-[var(--dial-muted)]"
               />
               <button
                 type="button"
@@ -182,7 +185,7 @@ export function CommandMenu({
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       {item.group && (
-                        <span className="font-[family-name:var(--dial-font-mono)] text-[10px] uppercase opacity-70">
+                        <span className="font-[family-name:var(--dial-font-mono)] text-[11px] uppercase opacity-70">
                           {item.group}
                         </span>
                       )}

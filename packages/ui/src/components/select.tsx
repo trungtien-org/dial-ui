@@ -74,7 +74,7 @@ export function Select({
                 key={opt.value}
                 value={opt.value}
                 className={cn(
-                  "flex cursor-pointer items-center justify-between gap-3 rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-sm text-[var(--dial-fg)] outline-none select-none",
+                  "flex cursor-pointer items-center justify-between gap-3 rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-sm text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] select-none",
                   "data-[highlighted]:bg-[var(--dial-accent)] data-[highlighted]:text-[var(--dial-accent-fg)]",
                 )}
               >
@@ -85,7 +85,7 @@ export function Select({
                   <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 </span>
                 {opt.badge && (
-                  <span className="font-[family-name:var(--dial-font-mono)] text-[10px] opacity-75">
+                  <span className="font-[family-name:var(--dial-font-mono)] text-[11px] opacity-75">
                     {opt.badge}
                   </span>
                 )}

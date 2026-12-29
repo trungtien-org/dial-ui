@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { runMcpServer } from "./commands/mcp";
-import { handleSkillCommand } from "./commands/skill";
+import { findLocalRegistryDir, handleSkillCommand } from "./commands/skill";
+
+declare const __DIAL_CLI_VERSION__: string | undefined;
+const CLI_VERSION = typeof __DIAL_CLI_VERSION__ === "string" ? __DIAL_CLI_VERSION__ : "2.2.0";
 
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/dial-ui/r";
 const COMPONENTS_CONFIG_FILE = "components.json";
@@ -113,16 +116,27 @@ function stripTemplateFromRegistry(value: string): string {
   return value.replace(/\/\{name\}\.json$/, "").replace(/\/+$/, "");
 }
 
+function extractItemSlug(raw: string): string {
+  const trimmed = raw.trim();
+  const urlMatch = trimmed.match(/\/r\/([^/?#]+?)(?:\.json)?(?:[?#].*)?$/);
+  if (urlMatch) return urlMatch[1];
+  return trimmed.replace(/^@dial-ui\//, "").replace(/\.json$/, "");
+}
+
 function readComponentsConfig(cwd: string): ComponentsConfig | null {
   const configPath = path.join(cwd, COMPONENTS_CONFIG_FILE);
   if (!fs.existsSync(configPath)) return null;
   return JSON.parse(fs.readFileSync(configPath, "utf8")) as ComponentsConfig;
 }
 
-function resolveRegistry(args: ParsedArgs): string {
+function resolveRegistry(args: ParsedArgs, preferLocalAssets = true): string {
   if (args.registry) return stripTemplateFromRegistry(args.registry);
   const configured = readComponentsConfig(args.cwd)?.registries?.["@dial-ui"];
   if (configured) return stripTemplateFromRegistry(configured);
+  if (preferLocalAssets) {
+    const localOrBundled = findLocalRegistryDir(args.cwd);
+    if (localOrBundled) return localOrBundled;
+  }
   return DEFAULT_REGISTRY_URL;
 }
 
@@ -136,25 +150,43 @@ function resolveSafeOutputPath(cwd: string, targetRel: string): string {
   return resolvedOut;
 }
 
-async function fetchJson<T>(registry: string, filename: string): Promise<T> {
+async function fetchJson<T>(registry: string, filename: string, cwd: string): Promise<T> {
   if (!isRemoteRegistry(registry)) {
     const filePath = path.resolve(registry, filename);
-    if (!fs.existsSync(filePath)) {
-      throw new Error(`Local registry file not found: ${filePath}`);
+    if (fs.existsSync(filePath)) {
+      return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
     }
-    return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
+    // Fallback to remote registry if local file is missing
+    const remoteUrl = `${DEFAULT_REGISTRY_URL}/${filename}`;
+    const res = await fetch(remoteUrl);
+    if (!res.ok) {
+      throw new Error(`Local registry file not found (${filePath}) and remote fallback failed (HTTP ${res.status})`);
+    }
+    return (await res.json()) as T;
   }
 
   const url = `${registry.replace(/\/+$/, "")}/${filename}`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${url} (HTTP ${response.status})`);
+  try {
+    const response = await fetch(url);
+    if (response.ok) {
+      return (await response.json()) as T;
+    }
+    throw new Error(`HTTP ${response.status}`);
+  } catch (err) {
+    // Fallback to bundled offline assets when remote fetch fails
+    const bundled = findLocalRegistryDir(cwd);
+    if (bundled) {
+      const localPath = path.join(bundled, filename);
+      if (fs.existsSync(localPath)) {
+        return JSON.parse(fs.readFileSync(localPath, "utf8")) as T;
+      }
+    }
+    throw new Error(`Failed to fetch ${url} (${err instanceof Error ? err.message : String(err)})`);
   }
-  return (await response.json()) as T;
 }
 
 function printHelp(): void {
-  console.log(`dial-ui CLI v1.0.0
+  console.log(`@trungtien-org/dial-ui-cli v${CLI_VERSION}
 
 Usage:
   dial-ui init [--cwd <dir>] [--registry <url|path>] [-y] [-o]
@@ -170,7 +202,7 @@ Usage:
 
 function handleInit(args: ParsedArgs): void {
   const configPath = path.join(args.cwd, COMPONENTS_CONFIG_FILE);
-  const registryValue = normalizeRegistryEntry(resolveRegistry(args));
+  const registryValue = normalizeRegistryEntry(args.registry ?? DEFAULT_REGISTRY_URL);
   const exists = fs.existsSync(configPath);
   fs.mkdirSync(args.cwd, { recursive: true });
 
@@ -193,7 +225,7 @@ function handleInit(args: ParsedArgs): void {
       tsx: true,
       tailwind: {
         config: "",
-        css: "src/styles/index.css",
+        css: "src/styles/dial/index.css",
         baseColor: "neutral",
         cssVariables: true,
       },
@@ -213,8 +245,8 @@ function handleInit(args: ParsedArgs): void {
 }
 
 async function handleList(args: ParsedArgs): Promise<void> {
-  const registry = resolveRegistry(args);
-  const index = await fetchJson<{ items: RegistryIndexItem[] }>(registry, "registry.json");
+  const registry = resolveRegistry(args, true);
+  const index = await fetchJson<{ items: RegistryIndexItem[] }>(registry, "registry.json", args.cwd);
   const groups: Record<"base" | "ui" | "block", RegistryIndexItem[]> = {
     base: [],
     ui: [],
@@ -227,7 +259,7 @@ async function handleList(args: ParsedArgs): Promise<void> {
     else groups.ui.push(item);
   }
 
-  console.log(`dial-ui registry (${registry}) — ${index.items.length} items:`);
+  console.log(`@trungtien-org/dial-ui registry v${CLI_VERSION} (${registry}) — ${index.items.length} items:`);
   for (const key of ["base", "ui", "block"] as const) {
     console.log(`\n[${key}] (${groups[key].length})`);
     for (const item of groups[key]) {
@@ -240,24 +272,24 @@ async function handleAdd(args: ParsedArgs): Promise<void> {
   if (args.positionals.length === 0) {
     throw new Error("Usage: dial-ui add <name...> [--registry <url|path>] [--dry-run] [-o]");
   }
-  const registry = resolveRegistry(args);
+  const registry = resolveRegistry(args, true);
   const visited = new Set<string>();
   const requiredDeps = new Set<string>();
   let written = 0;
   let skipped = 0;
 
   const installItem = async (rawName: string): Promise<void> => {
-    const name = rawName.trim().replace(/^@dial-ui\//, "").replace(/\.json$/, "");
+    const name = extractItemSlug(rawName);
     if (!name || visited.has(name)) return;
     visited.add(name);
 
-    const payload = await fetchJson<RegistryItemPayload>(registry, `${name}.json`);
+    const payload = await fetchJson<RegistryItemPayload>(registry, `${name}.json`, args.cwd);
     for (const dep of payload.registryDependencies ?? []) {
       await installItem(dep);
     }
 
     for (const file of payload.files ?? []) {
-      const targetRel = file.target ?? path.join("src/components", file.path);
+      const targetRel = file.target ?? path.join("src/components/ui", file.path);
       const outPath = resolveSafeOutputPath(args.cwd, targetRel);
       const exists = fs.existsSync(outPath);
 
@@ -321,7 +353,7 @@ async function main(): Promise<void> {
       await runMcpServer({ registry: args.registry, cwd: args.cwd });
       break;
     case "version":
-      console.log("1.0.0");
+      console.log(CLI_VERSION);
       break;
     case "help":
     default:

@@ -38,7 +38,7 @@ export function ControlCenter({
     <div className={cn("dial-panel flex flex-col gap-3.5 p-4", className)} {...props}>
       <div className="flex items-center justify-between">
         <span className="dial-etched">{title}</span>
-        <span className="dial-screen dial-tabular px-2 py-0.5 text-[10px]">
+        <span className="dial-screen dial-tabular px-2 py-0.5 text-[11px]">
           {brightness}% LUM · {gain}% OUT
         </span>
       </div>
@@ -63,7 +63,7 @@ export function ControlCenter({
               )}
             >
               <Icon size={16} />
-              <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-wider">
+              <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-wider">
                 {tile.label}
               </span>
             </button>

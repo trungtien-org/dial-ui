@@ -40,7 +40,7 @@ export const ToggleGroupItem = React.forwardRef<
   <BaseToggle
     ref={ref}
     className={cn(
-      "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-radius-sm)] px-3 py-1.5 font-[family-name:var(--dial-font-mono)] text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dial-muted)] transition-all select-none",
+      "dial-btn inline-flex cursor-pointer items-center justify-center gap-1.5 px-3 py-1.5 font-[family-name:var(--dial-font-mono)] text-xs font-semibold uppercase tracking-[0.06em] text-[var(--dial-muted)] transition-colors select-none",
       "hover:text-[var(--dial-fg)]",
       "data-[pressed]:bg-[var(--dial-accent)] data-[pressed]:text-[var(--dial-accent-fg)] data-[pressed]:shadow-[var(--dial-shadow)]",
       "dial-focus-ring",

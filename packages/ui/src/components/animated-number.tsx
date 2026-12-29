@@ -151,7 +151,7 @@ export function Countdown({
             >
               {cell.val}
             </div>
-            <span className="dial-etched text-[9px]">{cell.label}</span>
+            <span className="dial-etched text-[11px]">{cell.label}</span>
           </div>
           {i < cells.length - 1 && (
             <span className="mb-4 font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-muted)]">

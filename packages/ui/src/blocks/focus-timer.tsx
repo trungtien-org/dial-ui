@@ -57,7 +57,7 @@ export function FocusTimer({
     <div className={cn("dial-panel flex flex-col items-center gap-3.5 p-4", className)} {...props}>
       <div className="flex w-full items-center justify-between">
         <span className="dial-etched">CHRONO FOCUS TIMER</span>
-        <span className="dial-etched text-[10px]">
+        <span className="dial-etched text-[11px]">
           {running ? "RUNNING" : "STANDBY"}
         </span>
       </div>
@@ -83,7 +83,7 @@ export function FocusTimer({
             strokeLinecap="round"
             strokeDasharray={circ}
             strokeDashoffset={circ * (1 - pct)}
-            className="transition-all duration-300"
+            className="transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300"
           />
         </svg>
         <div className="dial-screen dial-tabular absolute flex flex-col items-center justify-center px-3 py-1.5">
@@ -106,7 +106,7 @@ export function FocusTimer({
               setRemaining(p.seconds);
             }}
             className={cn(
-              "cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold",
+              "cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold",
               total === p.seconds
                 ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                 : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",

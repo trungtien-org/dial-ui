@@ -83,19 +83,59 @@ export function OscilloscopeCanvas({
     let phaseOffset = 0;
     let lastTime = performance.now();
 
-    const defaultColor =
-      theme === "oscilloscope"
-        ? "#39ff88"
-        : theme === "avionics"
-          ? "#34f5a3"
+    const screenSpec =
+      theme === "field"
+        ? {
+            bg: "#050507",
+            vignette: "rgba(255, 255, 255, 0.03)",
+            grid: "rgba(255, 255, 255, 0.10)",
+            axis: "rgba(255, 255, 255, 0.24)",
+            primary: "#f8fafc",
+            secondary: "#ff5c28",
+            bloom: 4,
+          }
+        : theme === "rams"
+          ? {
+              bg: "#181715",
+              vignette: "rgba(242, 238, 229, 0.04)",
+              grid: "rgba(242, 238, 229, 0.11)",
+              axis: "rgba(242, 238, 229, 0.26)",
+              primary: "#f59e56",
+              secondary: "#e5d5b7",
+              bloom: 6,
+            }
           : theme === "eurorack"
-            ? "#22d3ee"
-            : theme === "field"
-              ? "#ff5a1f"
-              : "#f05a28";
+            ? {
+                bg: "#080b10",
+                vignette: "rgba(34, 211, 238, 0.05)",
+                grid: "rgba(148, 163, 184, 0.14)",
+                axis: "rgba(148, 163, 184, 0.30)",
+                primary: "#22d3ee",
+                secondary: "#f59e0b",
+                bloom: 9,
+              }
+            : theme === "avionics"
+              ? {
+                  bg: "#03090f",
+                  vignette: "rgba(24, 224, 122, 0.06)",
+                  grid: "rgba(24, 224, 122, 0.14)",
+                  axis: "rgba(24, 224, 122, 0.34)",
+                  primary: "#18e07a",
+                  secondary: "#ffb020",
+                  bloom: 8,
+                }
+              : {
+                  bg: "#040c08",
+                  vignette: "rgba(57, 255, 136, 0.07)",
+                  grid: "rgba(110, 195, 150, 0.16)",
+                  axis: "rgba(110, 195, 150, 0.34)",
+                  primary: "#39ff88",
+                  secondary: "#38bdf8",
+                  bloom: 12,
+                };
 
-    const beamColor = traceColor ?? defaultColor;
-    const secondaryColor = theme === "oscilloscope" ? "#38bdf8" : "#fbbf24";
+    const beamColor = traceColor ?? screenSpec.primary;
+    const secondaryColor = screenSpec.secondary;
 
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -117,21 +157,21 @@ export function OscilloscopeCanvas({
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // Deep CRT phosphor glass background
-      ctx.fillStyle = "#040c08";
+      // Era-adapted instrument display glass background (OLED / Braun / Eurorack / HUD / CRT)
+      ctx.fillStyle = screenSpec.bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle CRT radial vignette
+      // Subtle display vignette
       const grad = ctx.createRadialGradient(w / 2, h / 2, h * 0.1, w / 2, h / 2, w * 0.65);
-      grad.addColorStop(0, "rgba(57, 255, 136, 0.06)");
-      grad.addColorStop(1, "rgba(0, 0, 0, 0.55)");
+      grad.addColorStop(0, screenSpec.vignette);
+      grad.addColorStop(1, "rgba(0, 0, 0, 0.52)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Tektronix 10x8 graticule lines
+      // Calibrated 10x8 graticule lines
       const cols = 10;
       const rows = 8;
-      ctx.strokeStyle = "rgba(110, 195, 150, 0.16)";
+      ctx.strokeStyle = screenSpec.grid;
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let c = 1; c < cols; c++) {
@@ -147,7 +187,7 @@ export function OscilloscopeCanvas({
       ctx.stroke();
 
       // Center crosshairs with calibrated sub-ticks
-      ctx.strokeStyle = "rgba(110, 195, 150, 0.32)";
+      ctx.strokeStyle = screenSpec.axis;
       ctx.beginPath();
       ctx.moveTo(0, h / 2 + 0.5);
       ctx.lineTo(w, h / 2 + 0.5);
@@ -178,7 +218,7 @@ export function OscilloscopeCanvas({
         // Outer soft phosphor bloom
         ctx.strokeStyle = strokeStyle;
         ctx.shadowColor = strokeStyle;
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = screenSpec.bloom;
         ctx.lineWidth = 3.2;
         ctx.globalAlpha = 0.45;
         ctx.beginPath();
@@ -266,7 +306,7 @@ export function OscilloscopeCanvas({
           />
           <span className="dial-etched">{label}</span>
         </div>
-        <div className="flex items-center gap-3 font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)] dial-tabular">
+        <div className="flex items-center gap-3 font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)] dial-tabular">
           <span>{timebaseLabel}</span>
           <span>{voltsLabel}</span>
           <span className="uppercase text-[var(--dial-accent)]">{waveform}</span>
@@ -281,7 +321,7 @@ export function OscilloscopeCanvas({
           style={{ height }}
         />
         {frozen && (
-          <span className="pointer-events-none absolute top-2 right-2 rounded bg-black/70 px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-widest text-[var(--dial-warning)] uppercase">
+          <span className="pointer-events-none absolute top-2 right-2 rounded bg-black/70 px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-widest text-[var(--dial-warning)] uppercase">
             HOLD
           </span>
         )}

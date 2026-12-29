@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trungtien-org.github.io/dial-ui/sitemap.xml

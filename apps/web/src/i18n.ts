@@ -4,9 +4,12 @@ export interface CopyDict {
   nav: {
     overview: string;
     components: string;
+    blocks: string;
     studios: string;
     templates: string;
-    ecosystem: string;
+    icons: string;
+    skills: string;
+    releases: string;
   };
   hero: {
     badge: string;
@@ -39,6 +42,22 @@ export interface CopyDict {
     tabBase: string;
     tabIcons: string;
     searchIcons: string;
+    liveBadge: string;
+    searchPrefix: string;
+    searchPlaceholder: string;
+    clearFilter: string;
+    emptyTitle: string;
+    showAllBtn: string;
+    categories: {
+      all: string;
+      baseForm: string;
+      overlayNav: string;
+      hardware: string;
+      dataOps: string;
+      aiDev: string;
+      workspaceSaas: string;
+      icons: string;
+    };
   };
   studios: {
     eyebrow: string;
@@ -60,7 +79,7 @@ export interface CopyDict {
     eyebrow: string;
     title: string;
     subtitle: string;
-    npmTitle: string;
+    shadcnTitle: string;
     cliTitle: string;
     mcpTitle: string;
     skillsTitle: string;
@@ -68,7 +87,7 @@ export interface CopyDict {
   footer: {
     note: string;
     links: {
-      manifesto: string;
+      releases: string;
       registry: string;
       llms: string;
       github: string;
@@ -81,24 +100,28 @@ export const COPY: Record<Lang, CopyDict> = {
     nav: {
       overview: "Overview",
       components: "Components",
+      blocks: "Blocks",
       studios: "Studios",
       templates: "Templates",
-      ecosystem: "CLI · MCP · Skills",
+      icons: "Icons",
+      skills: "CLI · Skills",
+      releases: "Releases",
     },
     hero: {
       badge: "REACT 19 · TAILWIND V4 · NON-PIXEL VECTOR HARDWARE",
       title: "Tactile hardware craft for modern web instruments.",
       subtitle:
-        "One unified, accessible React API switching effortlessly across 5 industrial design eras — Dieter Rams, Field OLED, Eurorack, Avionics, and CRT Oscilloscope — with real rotary physics and zero-asset Web Audio acoustics.",
+        "One unified, accessible React API switching effortlessly across 5 industrial design eras — Dieter Rams, Field OLED, Eurorack, Avionics, and CRT Oscilloscope — with real rotary physics and playable Web Audio acoustics.",
       ctaPrimary: "Explore Live Studios",
-      ctaSecondary: "Browse 100 Live Components",
-      installHint: "Dual distribution: npm package OR shadcn-compatible Registry JSON (101 items)",
-      deckTitle: "LIVE BENCH INSTRUMENT · MODEL DL-02",
-      deckHint: "Twist knobs, lift the safety guard, or switch hardware eras above.",
+      ctaSecondary: "Browse 101 Live Items",
+      installHint:
+        "Recommended: install any of 102 items directly via shadcn Registry URL. (@trungtien-org/dial-ui & CLI currently ship via GitHub / tarball; npmjs.org publish pending.)",
+      deckTitle: "LIVE SYNTH INSTRUMENT · MODEL DL-02",
+      deckHint: "Play keys (A–K), twist knobs, lift BOOST guard, or switch eras above.",
       stats: {
         themes: "5 Eras × Light/Dark",
         components: "54 Accessible Base UI",
-        hardware: "44 Hardware & App Blocks",
+        hardware: "45 Hardware & App Blocks",
         icons: "71 Vector SVG Icons",
       },
     },
@@ -114,17 +137,33 @@ export const COPY: Record<Lang, CopyDict> = {
       eyebrow: "100% LIVE REGISTRY SHOWCASE",
       title: "Every single component & block, live and interactive.",
       subtitle:
-        "100% of dial-ui's 101 registry items (54 Base UI + 44 Tactile Hardware, Data/Ops, AI/Dev & SaaS Blocks + 71 Vector Icons) rendered live below with search, category filters, JSX inspection, and one-click CLI install.",
-      tabHardware: "Hardware Blocks (15)",
+        "100% of dial-ui's 102 registry items (54 Base UI + 45 Tactile Hardware, FieldRecorder, Data/Ops, AI/Dev & SaaS Blocks + 71 Vector Icons) rendered live with dedicated /docs/:slug pages, TS props tables, and one-click shadcn install.",
+      tabHardware: "Hardware Blocks (16)",
       tabBase: "Base UI Primitives (54)",
       tabIcons: "Technical Vector Icons (71)",
       searchIcons: "Filter 71 technical icons (e.g. wave, knob, radar, calendar)...",
+      liveBadge: "ITEMS LIVE",
+      searchPrefix: "FIND",
+      searchPlaceholder: "Search 101 components & blocks (knob, field-recorder, table, chat, 404)...",
+      clearFilter: "Clear filter",
+      emptyTitle: "No matching components",
+      showAllBtn: "Show all items",
+      categories: {
+        all: "All",
+        baseForm: "Base UI & Form",
+        overlayNav: "Overlay & Navigation",
+        hardware: "Signature Hardware",
+        dataOps: "Data & Ops",
+        aiDev: "AI & Dev",
+        workspaceSaas: "Workspace & SaaS",
+        icons: "Vector Icons",
+      },
     },
     studios: {
       eyebrow: "SIGNATURE INTERACTIVE STUDIOS",
       title: "Real working instruments, not static screenshots.",
       subtitle:
-        "Test tactile physics across AI inference tuning, Eurorack audio synthesis, and aerospace telemetry — all powered purely by dial-ui.",
+        "Test tactile physics across AI inference tuning, Eurorack audio synthesis, TP-7 Field Recorder tape playback, and aerospace telemetry — all powered purely by dial-ui.",
       aiDeck: "AI Model Control Deck",
       synthLab: "Modular Patch Synth & Scope Lab",
       missionRack: "Mission Control Telemetry Rack",
@@ -139,19 +178,19 @@ export const COPY: Record<Lang, CopyDict> = {
       bench: "Field Instrument Workbench",
     },
     ecosystem: {
-      eyebrow: "AI-NATIVE ECOSYSTEM",
-      title: "Ship via npm, Registry JSON, CLI, MCP, or Skills.",
+      eyebrow: "AI-NATIVE ECOSYSTEM · v2.2.0",
+      title: "Install via shadcn Registry, standalone CLI, MCP, or Skills.",
       subtitle:
-        "Designed for both human craftspeople and AI coding agents: deterministic /r/*.json registry endpoints, llms.txt, zero-dependency stdio MCP server, and modular dial-* skills.",
-      npmTitle: "1. Standalone npm Package",
-      cliTitle: "2. CLI & shadcn Registry",
-      mcpTitle: "3. Built-in Stdio MCP Server",
+        "Designed for both human craftspeople and AI coding agents: 100% real shadcn /r/*.json endpoints with full-URL dependencies, llms.txt, offline-bundled stdio MCP server, and 8 modular dial-* skills.",
+      shadcnTitle: "1. Direct shadcn Registry JSON (Recommended — Works Now)",
+      cliTitle: "2. Standalone Package & CLI (@trungtien-org/dial-ui*)",
+      mcpTitle: "3. Built-in Stdio MCP Server (Offline Bundled)",
       skillsTitle: "4. Modular AI Skills (8 dial-*)",
     },
     footer: {
-      note: "dial-ui — Open-source tactile hardware & analog synth UI library under trungtien-org. Crafted with smooth vector geometry, zero pixel art.",
+      note: "dial-ui v2.2.0 — Open-source tactile hardware & analog synth UI library under trungtien-org. Crafted with smooth vector geometry, zero pixel art.",
       links: {
-        manifesto: "Design Manifesto",
+        releases: "Releases",
         registry: "Registry JSON",
         llms: "llms.txt",
         github: "GitHub",
@@ -162,24 +201,28 @@ export const COPY: Record<Lang, CopyDict> = {
     nav: {
       overview: "Tổng quan",
       components: "Thành phần",
+      blocks: "Khối",
       studios: "Phòng Lab",
-      templates: "Mẫu Ứng dụng",
-      ecosystem: "CLI · MCP · Skills",
+      templates: "Mẫu App",
+      icons: "Icon",
+      skills: "CLI · Skills",
+      releases: "Phát hành",
     },
     hero: {
       badge: "REACT 19 · TAILWIND V4 · PHẦN CỨNG VECTOR MƯỢT",
       title: "Nghệ thuật phần cứng xúc giác cho giao diện web hiện đại.",
       subtitle:
-        "Một API React thống nhất và chuẩn tiếp cận, chuyển đổi tức thì qua 5 kỷ nguyên thiết kế công nghiệp — Dieter Rams, Field OLED, Eurorack, Buồng lái Avionics và Máy đo CRT — tích hợp vật lý núm xoay và âm thanh Web Audio không cần file.",
+        "Một API React thống nhất và chuẩn tiếp cận, chuyển đổi tức thì qua 5 kỷ nguyên thiết kế công nghiệp — Dieter Rams, Field OLED, Eurorack, Buồng lái Avionics và Máy đo CRT — tích hợp vật lý núm xoay và đàn synth Web Audio chơi trực tiếp.",
       ctaPrimary: "Mở Phòng Lab Tương tác",
-      ctaSecondary: "Khám phá 100 Thành phần Live",
-      installHint: "Phân phối kép: gói npm độc lập HOẶC Registry JSON tương thích shadcn (101 mục)",
-      deckTitle: "BÀN ĐO TRỰC TIẾP · MẪU DL-02",
-      deckHint: "Hãy xoay núm, bật nắp công tắc bảo vệ, hoặc đổi kỷ nguyên phần cứng phía trên.",
+      ctaSecondary: "Khám phá 101 Mục Live",
+      installHint:
+        "Khuyên dùng: cài trực tiếp 102 mục qua URL Registry của shadcn. (Gói @trungtien-org/dial-ui & CLI hiện phân phối qua GitHub/tarball, chưa publish npmjs.org.)",
+      deckTitle: "NHẠC CỤ SYNTH TRỰC TIẾP · MẪU DL-02",
+      deckHint: "Bấm phím đàn (A–K), xoay núm, bật nắp BOOST hoặc đổi kỷ nguyên ở trên.",
       stats: {
         themes: "5 Kỷ nguyên × Sáng/Tối",
         components: "54 Base UI Chuẩn A11y",
-        hardware: "44 Khối Phần cứng & App",
+        hardware: "45 Khối Phần cứng & App",
         icons: "71 Icon Vector Kỹ thuật",
       },
     },
@@ -195,17 +238,33 @@ export const COPY: Record<Lang, CopyDict> = {
       eyebrow: "TRƯNG BÀY 100% REGISTRY TRỰC TIẾP",
       title: "Có gì khoe hết — 100% thành phần tương tác thật.",
       subtitle:
-        "Toàn bộ 101 mục trong Registry của dial-ui (54 Base UI + 44 khối Phần cứng, Dữ liệu/Ops, AI/Dev & SaaS + 71 Icon Vector) đều chạy demo trực tiếp ngay bên dưới với tìm kiếm nhanh, lọc nhóm, soi mã JSX và chép lệnh CLI.",
-      tabHardware: "Khối Phần cứng (15)",
+        "Toàn bộ 102 mục trong Registry của dial-ui (54 Base UI + 45 khối Phần cứng, FieldRecorder, Dữ liệu/Ops, AI/Dev & SaaS + 71 Icon Vector) đều chạy demo trực tiếp kèm trang tài liệu riêng /docs/:slug, bảng props TypeScript và lệnh shadcn chạy ngay.",
+      tabHardware: "Khối Phần cứng (16)",
       tabBase: "Base UI Cơ bản (54)",
       tabIcons: "Icon Vector Kỹ thuật (71)",
       searchIcons: "Lọc 71 icon kỹ thuật (VD: wave, knob, radar, calendar)...",
+      liveBadge: "THÀNH PHẦN LIVE",
+      searchPrefix: "TÌM",
+      searchPlaceholder: "Tìm trong 101 thành phần & khối (knob, field-recorder, table, chat, 404)...",
+      clearFilter: "Xóa lọc",
+      emptyTitle: "Không tìm thấy thành phần phù hợp",
+      showAllBtn: "Hiện toàn bộ mục",
+      categories: {
+        all: "Tất cả",
+        baseForm: "Base UI & Biểu mẫu",
+        overlayNav: "Overlay & Điều hướng",
+        hardware: "Phần cứng Đặc trưng",
+        dataOps: "Dữ liệu & Vận hành",
+        aiDev: "AI & Lập trình",
+        workspaceSaas: "Không gian & SaaS",
+        icons: "Icon Vector",
+      },
     },
     studios: {
       eyebrow: "PHÒNG LAB TƯƠNG TÁC ĐẶC TRƯNG",
       title: "Nhạc cụ và bàn điều khiển hoạt động thật.",
       subtitle:
-        "Trải nghiệm cảm giác cơ khí qua bàn chỉnh mô hình AI, tủ synth nối dây Eurorack phát âm thanh thật và hệ thống đo đạc hàng không — tất cả dựng thuần bằng dial-ui.",
+        "Trải nghiệm cảm giác cơ khí qua bàn chỉnh mô hình AI, tủ synth nối dây Eurorack phát âm thanh thật, máy ghi âm FieldRecorder và hệ thống đo đạc hàng không — tất cả dựng thuần bằng dial-ui.",
       aiDeck: "Bàn Điều khiển Mô hình AI",
       synthLab: "Phòng Synth Nối dây & Máy đo Sóng",
       missionRack: "Tủ Đo đạc Điều hành Sứ mệnh",
@@ -220,19 +279,19 @@ export const COPY: Record<Lang, CopyDict> = {
       bench: "Bàn Đo Kỹ thuật Trường (ET-66)",
     },
     ecosystem: {
-      eyebrow: "HỆ SINH THÁI AI-NATIVE",
-      title: "Cài đặt qua npm, Registry JSON, CLI, MCP hoặc Skills.",
+      eyebrow: "HỆ SINH THÁI AI-NATIVE · v2.2.0",
+      title: "Cài ngay qua shadcn Registry, CLI độc lập, MCP hoặc Skills.",
       subtitle:
-        "Thiết kế cho cả kỹ sư giao diện lẫn AI coding agent: endpoint /r/*.json chuẩn hóa, llms.txt, máy chủ MCP stdio không phụ thuộc ngoài và bộ 8 kỹ năng dial-* mô-đun.",
-      npmTitle: "1. Gói npm Độc lập",
-      cliTitle: "2. CLI & Registry tương thích shadcn",
-      mcpTitle: "3. Máy chủ MCP Stdio tích hợp sẵn",
+        "Thiết kế cho cả kỹ sư giao diện lẫn AI coding agent: endpoint /r/*.json chuẩn shadcn với full-URL dependencies, llms.txt, máy chủ MCP stdio đóng gói sẵn tài nguyên offline và bộ 8 kỹ năng dial-*.",
+      shadcnTitle: "1. shadcn Registry JSON Trực tiếp (Khuyên dùng — Chạy ngay)",
+      cliTitle: "2. Gói Độc lập & CLI (@trungtien-org/dial-ui*)",
+      mcpTitle: "3. Máy chủ MCP Stdio tích hợp sẵn (Offline)",
       skillsTitle: "4. Bộ 8 Kỹ năng AI Mô-đun (dial-*)",
     },
     footer: {
-      note: "dial-ui — Thư viện UI phần cứng xúc giác & synth analog mã nguồn mở thuộc trungtien-org. Đồ họa vector mượt chuẩn xác, hoàn toàn không phải pixel art.",
+      note: "dial-ui v2.2.0 — Thư viện UI phần cứng xúc giác & synth analog mã nguồn mở thuộc trungtien-org. Đồ họa vector mượt chuẩn xác, hoàn toàn không phải pixel art.",
       links: {
-        manifesto: "Tuyên ngôn Thiết kế",
+        releases: "Phát hành",
         registry: "Registry JSON",
         llms: "llms.txt",
         github: "GitHub",

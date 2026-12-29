@@ -47,7 +47,7 @@ export function EncoderBank({
     <div className={cn("dial-panel flex flex-col gap-4 p-4", className)}>
       {/* Flush OLED Strip */}
       <div className="dial-screen flex flex-col gap-3 p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[10px] tracking-widest uppercase opacity-75">
+        <div className="flex items-center justify-between gap-2 text-[11px] tracking-widest uppercase opacity-75">
           <span>{title}</span>
           <span>{subtitle}</span>
         </div>
@@ -61,7 +61,7 @@ export function EncoderBank({
             const c = COLOR_VAR[p.color];
             return (
               <div key={p.id} className="flex flex-col gap-1">
-                <div className="flex items-center justify-between gap-1 text-[10px]">
+                <div className="flex items-center justify-between gap-1 text-[11px]">
                   <span className="truncate font-semibold uppercase" style={{ color: c }}>
                     {p.label}
                   </span>
@@ -70,7 +70,7 @@ export function EncoderBank({
                     {p.unit ?? ""}
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/12">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--dial-screen-fg)]/12">
                   <div
                     className="h-full rounded-full transition-[width] duration-100"
                     style={{ width: `${pct}%`, backgroundColor: c }}

@@ -113,7 +113,7 @@ export function Carousel({
             aria-current={i === index}
             onClick={() => go(i)}
             className={cn(
-              "h-2 cursor-pointer rounded-full transition-all",
+              "h-2 cursor-pointer rounded-full transition-[transform,opacity,background-color,border-color,color,box-shadow]",
               i === index
                 ? "w-6 bg-[var(--dial-accent)] shadow-[0_0_8px_var(--dial-accent)]"
                 : "w-2 bg-[var(--dial-border-strong)] hover:bg-[var(--dial-muted)]",

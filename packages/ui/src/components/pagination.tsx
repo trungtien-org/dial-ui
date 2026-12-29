@@ -48,7 +48,8 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
         aria-label="Previous page"
         disabled={page <= 1}
         onClick={() => go(page - 1)}
-        className="dial-tactile dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] disabled:opacity-40"
+        data-variant="secondary"
+        className="dial-btn dial-tactile dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] disabled:opacity-40"
       >
         <ChevronLeftIcon size={14} />
       </button>
@@ -66,11 +67,12 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
             key={item}
             type="button"
             aria-current={item === page ? "page" : undefined}
+            data-variant={item === page ? "primary" : "secondary"}
             onClick={() => go(item)}
             className={cn(
-              "dial-tactile dial-focus-ring dial-tabular inline-flex h-8 min-w-[32px] cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border px-2 font-[family-name:var(--dial-font-mono)] text-xs font-semibold",
+              "dial-btn dial-tactile dial-focus-ring dial-tabular inline-flex h-8 min-w-[32px] cursor-pointer items-center justify-center border px-2 font-[family-name:var(--dial-font-mono)] text-xs font-semibold",
               item === page
-                ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
+                ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                 : "border-[var(--dial-border)] bg-[var(--dial-surface)] text-[var(--dial-fg)] hover:border-[var(--dial-border-strong)]",
             )}
           >
@@ -84,7 +86,8 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
         aria-label="Next page"
         disabled={page >= totalPages}
         onClick={() => go(page + 1)}
-        className="dial-tactile dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] disabled:opacity-40"
+        data-variant="secondary"
+        className="dial-btn dial-tactile dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] disabled:opacity-40"
       >
         <ChevronRightIcon size={14} />
       </button>

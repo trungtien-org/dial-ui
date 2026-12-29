@@ -78,11 +78,11 @@ export function Timeline({
                 style={{ backgroundColor: dotColor, boxShadow: `0 0 8px ${dotColor}` }}
               />
               <div className="flex flex-wrap items-center gap-2">
-                <span className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold text-[var(--dial-muted)]">
+                <span className="dial-tabular font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)]">
                   {entry.timestamp}
                 </span>
                 {entry.tag && (
-                  <span className="rounded bg-[var(--dial-recessed)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold text-[var(--dial-fg)]">
+                  <span className="rounded bg-[var(--dial-recessed)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)]">
                     {entry.tag}
                   </span>
                 )}

@@ -93,7 +93,7 @@ export function ToggleGuardSwitch({
         <span
           aria-hidden="true"
           className={cn(
-            "h-2 w-2 rounded-full transition-all",
+            "h-2 w-2 rounded-full transition-[transform,opacity,background-color,border-color,color,box-shadow]",
             isArmed
               ? "bg-[var(--dial-danger)] shadow-[0_0_10px_var(--dial-danger)]"
               : guardOpen
@@ -101,7 +101,7 @@ export function ToggleGuardSwitch({
                 : "bg-[var(--dial-border-strong)] opacity-60",
           )}
         />
-        <span className="dial-etched text-[10px]">{label}</span>
+        <span className="dial-etched text-[11px]">{label}</span>
       </div>
 
       {/* Physical switch well + flip-up safety guard */}
@@ -113,7 +113,7 @@ export function ToggleGuardSwitch({
           aria-expanded={guardOpen}
           aria-label={`${label} safety guard ${guardOpen ? "open" : "closed"}`}
           className={cn(
-            "dial-focus-ring z-20 flex h-5 w-14 cursor-pointer items-center justify-center rounded-t-[4px] border border-black/30 text-[9px] font-bold tracking-widest text-white uppercase shadow-sm transition-all",
+            "dial-focus-ring z-20 flex h-5 w-14 cursor-pointer items-center justify-center rounded-t-[4px] border border-black/30 text-[11px] font-bold tracking-widest text-white uppercase shadow-sm transition-[transform,opacity,background-color,border-color,color,box-shadow]",
             coverBg,
             guardOpen ? "translate-y-0 opacity-95" : "translate-y-1 opacity-100",
           )}
@@ -162,7 +162,7 @@ export function ToggleGuardSwitch({
               onClick={handleToggleGuard}
               aria-label={`Lift safety guard for ${label}`}
               className={cn(
-                "absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center border-t border-white/25 text-[10px] font-bold tracking-widest text-white uppercase shadow-[inset_0_2px_6px_rgba(255,255,255,0.25)] transition-opacity",
+                "absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center border-t border-white/25 text-[11px] font-bold tracking-widest text-white uppercase shadow-[inset_0_2px_6px_rgba(255,255,255,0.25)] transition-opacity",
                 coverBg,
                 "opacity-90 hover:opacity-95",
               )}
@@ -171,7 +171,7 @@ export function ToggleGuardSwitch({
                   "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.22) 100%)",
               }}
             >
-              <span className="rounded bg-black/35 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px]">
+              <span className="rounded bg-black/35 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px]">
                 GUARD
               </span>
             </button>
@@ -182,7 +182,7 @@ export function ToggleGuardSwitch({
       {/* Bottom status legend */}
       <span
         className={cn(
-          "font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-widest uppercase",
+          "font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-widest uppercase",
           isArmed ? "text-[var(--dial-danger)]" : "text-[var(--dial-muted)]",
         )}
       >

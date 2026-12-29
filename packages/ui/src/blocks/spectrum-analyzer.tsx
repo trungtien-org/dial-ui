@@ -58,7 +58,7 @@ export function SpectrumAnalyzer({
     <div className={cn("dial-panel flex flex-col gap-2 p-3", className)}>
       <div className="flex items-center justify-between gap-2">
         <span className="dial-etched">{label}</span>
-        <span className="font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+        <span className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
           20Hz — 20kHz
         </span>
       </div>

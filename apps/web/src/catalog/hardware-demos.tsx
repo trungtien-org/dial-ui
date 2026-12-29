@@ -4,6 +4,7 @@ import {
   DetentFader,
   DialPad,
   EncoderBank,
+  FieldRecorder,
   HardwareRack,
   LedIndicator,
   OscilloscopeCanvas,
@@ -270,6 +271,17 @@ export const HARDWARE_DEMOS: ShowcaseEntry[] = [
         </div>
       </HardwareRack>
     ),
+  },
+  {
+    slug: "field-recorder",
+    title: "FieldRecorder",
+    type: "block",
+    category: "hardware",
+    wide: true,
+    descEn: "Portable TP-7 inspired field recorder with spinning motorized tape reel, REC/PLAY/STOP transport, 16-segment VU bar, mic gain, and playable Web Audio synth memo takes.",
+    descVi: "Máy ghi âm di động lấy cảm hứng TP-7 với cuộn băng quay thật, nút REC/PLAY/STOP, thanh đo VU 16 đoạn và phát lại bản ghi synth Web Audio.",
+    jsx: `<FieldRecorder modelLabel="TP-7 FIELD RECORDER" initialMemo="MEMO 01 · TAPE A" />`,
+    render: () => <FieldRecorder />,
   },
   {
     slug: "theme-console",

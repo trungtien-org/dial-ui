@@ -3,7 +3,7 @@
  * name="detent-fader"
  * type="block"
  * title="DetentFader"
- * description="Vertical or horizontal studio console fader with grooved metal cap, center detent snap, calibrated dB scale, and Web Audio detent feedback."
+ * description="Vertical studio console fader with era-adaptive machined cap, magnetic center detent snap, Shift+Arrow fine-tuning, Home/End/PageUp/PageDown, double-click reset, calibrated dB scale, and Web Audio detent feedback."
  */
 
 import * as React from "react";
@@ -45,18 +45,20 @@ export function DetentFader({
   disabled = false,
   className,
 }: DetentFaderProps) {
-  const { playSound } = useDial();
+  const { theme, playSound } = useDial();
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
   const trackRef = React.useRef<HTMLDivElement | null>(null);
   const lastBucketRef = React.useRef<number>(-1);
+  const dragFineRef = React.useRef<{ startY: number; startVal: number } | null>(null);
 
   const current = clamp(controlledValue ?? uncontrolled, min, max);
   const norm = normalizeValue(current, min, max);
 
   const commit = React.useCallback(
-    (rawNext: number) => {
-      let next = snapToStep(rawNext, min, max, step);
-      if (detentValue !== undefined) {
+    (rawNext: number, fineStep?: number) => {
+      const effectiveStep = fineStep ?? step;
+      let next = snapToStep(rawNext, min, max, effectiveStep);
+      if (detentValue !== undefined && fineStep === undefined) {
         const snapBand = (max - min) * 0.035;
         if (Math.abs(next - detentValue) <= snapBand) {
           next = detentValue;
@@ -77,9 +79,16 @@ export function DetentFader({
     [controlledValue, current, detentValue, max, min, onValueChange, playSound, step],
   );
 
-  const updateFromClientY = (clientY: number) => {
+  const updateFromClientY = (clientY: number, shiftKey = false) => {
     const el = trackRef.current;
     if (!el) return;
+    if (shiftKey && dragFineRef.current) {
+      const dy = dragFineRef.current.startY - clientY;
+      const startNorm = normalizeValue(dragFineRef.current.startVal, min, max);
+      const fineStep = Math.max(step / 5, (max - min) / 400);
+      commit(denormalizeValue(startNorm + dy / 540, min, max), fineStep);
+      return;
+    }
     const rect = el.getBoundingClientRect();
     const rawNorm = 1 - (clientY - rect.top) / Math.max(1, rect.height);
     commit(denormalizeValue(rawNorm, min, max));
@@ -90,27 +99,36 @@ export function DetentFader({
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     e.currentTarget.focus();
-    updateFromClientY(e.clientY);
+    dragFineRef.current = { startY: e.clientY, startVal: current };
+    updateFromClientY(e.clientY, e.shiftKey);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (disabled || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    updateFromClientY(e.clientY);
+    updateFromClientY(e.clientY, e.shiftKey);
+  };
+
+  const handlePointerUp = () => {
+    dragFineRef.current = null;
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return;
     const big = (max - min) / 10;
+    const fineStep = Math.max(step / 5, (max - min) / 400);
+    const delta = e.shiftKey ? fineStep : step;
     let next: number | null = null;
-    if (e.key === "ArrowUp" || e.key === "ArrowRight") next = current + step;
-    else if (e.key === "ArrowDown" || e.key === "ArrowLeft") next = current - step;
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") next = current + delta;
+    else if (e.key === "ArrowDown" || e.key === "ArrowLeft") next = current - delta;
     else if (e.key === "PageUp") next = current + big;
     else if (e.key === "PageDown") next = current - big;
     else if (e.key === "Home") next = min;
     else if (e.key === "End") next = max;
+    else if (e.key === "Backspace" || e.key === "Delete") next = detentValue ?? defaultValue;
+
     if (next !== null) {
       e.preventDefault();
-      commit(next);
+      commit(next, e.shiftKey ? fineStep : undefined);
     }
   };
 
@@ -125,10 +143,19 @@ export function DetentFader({
 
   const readout = formatValue
     ? formatValue(current)
-    : `${Number.isInteger(step) ? Math.round(current) : current.toFixed(1)}${unit}`;
+    : `${Number.isInteger(step) && Number.isInteger(current) ? Math.round(current) : current.toFixed(1)}${unit}`;
 
   const detentNorm =
     detentValue !== undefined ? normalizeValue(detentValue, min, max) : null;
+
+  const capRadiusClass =
+    theme === "rams"
+      ? "rounded-full"
+      : theme === "avionics"
+        ? "rounded-none"
+        : theme === "oscilloscope"
+          ? "rounded-[8px]"
+          : "rounded-[3px]";
 
   return (
     <div
@@ -173,8 +200,14 @@ export function DetentFader({
           aria-valuetext={readout}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onKeyDown={handleKeyDown}
-          onDoubleClick={() => commit(detentValue ?? defaultValue)}
+          onDoubleClick={() => {
+            commit(detentValue ?? defaultValue);
+            playSound("click");
+          }}
+          title="Drag vertically or use Arrow/Shift+Arrow/Home/End (double-click to reset)"
           className="dial-focus-ring relative flex w-10 cursor-ns-resize items-center justify-center touch-none"
           style={{ height }}
         >
@@ -198,11 +231,20 @@ export function DetentFader({
             />
           )}
 
-          {/* Machined console fader cap */}
+          {/* Era-adaptive machined console fader cap */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 flex h-7 w-9 -translate-x-1/2 translate-y-1/2 flex-col items-center justify-center gap-0.5 rounded-[4px] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] shadow-[0_3px_8px_rgba(0,0,0,0.32),inset_0_1px_0_var(--dial-bevel-light)]"
-            style={{ bottom: `${norm * 100}%` }}
+            className={cn(
+              "pointer-events-none absolute left-1/2 flex h-7 w-9 -translate-x-1/2 translate-y-1/2 flex-col items-center justify-center gap-0.5 border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] shadow-[0_3px_8px_rgba(0,0,0,0.32),inset_0_1px_0_var(--dial-bevel-light)]",
+              capRadiusClass,
+            )}
+            style={{
+              bottom: `${norm * 100}%`,
+              clipPath:
+                theme === "avionics"
+                  ? "polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px)"
+                  : undefined,
+            }}
           >
             <span className="h-px w-5 bg-[var(--dial-border-strong)]/60" />
             <span className="h-[2px] w-6 rounded-full" style={{ backgroundColor: colorVar }} />

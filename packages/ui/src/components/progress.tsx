@@ -69,7 +69,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
                   <span
                     key={idx}
                     className={cn(
-                      "h-full rounded-[1px] transition-colors",
+                      "h-full rounded-[2px] transition-colors",
                       active ? toneBg : "bg-[var(--dial-border)]/45",
                     )}
                   />
@@ -78,7 +78,7 @@ export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
             </div>
           ) : (
             <BaseProgress.Indicator
-              className={cn("h-full transition-all duration-200", toneBg)}
+              className={cn("h-full transition-[width] duration-200", toneBg)}
               style={{ width: `${pct}%` }}
             />
           )}

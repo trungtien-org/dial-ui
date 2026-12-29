@@ -107,7 +107,7 @@ export function PricingTable({
                 <div className="flex items-center justify-between">
                   <span className="dial-etched">{tier.code}</span>
                   {tier.featured && (
-                    <span className="rounded bg-[var(--dial-accent)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold text-[var(--dial-accent-fg)] uppercase">
+                    <span className="rounded bg-[var(--dial-accent)] px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent-fg)] uppercase">
                       RECOMMENDED
                     </span>
                   )}

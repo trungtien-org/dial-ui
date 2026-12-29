@@ -50,7 +50,7 @@ export function ProjectChecklist({
         <span className="dial-etched">{title}</span>
         <span
           className={cn(
-            "dial-tabular rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold uppercase",
+            "dial-tabular rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase",
             allReady
               ? "bg-[var(--dial-success)] text-white"
               : "bg-[var(--dial-recessed)] text-[var(--dial-fg)]",
@@ -62,7 +62,7 @@ export function ProjectChecklist({
 
       <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--dial-track-bg)]">
         <div
-          className="h-full rounded-full transition-all"
+          className="h-full rounded-full transition-[transform,opacity,background-color,border-color,color,box-shadow]"
           style={{
             width: `${pct}%`,
             backgroundColor: allReady ? "var(--dial-success)" : "var(--dial-accent)",
@@ -101,7 +101,7 @@ export function ProjectChecklist({
                 {item.label}
               </span>
             </span>
-            <span className="font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+            <span className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
               {item.code}
             </span>
           </button>

@@ -108,7 +108,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {led && (
           <span
             aria-hidden="true"
-            className={cn("h-2 w-2 rounded-full transition-all", ledColor)}
+            className={cn("h-2 w-2 rounded-full transition-[transform,opacity,background-color,border-color,color,box-shadow]", ledColor)}
           />
         )}
         {children}

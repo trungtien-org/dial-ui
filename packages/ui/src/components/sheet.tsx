@@ -27,7 +27,7 @@ export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
       <BaseDialog.Popup
         ref={ref}
         className={cn(
-          "dial-panel-elevated fixed top-0 bottom-0 z-50 flex w-[min(92vw,400px)] flex-col rounded-none p-6 outline-none",
+          "dial-panel-elevated fixed top-0 bottom-0 z-50 flex w-[min(92vw,400px)] flex-col rounded-none p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]",
           side === "right" ? "right-0 border-l" : "left-0 border-r",
           className,
         )}

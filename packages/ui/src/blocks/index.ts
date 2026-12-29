@@ -11,6 +11,7 @@ export * from "./dial-pad";
 export * from "./encoder-bank";
 export * from "./execution-trace";
 export * from "./export-panel";
+export * from "./field-recorder";
 export * from "./floating-dock";
 export * from "./focus-timer";
 export * from "./full-chat";

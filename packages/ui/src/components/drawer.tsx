@@ -58,22 +58,30 @@ export function Drawer({
   return (
     <>
       {trigger && (
-        <span onClick={() => setOpen(true)} className="inline-flex">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="dial-focus-ring inline-flex cursor-pointer border-0 bg-transparent p-0"
+        >
           {trigger}
-        </span>
+        </button>
       )}
       {open && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={title ?? "Drawer"}
-          className="fixed inset-0 z-50 flex bg-black/55 backdrop-blur-[2px]"
-          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-50 flex"
         >
+          <button
+            type="button"
+            aria-label="Dismiss drawer"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
+          />
           <div
-            onClick={(e) => e.stopPropagation()}
             className={cn(
-              "dial-panel-elevated flex flex-col gap-4 p-5",
+              "dial-panel-elevated relative z-10 flex flex-col gap-4 p-5",
               side === "bottom"
                 ? "mt-auto w-full rounded-b-none rounded-t-[var(--dial-radius-lg)] border-b-0"
                 : "ml-auto h-full w-[min(92vw,420px)] rounded-r-none border-r-0",

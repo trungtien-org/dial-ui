@@ -79,7 +79,7 @@ export function Questionnaire({
 
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--dial-track-bg)]">
         <div
-          className="h-full rounded-full bg-[var(--dial-accent)] transition-all"
+          className="h-full rounded-full bg-[var(--dial-accent)] transition-[transform,opacity,background-color,border-color,color,box-shadow]"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -102,7 +102,7 @@ export function Questionnaire({
               setDone(false);
               setStepIdx(0);
             }}
-            className="mt-1 w-fit cursor-pointer rounded bg-white/10 px-2.5 py-1 text-[10px] font-bold hover:bg-white/20"
+            className="mt-1 w-fit cursor-pointer rounded bg-[var(--dial-screen-fg)]/10 px-2.5 py-1 text-[11px] font-bold hover:bg-[var(--dial-screen-fg)]/20"
           >
             RECALIBRATE
           </button>

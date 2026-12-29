@@ -2,14 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   findLocalRegistryDir,
-  loadModularSkill,
-  loadSkillCatalog,
+  loadModularSkillAsync,
+  loadSkillCatalogAsync,
 } from "./skill";
+
+declare const __DIAL_CLI_VERSION__: string | undefined;
+const CLI_VERSION = typeof __DIAL_CLI_VERSION__ === "string" ? __DIAL_CLI_VERSION__ : "2.2.0";
 
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "dial-ui-mcp",
-  version: "2.0.0",
+  version: CLI_VERSION,
 };
 
 type FramingMode = "ndjson" | "content-length";
@@ -319,7 +322,7 @@ export async function runMcpServer(opts: { registry?: string; cwd: string }): Pr
             return;
           }
           if (uri === "dial-ui://skills") {
-            const { catalog } = loadSkillCatalog(opts.cwd);
+            const { catalog } = await loadSkillCatalogAsync(opts.cwd);
             send({
               jsonrpc: "2.0",
               id,
@@ -393,13 +396,13 @@ export async function runMcpServer(opts: { registry?: string; cwd: string }): Pr
           } else if (toolName === "list_themes_and_tokens") {
             text = JSON.stringify(THEMES_AND_TOKENS, null, 2);
           } else if (toolName === "list_skills") {
-            const { catalog } = loadSkillCatalog(opts.cwd);
+            const { catalog } = await loadSkillCatalogAsync(opts.cwd);
             const cat = args.category ? String(args.category) : null;
             const list = cat ? catalog.skills.filter((s) => s.category === cat) : catalog.skills;
             text = JSON.stringify({ total: list.length, skills: list }, null, 2);
           } else if (toolName === "get_skill") {
             const slug = String(args.slug ?? "");
-            const loaded = loadModularSkill(slug, opts.cwd);
+            const loaded = await loadModularSkillAsync(slug, opts.cwd);
             if (!loaded) throw new Error(`Skill not found: ${slug}`);
             text = loaded.content;
           } else if (toolName === "generate_synth_patch_spec") {

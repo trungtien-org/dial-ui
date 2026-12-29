@@ -96,7 +96,7 @@ export function UptimeHeatmap({
         })}
       </div>
 
-      <div className="flex items-center justify-between font-[family-name:var(--dial-font-mono)] text-[10px] text-[var(--dial-muted)]">
+      <div className="flex items-center justify-between font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
         <span>90 DAYS AGO</span>
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">

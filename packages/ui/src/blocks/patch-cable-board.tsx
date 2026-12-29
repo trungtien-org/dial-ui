@@ -222,13 +222,13 @@ export function PatchCableBoard({
               aria-pressed={isSelected}
               aria-label={`${port.module} ${port.label} ${port.kind === "out" ? "output" : "input"} jack`}
               className={cn(
-                "dial-focus-ring group absolute flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center gap-1",
+                "dial-focus-ring group absolute flex cursor-pointer flex-col items-center gap-1",
               )}
-              style={{ left: `${port.x}%`, top: `${port.y}%` }}
+              style={{ left: `calc(${port.x}% - 28px)`, top: `calc(${port.y}% - 24px)`, width: 56 }}
             >
               <span
                 className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-full border-2 transition-all",
+                  "flex h-8 w-8 items-center justify-center rounded-full border-2 transition-[transform,border-color,box-shadow]",
                   port.kind === "out"
                     ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)]"
                     : "border-[var(--dial-border-strong)] bg-[var(--dial-surface)]",
@@ -236,9 +236,9 @@ export function PatchCableBoard({
                   isPatched && "shadow-[0_0_10px_var(--dial-accent)]",
                 )}
               >
-                <span className="h-3.5 w-3.5 rounded-full bg-[#090b0f] shadow-[inset_0_2px_3px_rgba(0,0,0,0.85)] ring-1 ring-white/25" />
+                <span className="h-3.5 w-3.5 rounded-full bg-[var(--dial-screen-bg)] shadow-[inset_0_2px_3px_rgba(0,0,0,0.85)] ring-1 ring-[var(--dial-border)]" />
               </span>
-              <span className="rounded bg-[var(--dial-surface)]/90 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[9px] font-bold tracking-wider text-[var(--dial-fg)] uppercase shadow-xs">
+              <span className="rounded bg-[var(--dial-surface)]/90 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-wider text-[var(--dial-fg)] uppercase shadow-xs">
                 {port.module} · {port.label}
               </span>
             </button>

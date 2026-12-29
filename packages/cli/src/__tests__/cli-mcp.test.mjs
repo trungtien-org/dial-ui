@@ -11,11 +11,12 @@ const CLI_DIR = path.resolve(__dirname, "../..");
 const REPO_ROOT = path.resolve(CLI_DIR, "../..");
 const CLI_BIN = path.join(CLI_DIR, "dist", "index.js");
 const REGISTRY_DIR = path.join(REPO_ROOT, "apps", "web", "public", "r");
+const CLI_PKG = JSON.parse(fs.readFileSync(path.join(CLI_DIR, "package.json"), "utf8"));
 
-function runCli(args, stdinText = "") {
+function runCli(args, stdinText = "", cwd = REPO_ROOT) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [CLI_BIN, ...args], {
-      cwd: REPO_ROOT,
+      cwd,
       stdio: ["pipe", "pipe", "pipe"],
     });
     let stdout = "";
@@ -29,30 +30,41 @@ function runCli(args, stdinText = "") {
   });
 }
 
-test("CLI init + list + add dry-run work against local registry", async () => {
-  if (!fs.existsSync(CLI_BIN) || !fs.existsSync(path.join(REGISTRY_DIR, "registry.json"))) {
-    return;
-  }
+test("CLI --version matches package.json (2.2.0)", async () => {
+  if (!fs.existsSync(CLI_BIN)) return;
+  const res = await runCli(["--version"], "", os.tmpdir());
+  assert.equal(res.code, 0, res.stderr);
+  assert.equal(res.stdout.trim(), CLI_PKG.version);
+});
 
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dial-ui-cli-"));
+test("CLI works standalone from /tmp outside monorepo (list, skill list, add dry-run)", async () => {
+  if (!fs.existsSync(CLI_BIN)) return;
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dial-ui-cli-out-of-repo-"));
   try {
-    const initRes = await runCli(["init", "--cwd", tmp, "--registry", REGISTRY_DIR]);
+    const listRes = await runCli(["list"], "", tmp);
+    assert.equal(listRes.code, 0, listRes.stderr);
+    assert.match(listRes.stdout, /rotary-knob/);
+    assert.match(listRes.stdout, /field-recorder/);
+
+    const skillRes = await runCli(["skill", "list"], "", tmp);
+    assert.equal(skillRes.code, 0, skillRes.stderr);
+    assert.match(skillRes.stdout, /8 total/);
+    assert.match(skillRes.stdout, /dial-tactile-knobs/);
+
+    const initRes = await runCli(["init", "--cwd", tmp], "", tmp);
     assert.equal(initRes.code, 0, initRes.stderr);
     assert.ok(fs.existsSync(path.join(tmp, "components.json")));
 
-    const listRes = await runCli(["list", "--cwd", tmp, "--registry", REGISTRY_DIR]);
-    assert.equal(listRes.code, 0, listRes.stderr);
-    assert.match(listRes.stdout, /rotary-knob/);
-
-    const addRes = await runCli(["add", "rotary-knob", "--cwd", tmp, "--registry", REGISTRY_DIR, "--dry-run"]);
+    const addRes = await runCli(["add", "field-recorder", "--cwd", tmp, "--dry-run"], "", tmp);
     assert.equal(addRes.code, 0, addRes.stderr);
-    assert.match(addRes.stdout, /rotary-knob\.tsx/);
+    assert.match(addRes.stdout, /field-recorder\.tsx/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 
-test("MCP stdio server responds to initialize, tools/list, and list_themes_and_tokens", async () => {
+test("MCP stdio server works standalone from /tmp and returns 102+ components and 8 skills", async () => {
   if (!fs.existsSync(CLI_BIN)) return;
 
   const messages = [
@@ -70,21 +82,84 @@ test("MCP stdio server responds to initialize, tools/list, and list_themes_and_t
       method: "tools/call",
       params: { name: "list_components", arguments: { group: "all" } },
     }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 5,
+      method: "tools/call",
+      params: { name: "list_skills", arguments: {} },
+    }),
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 6,
+      method: "tools/call",
+      params: { name: "get_skill", arguments: { slug: "dial-tactile-knobs" } },
+    }),
   ].join("\n") + "\n";
 
-  const res = await runCli(["mcp", "--cwd", REPO_ROOT], messages);
+  const res = await runCli(["mcp", "--cwd", os.tmpdir()], messages, os.tmpdir());
   assert.equal(res.code, 0, res.stderr);
 
   const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
-  assert.equal(lines.length, 4);
+  assert.equal(lines.length, 6);
   assert.equal(lines[0].result.serverInfo.name, "dial-ui-mcp");
-  assert.equal(lines[0].result.serverInfo.version, "2.0.0");
+  assert.equal(lines[0].result.serverInfo.version, CLI_PKG.version);
   assert.ok(lines[1].result.tools.some((t) => t.name === "list_components"));
   assert.match(lines[2].result.content[0].text, /oscilloscope/);
+
   const listPayload = JSON.parse(lines[3].result.content[0].text);
-  assert.ok(listPayload.total >= 95, `Expected >= 95 registry items, got ${listPayload.total}`);
+  assert.ok(listPayload.total >= 102, `Expected >= 102 registry items, got ${listPayload.total}`);
   const names = new Set(listPayload.items.map((i) => i.name));
-  for (const expected of ["action-button", "data-table", "ai-agent-card", "hardware-404", "save-slots"]) {
-    assert.ok(names.has(expected), `Missing v2.0 registry item: ${expected}`);
+  for (const expected of ["field-recorder", "action-button", "data-table", "ai-agent-card", "hardware-404", "save-slots"]) {
+    assert.ok(names.has(expected), `Missing registry item: ${expected}`);
+  }
+
+  const skillsPayload = JSON.parse(lines[4].result.content[0].text);
+  assert.equal(skillsPayload.total, 8, `Expected 8 skills from /tmp, got ${skillsPayload.total}`);
+  assert.match(lines[5].result.content[0].text, /RotaryKnob/);
+});
+
+test("Registry JSON integrity: 0 relative ../ imports, 100% full-URL registryDependencies, valid deps", () => {
+  if (!fs.existsSync(REGISTRY_DIR)) return;
+  const files = fs
+    .readdirSync(REGISTRY_DIR)
+    .filter((f) => f.endsWith(".json") && f !== "registry.json");
+
+  assert.ok(files.length >= 102, `Expected >= 102 registry JSON files, got ${files.length}`);
+
+  for (const file of files) {
+    const item = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, file), "utf8"));
+    for (const depUrl of item.registryDependencies ?? []) {
+      assert.match(
+        depUrl,
+        /^https:\/\/trungtien-org\.github\.io\/dial-ui\/r\/[a-z0-9-]+\.json$/,
+        `Invalid non-URL registryDependency "${depUrl}" in ${file}`,
+      );
+      const depSlug = depUrl.split("/r/")[1];
+      assert.ok(
+        fs.existsSync(path.join(REGISTRY_DIR, depSlug)),
+        `Broken registryDependency target ${depSlug} referenced by ${file}`,
+      );
+    }
+
+    for (const f of item.files ?? []) {
+      if (f.path.endsWith(".css")) continue;
+      assert.doesNotMatch(
+        f.content,
+        /(?:from|import)\s+["']\.\.\//,
+        `Relative "../" import leaked in ${file} (${f.path})`,
+      );
+      if (/from\s+["']@base-ui\/react/.test(f.content)) {
+        assert.ok(
+          (item.dependencies ?? []).includes("@base-ui/react"),
+          `Missing @base-ui/react dependency in ${file}`,
+        );
+      }
+      if (/from\s+["']class-variance-authority["']/.test(f.content)) {
+        assert.ok(
+          (item.dependencies ?? []).includes("class-variance-authority"),
+          `Missing class-variance-authority dependency in ${file}`,
+        );
+      }
+    }
   }
 });

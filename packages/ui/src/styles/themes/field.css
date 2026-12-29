@@ -8,7 +8,7 @@
 [data-dial-theme="field"],
 [data-dial-theme="field"][data-dial-mode="light"] {
   --dial-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --dial-font-body: "Inter", system-ui, sans-serif;
+  --dial-font-body: "Space Grotesk", "Inter", system-ui, sans-serif;
   --dial-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 
   --dial-bg: #ebedef;
@@ -23,8 +23,8 @@
   --dial-border: #c5cad2;
   --dial-border-strong: #87909d;
 
-  /* Iconic OP-1 Field 4-Encoder Palette */
-  --dial-accent: #ff5c28;
+  /* Iconic OP-1 Field 4-Encoder Palette (WCAG AA >= 4.93:1) */
+  --dial-accent: #c4390c;
   --dial-accent-fg: #ffffff;
   --dial-accent-2: #2e86ff;
   --dial-accent-3: #e5a93b;
@@ -127,8 +127,8 @@
   --dial-border: #2a2d36;
   --dial-border-strong: #4a505e;
 
-  --dial-accent: #ff5c28;
-  --dial-accent-fg: #ffffff;
+  --dial-accent: #ff6b38;
+  --dial-accent-fg: #120905;
   --dial-accent-2: #3b8eff;
   --dial-accent-3: #f2b73b;
   --dial-accent-4: #9ca3af;
