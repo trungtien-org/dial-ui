@@ -1,6 +1,7 @@
 /* ============================================================================
- * Theme 1: RAMS — Dieter Rams / Braun 1960s Industrial Functionalism
- * Matte warm aluminum, perforated speaker dot arrays, Braun Signal Orange.
+ * Theme 1: RAMS — Dieter Rams / Braun SK-4 & ET-66 (1960s German Functionalism)
+ * Warm powder-coated aluminum, perforated speaker dot grille accents,
+ * domed pill ET-66 keycap buttons, Braun Signal Orange #E84E1B, airy German calm.
  * ============================================================================ */
 
 [data-dial-theme="rams"],
@@ -9,59 +10,125 @@
   --dial-font-body: "Inter", "IBM Plex Sans", system-ui, sans-serif;
   --dial-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
 
-  --dial-bg: #ebe7de;
-  --dial-surface: #f7f5ef;
-  --dial-surface-elevated: #ffffff;
-  --dial-recessed: #ded9ce;
-  --dial-screen-bg: #1c1b19;
-  --dial-screen-fg: #f3efe6;
-  --dial-screen-accent: #f05a28;
-  --dial-fg: #181715;
-  --dial-muted: #5c5952;
-  --dial-border: #cbc5b8;
-  --dial-border-strong: #8e887b;
+  --dial-bg: #eae6dc;
+  --dial-surface: #f7f4ec;
+  --dial-surface-elevated: #fdfcf9;
+  --dial-recessed: #ded9cd;
+  --dial-screen-bg: #1f1e1b;
+  --dial-screen-fg: #f4efe4;
+  --dial-screen-accent: #e84e1b;
+  --dial-fg: #1b1a17;
+  --dial-muted: #5c5850;
+  --dial-border: #c9c2b4;
+  --dial-border-strong: #8d8678;
 
-  --dial-accent: #df4818;
+  /* Braun SK-4 / ET-66 Functional Palette */
+  --dial-accent: #e84e1b;
   --dial-accent-fg: #ffffff;
   --dial-accent-2: #d89b14;
   --dial-accent-3: #2a669c;
-  --dial-accent-4: #4e6b48;
+  --dial-accent-4: #4d6b47;
 
-  --dial-success: #257a49;
+  --dial-success: #267848;
   --dial-warning: #c97f0a;
   --dial-danger: #cf2e24;
   --dial-info: #2a669c;
 
-  --dial-radius-sm: 4px;
-  --dial-radius: 10px;
-  --dial-radius-lg: 16px;
-  --dial-bevel-light: rgba(255, 255, 255, 0.82);
-  --dial-bevel-dark: rgba(24, 23, 21, 0.1);
-  --dial-shadow: 0 2px 6px rgba(24, 23, 21, 0.07), 0 1px 1px rgba(24, 23, 21, 0.05);
-  --dial-shadow-lg: 0 14px 34px rgba(24, 23, 21, 0.14), 0 2px 6px rgba(24, 23, 21, 0.06);
-  --dial-shadow-inset: inset 0 2px 4px rgba(24, 23, 21, 0.12), inset 0 1px 1px rgba(24, 23, 21, 0.08);
+  /* Soft 1960s German Industrial Geometry */
+  --dial-radius-sm: 8px;
+  --dial-radius: 12px;
+  --dial-radius-lg: 18px;
+  --dial-bevel-light: rgba(255, 255, 255, 0.88);
+  --dial-bevel-dark: rgba(27, 26, 23, 0.1);
+  --dial-shadow: 0 3px 10px rgba(27, 26, 23, 0.07), 0 1px 2px rgba(27, 26, 23, 0.05);
+  --dial-shadow-lg: 0 16px 36px rgba(27, 26, 23, 0.13), 0 2px 6px rgba(27, 26, 23, 0.06);
+  --dial-shadow-inset: inset 0 2px 4px rgba(27, 26, 23, 0.11), inset 0 1px 1px rgba(27, 26, 23, 0.08);
   --dial-glow: 0 0 0 transparent;
-  --dial-knob-body: radial-gradient(circle at 36% 30%, #fcfbf8 0%, #e0dbd0 68%, #c4beb0 100%);
-  --dial-knob-ring: #9b9587;
-  --dial-knob-pointer: #df4818;
-  --dial-track-bg: #cfc9bc;
-  --dial-surface-pattern: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(0, 0, 0, 0.015) 100%);
-  --dial-chassis-pattern: radial-gradient(circle, rgba(24, 23, 21, 0.075) 1px, transparent 1.2px);
-  --dial-chassis-pattern-size: 14px 14px;
+  --dial-knob-body: radial-gradient(circle at 36% 28%, #ffffff 0%, #e4dfd4 66%, #c6bfb1 100%);
+  --dial-knob-ring: #9b9485;
+  --dial-knob-pointer: #e84e1b;
+  --dial-track-bg: #d1cabd;
+
+  /* Perforated Braun speaker-dot acoustic texture */
+  --dial-chassis-pattern:
+    radial-gradient(circle, rgba(27, 26, 23, 0.085) 1.15px, transparent 1.35px);
+  --dial-chassis-pattern-size: 16px 16px;
+  --dial-chassis-pattern-position: 0 0;
+
+  /* Panel: Clean warm matte aluminum; top-right Braun dot grille lives on .dial-card so nested widgets never overlap */
+  --dial-panel-radius: 12px;
+  --dial-panel-border-width: 1px;
+  --dial-panel-border-color: #c7c0b2;
+  --dial-panel-bg-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(234, 230, 220, 0.25) 100%);
+  --dial-panel-bg-position: 0 0;
+  --dial-panel-bg-size: 100% 100%;
+  --dial-panel-bg-repeat: no-repeat;
+  --dial-card-bg-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='10' viewBox='0 0 56 10'%3E%3Cg fill='%238d8678' fill-opacity='0.42'%3E%3Ccircle cx='3' cy='3' r='1.35'/%3E%3Ccircle cx='10' cy='3' r='1.35'/%3E%3Ccircle cx='17' cy='3' r='1.35'/%3E%3Ccircle cx='24' cy='3' r='1.35'/%3E%3Ccircle cx='31' cy='3' r='1.35'/%3E%3Ccircle cx='38' cy='3' r='1.35'/%3E%3Ccircle cx='45' cy='3' r='1.35'/%3E%3Ccircle cx='52' cy='3' r='1.35'/%3E%3Ccircle cx='3' cy='8' r='1.35'/%3E%3Ccircle cx='10' cy='8' r='1.35'/%3E%3Ccircle cx='17' cy='8' r='1.35'/%3E%3Ccircle cx='24' cy='8' r='1.35'/%3E%3Ccircle cx='31' cy='8' r='1.35'/%3E%3Ccircle cx='38' cy='8' r='1.35'/%3E%3Ccircle cx='45' cy='8' r='1.35'/%3E%3Ccircle cx='52' cy='8' r='1.35'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(234, 230, 220, 0.25) 100%);
+  --dial-card-bg-position: right 14px top 6px, 0 0;
+  --dial-card-bg-size: 56px 10px, 100% 100%;
+  --dial-card-bg-repeat: no-repeat, no-repeat;
+  --dial-panel-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(27, 26, 23, 0.08),
+    0 3px 10px rgba(27, 26, 23, 0.07),
+    0 1px 0 rgba(27, 26, 23, 0.06);
+  --dial-panel-elevated-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 32px rgba(27, 26, 23, 0.14);
+  --dial-card-clip: none;
+
+  /* ET-66 Pill Domed Buttons */
+  --dial-btn-radius: 999px;
+  --dial-btn-clip: none;
+  --dial-btn-border-width: 1px;
+  --dial-btn-text-transform: none;
+  --dial-btn-letter-spacing: 0.01em;
+  --dial-btn-bg-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(0, 0, 0, 0.05) 100%);
+  --dial-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 #b7afa1,
+    0 3px 6px rgba(27, 26, 23, 0.1);
+  --dial-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 2.5px 0 #ab330c,
+    0 4px 10px rgba(232, 78, 27, 0.25);
+  --dial-btn-hardware-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 3px 0 #8d8678,
+    0 5px 10px rgba(27, 26, 23, 0.12);
+
+  /* Pill Badges & Soft Recessed Inputs */
+  --dial-badge-radius: 999px;
+  --dial-badge-clip: none;
+  --dial-badge-border-width: 1px;
+  --dial-badge-text-shadow: none;
+  --dial-badge-warning-bg-image: none;
+  --dial-input-radius: 10px;
+  --dial-input-border-width: 1px;
+  --dial-recessed-radius: 9px;
+  --dial-screen-radius: 8px;
+  --dial-screen-bg-image: linear-gradient(180deg, rgba(255, 248, 235, 0.04) 0%, rgba(0, 0, 0, 0.18) 100%);
+  --dial-screen-bg-size: 100% 100%;
+  --dial-screen-text-shadow: none;
+  --dial-display-text-shadow: none;
+  --dial-etched-text-shadow: none;
+  --dial-etched-letter-spacing: 0.09em;
 }
 
 [data-dial-theme="rams"][data-dial-mode="dark"] {
-  --dial-bg: #171614;
-  --dial-surface: #22211e;
-  --dial-surface-elevated: #2b2a26;
-  --dial-recessed: #121110;
-  --dial-screen-bg: #0c0c0b;
-  --dial-screen-fg: #f3efe6;
+  --dial-bg: #201f1c;
+  --dial-surface: #2a2824;
+  --dial-surface-elevated: #34322d;
+  --dial-recessed: #161513;
+  --dial-screen-bg: #100f0d;
+  --dial-screen-fg: #f4efe4;
   --dial-screen-accent: #ff6230;
-  --dial-fg: #f2eee6;
-  --dial-muted: #a6a095;
-  --dial-border: #383631;
-  --dial-border-strong: #5c5850;
+  --dial-fg: #f2eee5;
+  --dial-muted: #aaa397;
+  --dial-border: #403d37;
+  --dial-border-strong: #68635a;
 
   --dial-accent: #f25724;
   --dial-accent-fg: #ffffff;
@@ -74,17 +141,41 @@
   --dial-danger: #ef4b42;
   --dial-info: #4e90cc;
 
-  --dial-bevel-light: rgba(255, 250, 240, 0.08);
+  --dial-bevel-light: rgba(255, 248, 236, 0.09);
   --dial-bevel-dark: rgba(0, 0, 0, 0.45);
-  --dial-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
-  --dial-shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.6);
+  --dial-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  --dial-shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
   --dial-shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.55);
   --dial-glow: 0 0 14px rgba(242, 87, 36, 0.22);
-  --dial-knob-body: radial-gradient(circle at 36% 30%, #3d3b36 0%, #262521 68%, #191815 100%);
-  --dial-knob-ring: #5a564e;
+  --dial-knob-body: radial-gradient(circle at 36% 28%, #47443e 0%, #2b2925 68%, #1b1a17 100%);
+  --dial-knob-ring: #666158;
   --dial-knob-pointer: #ff6230;
-  --dial-track-bg: #141311;
-  --dial-surface-pattern: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.12) 100%);
-  --dial-chassis-pattern: radial-gradient(circle, rgba(242, 238, 230, 0.06) 1px, transparent 1.2px);
-  --dial-chassis-pattern-size: 14px 14px;
+  --dial-track-bg: #161513;
+
+  --dial-chassis-pattern:
+    radial-gradient(circle, rgba(242, 238, 229, 0.065) 1.15px, transparent 1.35px);
+  --dial-chassis-pattern-size: 16px 16px;
+
+  --dial-panel-border-color: #403d37;
+  --dial-panel-bg-image: linear-gradient(180deg, rgba(255, 250, 240, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%);
+  --dial-card-bg-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='10' viewBox='0 0 56 10'%3E%3Cg fill='%23aaa397' fill-opacity='0.34'%3E%3Ccircle cx='3' cy='3' r='1.35'/%3E%3Ccircle cx='10' cy='3' r='1.35'/%3E%3Ccircle cx='17' cy='3' r='1.35'/%3E%3Ccircle cx='24' cy='3' r='1.35'/%3E%3Ccircle cx='31' cy='3' r='1.35'/%3E%3Ccircle cx='38' cy='3' r='1.35'/%3E%3Ccircle cx='45' cy='3' r='1.35'/%3E%3Ccircle cx='52' cy='3' r='1.35'/%3E%3Ccircle cx='3' cy='8' r='1.35'/%3E%3Ccircle cx='10' cy='8' r='1.35'/%3E%3Ccircle cx='17' cy='8' r='1.35'/%3E%3Ccircle cx='24' cy='8' r='1.35'/%3E%3Ccircle cx='31' cy='8' r='1.35'/%3E%3Ccircle cx='38' cy='8' r='1.35'/%3E%3Ccircle cx='45' cy='8' r='1.35'/%3E%3Ccircle cx='52' cy='8' r='1.35'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%);
+  --dial-panel-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 4px 14px rgba(0, 0, 0, 0.38);
+
+  --dial-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 0 #141311,
+    0 3px 8px rgba(0, 0, 0, 0.4);
+  --dial-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2.5px 0 #9f2d0a,
+    0 4px 12px rgba(242, 87, 36, 0.32);
+  --dial-btn-hardware-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 #11100e,
+    0 5px 12px rgba(0, 0, 0, 0.5);
 }

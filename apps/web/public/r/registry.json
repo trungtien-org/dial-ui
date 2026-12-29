@@ -1452,7 +1452,7 @@
       "name": "hardware-rack",
       "type": "registry:block",
       "title": "HardwareRack",
-      "description": "3U Eurorack & industrial instrument rack enclosure with anodized mounting rails, corner hex screws, and modular HP bays.",
+      "description": "Adaptive industrial instrument enclosure that morphs rails, screws, HUD brackets, perforated acoustic grilles, and CRT bezels across all 5 dial-ui eras.",
       "dependencies": [],
       "registryDependencies": [
         "dial-provider"

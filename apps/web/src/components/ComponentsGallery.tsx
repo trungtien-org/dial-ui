@@ -75,7 +75,7 @@ function ShowcaseCard({
 
   return (
     <article
-      className={`dial-panel flex min-w-0 flex-col justify-between gap-3.5 overflow-hidden p-4 ${
+      className={`dial-panel dial-card flex min-w-0 flex-col justify-between gap-3.5 overflow-hidden p-4 ${
         item.wide ? "lg:col-span-2" : ""
       }`}
     >
@@ -101,7 +101,7 @@ function ShowcaseCard({
         <button
           type="button"
           onClick={() => onInspect(item)}
-          className="dial-tactile dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+          className="dial-btn dial-tactile dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
         >
           <ExternalLinkIcon size={11} />
           {lang === "vi" ? "SOI" : "INSPECT"}
@@ -132,7 +132,7 @@ function ShowcaseCard({
         <button
           type="button"
           onClick={() => setShowCode((v) => !v)}
-          className="dial-tactile dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+          className="dial-btn dial-tactile dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 border border-[var(--dial-border)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[10px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
         >
           <CodeIcon size={11} />
           {showCode
@@ -278,7 +278,7 @@ export function ComponentsGallery({
                 key={t.id}
                 type="button"
                 onClick={() => setFilter(t.id)}
-                className={`dial-tactile dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold transition ${
+                className={`dial-btn dial-tactile dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold transition ${
                   active
                     ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
                     : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-fg)] hover:border-[var(--dial-border-strong)]"

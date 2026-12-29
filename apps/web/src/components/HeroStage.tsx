@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   Badge,
   Button,
+  DIAL_THEME_META,
   HardwareRack,
   LedIndicator,
   OscilloscopeCanvas,
@@ -9,6 +10,7 @@ import {
   SevenSegmentDisplay,
   ToggleGuardSwitch,
   VuMeter,
+  useDial,
   type OscilloscopeWaveform,
 } from "dial-ui";
 import { CheckIcon, CopyIcon, SparkIcon } from "dial-ui/icons";
@@ -25,6 +27,9 @@ export function HeroStage({
   onExploreStudios: () => void;
   onExploreComponents: () => void;
 }) {
+  const { theme, mode } = useDial();
+  const meta = DIAL_THEME_META[theme];
+
   const [freq, setFreq] = React.useState(2.6);
   const [amp, setAmp] = React.useState(0.76);
   const [mod, setMod] = React.useState(0.32);
@@ -45,21 +50,68 @@ export function HeroStage({
     }
   };
 
+  const specMetrics = [
+    { code: "CH-01", value: "5 × 2", label: copy.stats.themes },
+    { code: "CH-02", value: "54", label: copy.stats.components },
+    { code: "CH-03", value: "44", label: copy.stats.hardware },
+    { code: "CH-04", value: "71", label: copy.stats.icons },
+  ];
+
   return (
-    <section className="grid items-start gap-8 lg:grid-cols-12">
-      {/* Left Narrative Column */}
-      <div className="flex flex-col gap-5 lg:col-span-6">
+    <section className="grid items-start gap-7 lg:grid-cols-12">
+      {/* Left Industrial Instrument Nameplate Console (Non-SaaS Faceplate) */}
+      <div className="dial-panel dial-card relative flex flex-col gap-5 overflow-hidden p-5 sm:p-6 lg:col-span-6">
+        {/* Era-specific Signature Accent Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--dial-border)] pb-3">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--dial-accent)] shadow-[0_0_8px_var(--dial-accent)]" />
+            <span className="font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.14em] text-[var(--dial-fg)] uppercase">
+              {meta.modelCode}
+            </span>
+            <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold tracking-wider text-[var(--dial-muted)] uppercase">
+              / {meta.name} · {mode}
+            </span>
+          </div>
+
+          {theme === "rams" && (
+            <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold tracking-[0.12em] text-[var(--dial-muted)] uppercase">
+              BRAUN · 1962
+            </span>
+          )}
+          {theme === "field" && (
+            <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-semibold tracking-[0.12em] text-[var(--dial-muted)] uppercase">
+              CNC 6061 · OLED
+            </span>
+          )}
+          {theme === "eurorack" && (
+            <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.12em] text-[var(--dial-accent)] uppercase">
+              ±12V · 3U FACEPLATE
+            </span>
+          )}
+          {theme === "avionics" && (
+            <div className="flex items-center gap-2">
+              <span aria-hidden="true" className="dial-hazard-stripe h-3 w-16 border border-black/40" />
+              <Badge variant="warning">MFD READY</Badge>
+            </div>
+          )}
+          {theme === "oscilloscope" && (
+            <span className="font-[family-name:var(--dial-font-mono)] text-[10px] font-bold tracking-[0.12em] text-[var(--dial-accent)] uppercase">
+              P31 BEAM · 10×8 DIV
+            </span>
+          )}
+        </div>
+
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="accent" dot>
             {copy.badge}
           </Badge>
         </div>
 
-        <h1 className="font-[family-name:var(--dial-font-display)] text-3xl font-bold tracking-tight text-[var(--dial-fg)] leading-[1.12] sm:text-5xl">
+        <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-3xl font-bold tracking-tight text-[var(--dial-fg)] leading-[1.12] sm:text-[2.75rem]">
           {copy.title}
         </h1>
 
-        <p className="max-w-xl text-base text-[var(--dial-muted)] leading-relaxed">
+        <p className="max-w-xl text-sm text-[var(--dial-muted)] leading-relaxed sm:text-base">
           {copy.subtitle}
         </p>
 
@@ -68,35 +120,44 @@ export function HeroStage({
             <SparkIcon size={16} />
             {copy.ctaPrimary}
           </Button>
-          <Button variant="secondary" size="lg" onClick={onExploreComponents}>
+          <Button variant="hardware" size="lg" onClick={onExploreComponents}>
             {copy.ctaSecondary}
           </Button>
         </div>
 
-        {/* Copyable Quick Install Bar */}
+        {/* Recessed Hardware CLI Readout Bar */}
         <div className="flex flex-col gap-1.5 pt-1">
           <div className="dial-screen flex items-center justify-between gap-3 px-4 py-2.5 text-xs">
             <code className="truncate font-semibold">
-              <span className="opacity-50">$ </span>npm install dial-ui
+              <span className="opacity-55">BUS$ </span>npm install dial-ui
             </code>
             <button
               type="button"
               onClick={handleCopyInstall}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded bg-white/10 px-2.5 py-1 text-[11px] font-semibold transition hover:bg-white/20"
+              className="dial-btn inline-flex shrink-0 cursor-pointer items-center gap-1 border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold transition hover:bg-white/20"
             >
               {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
               {copied ? "OK" : "COPY"}
             </button>
           </div>
-          <span className="text-xs text-[var(--dial-muted)]">{copy.installHint}</span>
+          <span className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
+            {copy.installHint}
+          </span>
         </div>
 
-        {/* Spec Strip */}
-        <div className="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-4">
-          {Object.values(copy.stats).map((stat) => (
-            <div key={stat} className="dial-panel px-3 py-2.5">
-              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)] leading-snug">
-                {stat}
+        {/* Calibrated Instrument Spec Bay */}
+        <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
+          {specMetrics.map((m) => (
+            <div key={m.code} className="dial-recessed flex flex-col gap-1 px-3 py-2.5">
+              <div className="flex items-center justify-between font-[family-name:var(--dial-font-mono)] text-[9px] font-bold tracking-widest text-[var(--dial-muted)]">
+                <span>{m.code}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--dial-accent)]" />
+              </div>
+              <div className="dial-tabular font-[family-name:var(--dial-font-mono)] text-base font-bold text-[var(--dial-fg)] leading-none">
+                {m.value}
+              </div>
+              <div className="text-[10px] font-medium text-[var(--dial-muted)] leading-snug">
+                {m.label}
               </div>
             </div>
           ))}
@@ -107,7 +168,7 @@ export function HeroStage({
       <div className="lg:col-span-6">
         <HardwareRack
           title={copy.deckTitle}
-          modelCode="24-BIT VECTOR"
+          modelCode={meta.modelCode}
           status={overdriveArmed ? "OVERDRIVE" : "LOCKED"}
         >
           <div className="flex flex-col gap-4">
@@ -117,7 +178,7 @@ export function HeroStage({
               amplitude={overdriveArmed ? Math.min(0.98, amp + 0.16) : amp}
               modulation={overdriveArmed ? Math.min(1, mod + 0.35) : mod}
               secondaryTrace={overdriveArmed}
-              label={overdriveArmed ? "CH1 + HARMONIC BOOST" : "CH1 · PRIMARY BEAM"}
+              label={overdriveArmed ? "CH1 + HARMONIC BOOST" : `CH1 · ${meta.modelCode}`}
               height={176}
             />
 
@@ -129,10 +190,10 @@ export function HeroStage({
                     key={w}
                     type="button"
                     onClick={() => setWaveform(w)}
-                    className={`cursor-pointer rounded-[var(--dial-radius-sm)] px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition ${
+                    className={`dial-btn cursor-pointer px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition ${
                       waveform === w
-                        ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
-                        : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+                        ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                        : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
                     }`}
                   >
                     {w}

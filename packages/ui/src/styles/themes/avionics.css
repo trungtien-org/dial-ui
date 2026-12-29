@@ -1,6 +1,8 @@
 /* ============================================================================
- * Theme 4: AVIONICS — Glass Cockpit & Multi-Function Display (MFD)
- * Guarded toggles, NVIS HUD emerald & Master Caution amber, calibrated ticks.
+ * Theme 4: AVIONICS — Aerospace Glass Cockpit MFD & Tactical HUD
+ * 45° chamfered corners, glowing HUD targeting corner brackets [ ],
+ * diagonal yellow-black Master Caution hazard stripes, NVIS Emerald #18E07A
+ * and Master Caution Amber #FFB020.
  * ============================================================================ */
 
 [data-dial-theme="avionics"],
@@ -9,84 +11,175 @@
   --dial-font-body: "IBM Plex Sans", "Inter", system-ui, sans-serif;
   --dial-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
 
-  --dial-bg: #dbe1e8;
-  --dial-surface: #ecf0f5;
-  --dial-surface-elevated: #f7f9fc;
-  --dial-recessed: #c9d2dc;
-  --dial-screen-bg: #091118;
-  --dial-screen-fg: #34f5a3;
+  --dial-bg: #d1dae3;
+  --dial-surface: #e4ebf2;
+  --dial-surface-elevated: #f1f5f9;
+  --dial-recessed: #becbd8;
+  --dial-screen-bg: #071017;
+  --dial-screen-fg: #18e07a;
   --dial-screen-accent: #ffb020;
-  --dial-fg: #101923;
-  --dial-muted: #465566;
-  --dial-border: #a8b5c4;
-  --dial-border-strong: #67798e;
+  --dial-fg: #0c1622;
+  --dial-muted: #405266;
+  --dial-border: #8fa3b8;
+  --dial-border-strong: #496078;
 
-  --dial-accent: #09795b;
+  --dial-accent: #068454;
   --dial-accent-fg: #ffffff;
-  --dial-accent-2: #c97a08;
+  --dial-accent-2: #d9820b;
   --dial-accent-3: #1c65b8;
-  --dial-accent-4: #c72a2a;
+  --dial-accent-4: #cc2929;
 
-  --dial-success: #09795b;
-  --dial-warning: #c97a08;
-  --dial-danger: #c72a2a;
+  --dial-success: #068454;
+  --dial-warning: #d9820b;
+  --dial-danger: #cc2929;
   --dial-info: #1c65b8;
 
-  --dial-radius-sm: 2px;
-  --dial-radius: 4px;
-  --dial-radius-lg: 6px;
+  /* Angular Tactical Aerospace Geometry */
+  --dial-radius-sm: 0px;
+  --dial-radius: 0px;
+  --dial-radius-lg: 2px;
   --dial-bevel-light: rgba(255, 255, 255, 0.78);
-  --dial-bevel-dark: rgba(16, 25, 35, 0.16);
-  --dial-shadow: 0 2px 5px rgba(16, 25, 35, 0.1);
-  --dial-shadow-lg: 0 14px 32px rgba(16, 25, 35, 0.2);
-  --dial-shadow-inset: inset 0 2px 5px rgba(16, 25, 35, 0.18);
-  --dial-glow: 0 0 10px rgba(9, 121, 91, 0.2);
-  --dial-knob-body: radial-gradient(circle at 38% 30%, #3a4654 0%, #1f2730 70%, #13181f 100%);
-  --dial-knob-ring: #6c7d91;
-  --dial-knob-pointer: #34f5a3;
-  --dial-track-bg: #bac5d2;
-  --dial-surface-pattern: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(16, 25, 35, 0.03) 100%);
-  --dial-chassis-pattern: linear-gradient(to right, rgba(16, 25, 35, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 25, 35, 0.04) 1px, transparent 1px);
-  --dial-chassis-pattern-size: 32px 32px;
+  --dial-bevel-dark: rgba(12, 22, 34, 0.18);
+  --dial-shadow: 0 2px 6px rgba(12, 22, 34, 0.12);
+  --dial-shadow-lg: 0 16px 34px rgba(12, 22, 34, 0.22);
+  --dial-shadow-inset: inset 0 2px 5px rgba(12, 22, 34, 0.2);
+  --dial-glow: 0 0 12px rgba(6, 132, 84, 0.24);
+  --dial-knob-body: radial-gradient(circle at 38% 30%, #3a4858 0%, #1d2630 70%, #10161e 100%);
+  --dial-knob-ring: #647990;
+  --dial-knob-pointer: #18e07a;
+  --dial-track-bg: #b2c1d1;
+
+  /* Tactical Flight-Deck Coordinate Crosshairs */
+  --dial-chassis-pattern:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 17v6M17 20h6' stroke='%23405266' stroke-opacity='0.22' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(12, 22, 34, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 22, 34, 0.045) 1px, transparent 1px);
+  --dial-chassis-pattern-size: 40px 40px, 40px 40px, 40px 40px;
+  --dial-chassis-pattern-position: 0 0, 0 0, 0 0;
+
+  /* Panel: Crisp 0px Tactical Box + 4 HUD Targeting Corner Brackets [ ] */
+  --dial-panel-radius: 0px;
+  --dial-panel-border-width: 1px;
+  --dial-panel-border-color: #8fa3b8;
+  --dial-panel-bg-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1 13V1h12' fill='none' stroke='%23068454' stroke-width='2.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1 1h12v12' fill='none' stroke='%23068454' stroke-width='2.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1 1v12h12' fill='none' stroke='%23068454' stroke-width='2.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M13 1v12H1' fill='none' stroke='%23068454' stroke-width='2.2'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(12, 22, 34, 0.04) 100%);
+  --dial-panel-bg-position:
+    left 0 top 0,
+    right 0 top 0,
+    left 0 bottom 0,
+    right 0 bottom 0,
+    0 0;
+  --dial-panel-bg-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 100% 100%;
+  --dial-panel-bg-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  --dial-panel-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 6px rgba(12, 22, 34, 0.12);
+  --dial-panel-elevated-shadow:
+    0 14px 32px rgba(12, 22, 34, 0.22);
+
+  /* Real 45-degree Chamfered Cut Corners on Cards, Buttons & Badges */
+  --dial-card-clip: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --dial-btn-radius: 0px;
+  --dial-btn-clip: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  --dial-btn-border-width: 1.5px;
+  --dial-btn-text-transform: uppercase;
+  --dial-btn-letter-spacing: 0.09em;
+  --dial-btn-bg-image: none;
+  --dial-btn-shadow: inset 0 0 0 1px rgba(6, 132, 84, 0.18), 0 2px 0 #5b7188;
+  --dial-btn-primary-shadow: 0 0 14px rgba(6, 132, 84, 0.28);
+  --dial-btn-hardware-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 #496078;
+
+  /* Chamfered Badges + Top/Bottom Diagonal Caution Hazard Trim on Warning/Danger */
+  --dial-badge-radius: 0px;
+  --dial-badge-clip: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  --dial-badge-border-width: 1.5px;
+  --dial-badge-text-shadow: none;
+  --dial-badge-warning-bg-image:
+    repeating-linear-gradient(-45deg, #ffb020 0px, #ffb020 4px, #11161d 4px, #11161d 8px),
+    linear-gradient(90deg, rgba(255, 176, 32, 0.14), rgba(255, 176, 32, 0.14));
+  --dial-badge-warning-bg-size: 100% 3px, 100% 100%;
+  --dial-badge-warning-bg-repeat: no-repeat, no-repeat;
+
+  --dial-input-radius: 0px;
+  --dial-input-border-width: 1.5px;
+  --dial-recessed-radius: 0px;
+  --dial-screen-radius: 0px;
+  --dial-screen-border: #068454;
+  --dial-screen-bg-image: linear-gradient(180deg, rgba(24, 224, 122, 0.05) 0%, transparent 100%);
+  --dial-screen-bg-size: 100% 100%;
+  --dial-screen-shadow: inset 0 0 16px rgba(24, 224, 122, 0.16), inset 0 2px 10px rgba(0, 0, 0, 0.85);
+  --dial-screen-text-shadow: 0 0 8px rgba(24, 224, 122, 0.45);
+  --dial-display-text-shadow: none;
+  --dial-etched-text-shadow: none;
+  --dial-etched-letter-spacing: 0.12em;
 }
 
 [data-dial-theme="avionics"][data-dial-mode="dark"] {
-  --dial-bg: #090d12;
-  --dial-surface: #111820;
-  --dial-surface-elevated: #18222d;
-  --dial-recessed: #06090d;
-  --dial-screen-bg: #04080b;
-  --dial-screen-fg: #34f5a3;
+  --dial-bg: #070b10;
+  --dial-surface: #0e1620;
+  --dial-surface-elevated: #15212f;
+  --dial-recessed: #05090e;
+  --dial-screen-bg: #03080c;
+  --dial-screen-fg: #18e07a;
   --dial-screen-accent: #ffb020;
-  --dial-fg: #e2eef0;
-  --dial-muted: #8499ad;
-  --dial-border: #243344;
-  --dial-border-strong: #3e556e;
+  --dial-fg: #e2f1f2;
+  --dial-muted: #7f9bb2;
+  --dial-border: #203447;
+  --dial-border-strong: #395c7a;
 
-  --dial-accent: #18d889;
-  --dial-accent-fg: #05160e;
+  --dial-accent: #18e07a;
+  --dial-accent-fg: #04170e;
   --dial-accent-2: #ffb020;
   --dial-accent-3: #38bdf8;
-  --dial-accent-4: #f43f5e;
+  --dial-accent-4: #ff3b30;
 
-  --dial-success: #18d889;
+  --dial-success: #18e07a;
   --dial-warning: #ffb020;
-  --dial-danger: #f43f5e;
+  --dial-danger: #ff3b30;
   --dial-info: #38bdf8;
 
-  --dial-bevel-light: rgba(140, 220, 255, 0.08);
-  --dial-bevel-dark: rgba(0, 0, 0, 0.65);
-  --dial-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
-  --dial-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.78);
-  --dial-shadow-inset: inset 0 2px 8px rgba(0, 0, 0, 0.75);
-  --dial-glow: 0 0 16px rgba(24, 216, 137, 0.28);
-  --dial-knob-body: radial-gradient(circle at 38% 30%, #2b3847 0%, #151d26 70%, #0b1016 100%);
-  --dial-knob-ring: #3d5269;
-  --dial-knob-pointer: #18d889;
-  --dial-track-bg: #070c11;
-  --dial-surface-pattern: linear-gradient(180deg, rgba(24, 216, 137, 0.03) 0%, rgba(0, 0, 0, 0.14) 100%);
-  --dial-chassis-pattern: linear-gradient(to right, rgba(24, 216, 137, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 216, 137, 0.045) 1px, transparent 1px);
-  --dial-chassis-pattern-size: 32px 32px;
+  --dial-bevel-light: rgba(24, 224, 122, 0.12);
+  --dial-bevel-dark: rgba(0, 0, 0, 0.72);
+  --dial-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  --dial-shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.82);
+  --dial-shadow-inset: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+  --dial-glow: 0 0 18px rgba(24, 224, 122, 0.34);
+  --dial-knob-body: radial-gradient(circle at 38% 30%, #2b3b4c 0%, #141e28 70%, #090f16 100%);
+  --dial-knob-ring: #3d5c76;
+  --dial-knob-pointer: #18e07a;
+  --dial-track-bg: #060b11;
+
+  /* NVIS Cockpit Tactical Reticle Field */
+  --dial-chassis-pattern:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 17v6M17 20h6' stroke='%2318e07a' stroke-opacity='0.2' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(24, 224, 122, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 224, 122, 0.04) 1px, transparent 1px);
+  --dial-chassis-pattern-size: 40px 40px, 40px 40px, 40px 40px;
+
+  /* Panel: Matte Cockpit Gunmetal + 4 Glowing NVIS Emerald HUD Brackets [ ] */
+  --dial-panel-border-color: #253d52;
+  --dial-panel-bg-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Cpath d='M1 14V1h13' fill='none' stroke='%2318e07a' stroke-width='2.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Cpath d='M1 1h13v13' fill='none' stroke='%2318e07a' stroke-width='2.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Cpath d='M1 1v13h13' fill='none' stroke='%2318e07a' stroke-width='2.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Cpath d='M14 1v13H1' fill='none' stroke='%2318e07a' stroke-width='2.2'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(24, 224, 122, 0.045) 0%, rgba(0, 0, 0, 0.22) 100%);
+  --dial-panel-bg-size: 15px 15px, 15px 15px, 15px 15px, 15px 15px, 100% 100%;
+  --dial-panel-shadow:
+    inset 0 0 18px rgba(24, 224, 122, 0.05),
+    0 5px 16px rgba(0, 0, 0, 0.6);
+
+  --dial-btn-shadow: inset 0 0 0 1px rgba(24, 224, 122, 0.2), 0 2px 0 #04080d;
+  --dial-btn-primary-shadow: 0 0 18px rgba(24, 224, 122, 0.35);
+  --dial-btn-hardware-shadow: inset 0 1px 0 rgba(24, 224, 122, 0.16), 0 2.5px 0 #04080d;
+
+  --dial-badge-warning-bg-image:
+    repeating-linear-gradient(-45deg, #ffb020 0px, #ffb020 4px, #0b1016 4px, #0b1016 8px),
+    linear-gradient(90deg, rgba(20, 16, 8, 0.92), rgba(20, 16, 8, 0.92));
+  --dial-screen-border: #18e07a;
+  --dial-etched-text-shadow: 0 0 6px rgba(24, 224, 122, 0.25);
 }
