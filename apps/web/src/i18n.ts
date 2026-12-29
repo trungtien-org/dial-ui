@@ -103,10 +103,10 @@ export const COPY: Record<Lang, CopyDict> = {
       },
     },
     eras: {
-      eyebrow: "FIVE INDUSTRIAL LINEAGES",
-      title: "One component tree. Five physical worlds.",
+      eyebrow: "FIVE PHYSICAL HARDWARE LINEAGES",
+      title: "Five distinct machines. One React library.",
       subtitle:
-        "Every preview below renders the exact same React markup inside an isolated <DialProvider target=\"self\" />. Click any chassis to switch the entire workspace.",
+        "Each chassis below renders an authentic live faceplate in its native era — Braun speaker grille & ET-66 round keys, OP-1 CNC aluminum & OLED, brushed 3U Eurorack with corner screws & patch jacks, chamfered Avionics HUD with hazard stripes, and curved P31 CRT glass. Click any machine to transform the entire workspace.",
       applyBtn: "Activate Era",
       activeBtn: "Active Era",
     },
@@ -184,10 +184,10 @@ export const COPY: Record<Lang, CopyDict> = {
       },
     },
     eras: {
-      eyebrow: "NĂM DÒNG THIẾT KẾ CÔNG NGHIỆP",
-      title: "Một cây component. Năm thế giới vật lý.",
+      eyebrow: "NĂM KỶ NGUYÊN PHẦN CỨNG VẬT LÝ",
+      title: "Năm cỗ máy hoàn toàn khác biệt. Một thư viện React.",
       subtitle:
-        "Mỗi khung bên dưới chạy cùng một đoạn mã React bên trong <DialProvider target=\"self\" /> độc lập. Nhấn vào bất kỳ khung máy nào để áp dụng cho toàn trang.",
+        "Mỗi thẻ là một mặt máy sống động ở chế độ bản địa chân thực nhất — nhôm ấm lỗ loa Braun ET-66, nhôm CNC & OLED đen sâu OP-1, nhôm phay xước 4 ốc vít Eurorack, buồng lái Avionics vát 45° sọc cảnh báo và kính CRT cong P31. Nhấn vào bất kỳ cỗ máy nào để biến hình toàn bộ trang.",
       applyBtn: "Kích hoạt",
       activeBtn: "Đang bật",
     },

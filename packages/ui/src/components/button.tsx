@@ -14,7 +14,7 @@ import { useDial } from "../provider/DialProvider";
 
 export const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 select-none whitespace-nowrap font-medium",
+    "dial-btn inline-flex items-center justify-center gap-2 select-none whitespace-nowrap font-medium",
     "dial-tactile dial-focus-ring cursor-pointer disabled:pointer-events-none disabled:opacity-45",
     "rounded-[var(--dial-radius-sm)] border text-sm leading-none",
   ],
@@ -85,7 +85,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const ledColor =
       led === "active"
-        ? "bg-[var(--dial-accent)] shadow-[0_0_8px_var(--dial-accent)]"
+        ? variant === "primary"
+          ? "bg-[var(--dial-accent-fg)] shadow-[0_0_8px_var(--dial-accent-fg)]"
+          : "bg-[var(--dial-accent)] shadow-[0_0_8px_var(--dial-accent)]"
         : led === "success"
           ? "bg-[var(--dial-success)] shadow-[0_0_8px_var(--dial-success)]"
           : led === "warning"
@@ -98,6 +100,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
+        data-variant={variant ?? "secondary"}
         className={cn(buttonVariants({ variant, size }), className)}
         onClick={handleClick}
         {...props}

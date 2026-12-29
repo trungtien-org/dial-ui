@@ -13,7 +13,7 @@ import { cn } from "../lib/cn";
 
 export const badgeVariants = cva(
   [
-    "inline-flex items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-2 py-0.5",
+    "dial-badge inline-flex items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-2 py-0.5",
     "font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase tracking-[0.06em] leading-tight",
   ],
   {
@@ -42,7 +42,12 @@ export interface BadgeProps
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
   ({ className, variant, dot = false, children, ...props }, ref) => (
-    <span ref={ref} className={cn(badgeVariants({ variant }), className)} {...props}>
+    <span
+      ref={ref}
+      data-variant={variant ?? "default"}
+      className={cn(badgeVariants({ variant }), className)}
+      {...props}
+    >
       {dot && (
         <span
           aria-hidden="true"

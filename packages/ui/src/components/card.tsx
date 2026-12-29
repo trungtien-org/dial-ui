@@ -23,7 +23,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "relative overflow-hidden",
+        "dial-card relative overflow-hidden",
         elevated ? "dial-panel-elevated" : "dial-panel",
         className,
       )}
