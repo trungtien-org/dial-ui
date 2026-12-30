@@ -4,12 +4,12 @@
 
 **Tactile Hardware, Industrial Design & Analog Synth Component Library for React 19 & Tailwind CSS v4.**
 
-*One unified, accessible React API that morphs seamlessly across **5 iconic physical hardware eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — built with smooth precision vector geometry (**zero pixel art**), stationary studio lighting, tactile rotary/catenary/spring physics, zero-asset procedural Web Audio acoustics, 100% real `shadcn` Registry JSON (`114` items), standalone offline CLI & stdio MCP Server, and 8 modular AI skills.*
+*One unified, accessible React API that morphs seamlessly across **5 iconic physical hardware eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — built with smooth precision vector geometry (**zero pixel art**), stationary studio lighting, tactile rotary/catenary/spring physics, zero-asset procedural Web Audio acoustics, 100% real `shadcn` Registry JSON (`118` items: `3` foundation + `66` Base UI & micro-components + `49` hardware & app blocks), standalone offline CLI & stdio MCP Server, and 8 modular AI skills.*
 
 [![Version](https://img.shields.io/badge/version-2.4.0-c73c0e?style=flat-square)](./CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/trungtien-org/dial-ui/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/trungtien-org/dial-ui/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/trungtien-org/dial-ui/pages.yml?branch=main&label=GitHub%20Pages&style=flat-square)](https://trungtien-org.github.io/dial-ui/)
-[![Registry](https://img.shields.io/badge/shadcn%20registry-114%20items-181715?style=flat-square)](https://trungtien-org.github.io/dial-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/shadcn%20registry-118%20items-181715?style=flat-square)](https://trungtien-org.github.io/dial-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/vector%20icons-71%20SVG-2a669c?style=flat-square)](https://trungtien-org.github.io/dial-ui/icons)
 [![React 19](https://img.shields.io/badge/React-19-149eca?style=flat-square)](https://react.dev)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-06b6d4?style=flat-square)](https://tailwindcss.com)
@@ -18,7 +18,7 @@
 
 <br />
 
-**[Live Showcase (EN / VI)](https://trungtien-org.github.io/dial-ui/)** · **[Components (66)](https://trungtien-org.github.io/dial-ui/components)** · **[Hardware & App Blocks (45)](https://trungtien-org.github.io/dial-ui/blocks)** · **[Interactive Studios](https://trungtien-org.github.io/dial-ui/studios)** · **[Full-App Templates](https://trungtien-org.github.io/dial-ui/templates)** · **[71 Icons](https://trungtien-org.github.io/dial-ui/icons)** · **[CLI · MCP · Skills](https://trungtien-org.github.io/dial-ui/skills)** · **[Releases](./CHANGELOG.md)** · **[Registry JSON](https://trungtien-org.github.io/dial-ui/r/registry.json)** · **[llms.txt](https://trungtien-org.github.io/dial-ui/llms.txt)**
+**[Live Showcase (EN / VI)](https://trungtien-org.github.io/dial-ui/)** · **[Components (66)](https://trungtien-org.github.io/dial-ui/components)** · **[Hardware & App Blocks (49)](https://trungtien-org.github.io/dial-ui/blocks)** · **[Interactive Studios](https://trungtien-org.github.io/dial-ui/studios)** · **[Full-App Templates](https://trungtien-org.github.io/dial-ui/templates)** · **[71 Icons](https://trungtien-org.github.io/dial-ui/icons)** · **[CLI · MCP · Skills](https://trungtien-org.github.io/dial-ui/skills)** · **[Releases](./CHANGELOG.md)** · **[Registry JSON](https://trungtien-org.github.io/dial-ui/r/registry.json)** · **[llms.txt](https://trungtien-org.github.io/dial-ui/llms.txt)**
 
 <br />
 
@@ -173,24 +173,26 @@ npm pack --workspace=packages/ui
 
 ---
 
-## Complete Catalog (114 Registry Items · 71 Technical Vector Icons)
+## Complete Catalog (118 Registry Items · 71 Technical Vector Icons)
 
-Every UI primitive and hardware block has a dedicated interactive documentation page at `https://trungtien-org.github.io/dial-ui/docs/<slug>` featuring an isolated 5-era preview, extracted TypeScript props table, JSX snippet, keyboard/a11y guidance, and one-click `shadcn` install command.
+> **Inventory breakdown:** `118` total registry items = `3` Foundation (`dial-styles` CSS + `dial-provider` + `dial-icons`) + `66` Base UI & tactile micro-components + `49` Hardware & application blocks. Every UI/block item (`117/117`) has a live interactive demo, and all `118` registry items (including `dial-styles`) have direct static HTTP-200 documentation pages at `/docs/<slug>`.
 
 ### Foundation Base (3 Items)
 
 | Slug | Title | Summary |
 |---|---|---|
-| [`dial-styles`](https://trungtien-org.github.io/dial-ui/r/dial-styles.json) | Dial Styles & 5 Hardware Themes | Core `--dial-*` tokens, `.dial-chassis`/`.dial-panel`/`.dial-screen`/`.dial-grille`/`.dial-graticule`, 5 eras × Light/Dark |
-| [`dial-provider`](https://trungtien-org.github.io/dial-ui/r/dial-provider.json) | DialProvider, Physics & Web Audio | Theme/mode/density/feel context, OS `prefers-reduced-motion` sync, `target="self"` scoping, catenary/spring physics & `dialAudio` |
-| [`dial-icons`](https://trungtien-org.github.io/dial-ui/icons) | Dial Technical Vector Icons (71) | 71 precision 24×24 geometric technical SVG icons with `DIAL_ICONS` map and category index |
+| [`dial-styles`](https://trungtien-org.github.io/dial-ui/docs/dial-styles) | Dial Styles & 5 Hardware Themes | Core `--dial-*` tokens, `.dial-chassis`/`.dial-panel`/`.dial-screen`/`.dial-grille`/`.dial-graticule`, 5 eras × Light/Dark |
+| [`dial-provider`](https://trungtien-org.github.io/dial-ui/docs/dial-provider) | DialProvider, Physics & Web Audio | Theme/mode/density/feel context, OS `prefers-reduced-motion` sync, `target="self"` scoping, catenary/spring physics & `dialAudio` |
+| [`dial-icons`](https://trungtien-org.github.io/dial-ui/docs/dial-icons) | Dial Technical Vector Icons (71) | 71 precision 24×24 geometric technical SVG icons with `DIAL_ICONS` map and category index |
 
-### Signature Tactile Hardware & Synth Blocks (16 Items)
+### Signature Tactile Hardware & Synth Blocks (20 Items)
 
 | Slug | Title | Slug | Title |
 |---|---|---|---|
 | [`rotary-knob`](https://trungtien-org.github.io/dial-ui/docs/rotary-knob) | RotaryKnob *(stationary light + Shift fine-tune)* | [`detent-fader`](https://trungtien-org.github.io/dial-ui/docs/detent-fader) | DetentFader *(concave cap + wheel + detent)* |
 | [`field-recorder`](https://trungtien-org.github.io/dial-ui/docs/field-recorder) | FieldRecorder *(TP-7 platter + 0.5x/1x/1.5x)* | [`patch-cable-board`](https://trungtien-org.github.io/dial-ui/docs/patch-cable-board) | PatchCableBoard *(drag-to-patch + CV pulses)* |
+| [`xy-pad`](https://trungtien-org.github.io/dial-ui/docs/xy-pad) | XYPad *(2D vector pad + crosshair trail + axis lock)* | [`channel-strip`](https://trungtien-org.github.io/dial-ui/docs/channel-strip) | ChannelStrip *(Trim/Pan + M/S/R + fader + LED)* |
+| [`transport-bar`](https://trungtien-org.github.io/dial-ui/docs/transport-bar) | TransportBar *(DAW transport + timecode + Tap BPM)* | [`modulation-matrix`](https://trungtien-org.github.io/dial-ui/docs/modulation-matrix) | ModulationMatrix *(bipolar source→dest routing)* |
 | [`oscilloscope-canvas`](https://trungtien-org.github.io/dial-ui/docs/oscilloscope-canvas) | OscilloscopeCanvas *(5-era vector scope)* | [`toggle-guard-switch`](https://trungtien-org.github.io/dial-ui/docs/toggle-guard-switch) | ToggleGuardSwitch *(2-step safety guard)* |
 | [`vu-meter`](https://trungtien-org.github.io/dial-ui/docs/vu-meter) | VuMeter *(analog spring needle & stereo LED)* | [`seven-segment-display`](https://trungtien-org.github.io/dial-ui/docs/seven-segment-display) | SevenSegmentDisplay |
 | [`step-sequencer`](https://trungtien-org.github.io/dial-ui/docs/step-sequencer) | StepSequencer *(Web Audio 8-step synth)* | [`spectrum-analyzer`](https://trungtien-org.github.io/dial-ui/docs/spectrum-analyzer) | SpectrumAnalyzer |
@@ -222,13 +224,13 @@ Every UI primitive and hardware block has a dedicated interactive documentation 
 
 ## AI-Native Ecosystem (CLI · Stdio MCP · 8 Skills · `llms.txt`)
 
-`dial-ui` is engineered from day one for both human craftspeople and AI coding agents. All registry JSON files (`114` items), `llms.txt`, and `8` modular skills are bundled directly inside `packages/cli/dist/assets/` so the CLI and MCP server run standalone from any directory (including `/tmp`, with automatic GitHub Pages fallback).
+`dial-ui` is engineered from day one for both human craftspeople and AI coding agents. All registry JSON files (`118` items), `llms.txt`, and `8` modular skills are bundled directly inside `packages/cli/dist/assets/` so the CLI and MCP server run standalone from any directory (including `/tmp`, with automatic GitHub Pages fallback).
 
 ### Standalone CLI (`@trungtien-org/dial-ui-cli`)
 ```bash
 node packages/cli/dist/index.js --version                               # 2.4.0
 node packages/cli/dist/index.js init                                    # Configure components.json
-node packages/cli/dist/index.js list                                    # List all 114 registry items
+node packages/cli/dist/index.js list                                    # List all 118 registry items
 node packages/cli/dist/index.js add rotary-knob field-recorder          # Install with dependency resolution
 node packages/cli/dist/index.js skill list                              # List all 8 modular dial-* skills
 node packages/cli/dist/index.js skill add all                           # Install all 8 skills into .agents/skills/

@@ -33,9 +33,8 @@ export const buttonVariants = cva(
         ],
         hardware: [
           "dial-tactile bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] border-[var(--dial-border-strong)]",
-          "font-[family-name:var(--dial-font-mono)] text-xs uppercase tracking-[0.08em]",
-          "shadow-[inset_0_1px_0_var(--dial-bevel-light),0_3px_0_var(--dial-border-strong),var(--dial-shadow)]",
-          "active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]",
+          "font-[family-name:var(--dial-font-mono)] text-xs uppercase tracking-[0.06em]",
+          "active:shadow-[inset_0_1px_3px_rgba(0,0,0,0.18)]",
         ],
         recessed: [
           "dial-tactile bg-[var(--dial-recessed)] text-[var(--dial-fg)] border-[var(--dial-border)]",

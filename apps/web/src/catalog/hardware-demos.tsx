@@ -1,12 +1,14 @@
 import * as React from "react";
 import {
   AnnunciatorPanel,
+  ChannelStrip,
   DetentFader,
   DialPad,
   EncoderBank,
   FieldRecorder,
   HardwareRack,
   LedIndicator,
+  ModulationMatrix,
   OscilloscopeCanvas,
   PatchCableBoard,
   RotaryKnob,
@@ -15,10 +17,13 @@ import {
   StepSequencer,
   ThemeConsole,
   ToggleGuardSwitch,
+  TransportBar,
   VuMeter,
+  XYPad,
   type EncoderParam,
   type PatchConnection,
   type PatchPort,
+  type XYPoint,
 } from "dial-ui";
 import type { ShowcaseEntry } from "./types";
 
@@ -90,7 +95,188 @@ function EncoderBankLive() {
 
 function DialPadLive() {
   const [val, setVal] = React.useState("440.0");
-  return <DialPad value={val} onChange={setVal} />;
+  const [locked, setLocked] = React.useState<string | null>(null);
+  return (
+    <div className="flex flex-col gap-2">
+      <DialPad value={val} onChange={setVal} onSubmit={(v) => setLocked(v)} />
+      {locked && (
+        <div role="status" className="dial-recessed px-2.5 py-1 font-mono text-xs text-[var(--dial-fg)]">
+          LOCKED CARRIER: {locked} Hz
+        </div>
+      )}
+    </div>
+  );
+}
+
+function XYPadLive() {
+  const [pt, setPt] = React.useState<XYPoint>({ x: 62, y: 48 });
+  return <XYPad value={pt} onValueChange={setPt} xLabel="CUTOFF" yLabel="RESO" />;
+}
+
+function VuMeterLive() {
+  const [lvl, setLvl] = React.useState(68);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <VuMeter value={lvl} mode="analog" label="ANALOG COIL" />
+        <VuMeter value={lvl} rightValue={Math.max(0, lvl - 10)} mode="led" label="PEAK HOLD LED" />
+      </div>
+      <div className="flex items-center gap-3">
+        <label htmlFor="vu-demo-level" className="dial-etched shrink-0">
+          SIGNAL
+        </label>
+        <input
+          id="vu-demo-level"
+          type="range"
+          min={0}
+          max={100}
+          value={lvl}
+          onChange={(e) => setLvl(Number(e.target.value))}
+          className="dial-focus-ring flex-1 accent-[var(--dial-accent)]"
+        />
+        <span className="dial-tabular w-10 text-right font-mono text-xs font-bold">{lvl}%</span>
+      </div>
+    </div>
+  );
+}
+
+function OscilloscopeLive() {
+  const [wave, setWave] = React.useState<"sine" | "fm" | "sawtooth" | "lissajous">("fm");
+  const [freq, setFreq] = React.useState(2.8);
+  const [frozen, setFrozen] = React.useState(false);
+  return (
+    <div className="flex flex-col gap-2.5">
+      <OscilloscopeCanvas
+        waveform={wave}
+        frequency={freq}
+        amplitude={0.82}
+        modulation={0.45}
+        frozen={frozen}
+        height={150}
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="dial-recessed inline-flex gap-1 p-0.5">
+          {(["sine", "fm", "sawtooth", "lissajous"] as const).map((w) => (
+            <button
+              key={w}
+              type="button"
+              onClick={() => setWave(w)}
+              className={`dial-focus-ring cursor-pointer rounded-[var(--dial-radius-sm)] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase ${
+                wave === w
+                  ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                  : "text-[var(--dial-muted)]"
+              }`}
+            >
+              {w === "sawtooth" ? "SAW" : w === "lissajous" ? "X-Y" : w}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            aria-label="Oscilloscope frequency"
+            type="range"
+            min={1}
+            max={6}
+            step={0.2}
+            value={freq}
+            onChange={(e) => setFreq(Number(e.target.value))}
+            className="w-24 accent-[var(--dial-accent)]"
+          />
+          <button
+            type="button"
+            aria-pressed={frozen}
+            onClick={() => setFrozen((f) => !f)}
+            className="dial-focus-ring cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 py-0.5 font-mono text-[11px] font-semibold"
+          >
+            {frozen ? "RESUME" : "HOLD"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SpectrumLive() {
+  const [energy, setEnergy] = React.useState(0.72);
+  const [tilt, setTilt] = React.useState(0.55);
+  return (
+    <div className="flex flex-col gap-2.5">
+      <SpectrumAnalyzer energy={energy} tilt={tilt} />
+      <div className="flex flex-wrap items-center gap-4 text-xs">
+        <label className="flex flex-1 items-center gap-2 font-mono text-[11px] text-[var(--dial-muted)]">
+          ENERGY
+          <input
+            type="range"
+            min={0.1}
+            max={1}
+            step={0.05}
+            value={energy}
+            onChange={(e) => setEnergy(Number(e.target.value))}
+            className="flex-1 accent-[var(--dial-accent)]"
+          />
+        </label>
+        <label className="flex flex-1 items-center gap-2 font-mono text-[11px] text-[var(--dial-muted)]">
+          TILT
+          <input
+            type="range"
+            min={0.1}
+            max={1}
+            step={0.05}
+            value={tilt}
+            onChange={(e) => setTilt(Number(e.target.value))}
+            className="flex-1 accent-[var(--dial-accent-2)]"
+          />
+        </label>
+      </div>
+    </div>
+  );
+}
+
+function ChannelStripLive() {
+  const [levels, setLevels] = React.useState([78, 66]);
+  const [muted, setMuted] = React.useState([false, false]);
+  const [solo, setSolo] = React.useState([false, false]);
+  const anySolo = solo.some(Boolean);
+  const eff = levels.map((v, i) => (muted[i] || (anySolo && !solo[i]) ? 0 : v));
+  const activeCount = eff.filter((v) => v > 0).length;
+  const master = activeCount === 0 ? 0 : Math.round(eff.reduce((a, b) => a + b, 0) / (anySolo ? activeCount : 2));
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-3">
+        <ChannelStrip
+          name="SYNTH"
+          channelNumber="01"
+          level={levels[0]}
+          muted={muted[0]}
+          solo={solo[0]}
+          meterLevel={Math.round(eff[0] * 0.9)}
+          color="accent"
+          onLevelChange={(v) => setLevels((p) => [v, p[1]])}
+          onMutedChange={(m) => setMuted((p) => [m, p[1]])}
+          onSoloChange={(s) => setSolo((p) => [s, p[1]])}
+        />
+        <ChannelStrip
+          name="DRUMS"
+          channelNumber="02"
+          level={levels[1]}
+          muted={muted[1]}
+          solo={solo[1]}
+          meterLevel={Math.round(eff[1] * 0.9)}
+          color="accent-2"
+          onLevelChange={(v) => setLevels((p) => [p[0], v])}
+          onMutedChange={(m) => setMuted((p) => [p[0], m])}
+          onSoloChange={(s) => setSolo((p) => [p[0], s])}
+        />
+      </div>
+      <div role="status" className="dial-recessed flex items-center justify-between px-3 py-1.5 font-mono text-xs">
+        <span className="text-[var(--dial-muted)]">
+          {anySolo ? "MIX BUS (SOLO ISOLATED)" : "MIX BUS OUTPUT"}
+        </span>
+        <span className="dial-tabular font-bold text-[var(--dial-fg)]">{master}%</span>
+      </div>
+    </div>
+  );
 }
 
 export const HARDWARE_DEMOS: ShowcaseEntry[] = [
@@ -132,12 +318,7 @@ export const HARDWARE_DEMOS: ShowcaseEntry[] = [
     descEn: "Spring-damper moving-coil analog VU needle AND stereo peak-hold LED bar meter.",
     descVi: "Đồng hồ kim lò xo analog VU kết hợp thanh LED stereo giữ đỉnh peak-hold.",
     jsx: `<VuMeter value={68} mode="analog" label="COIL" />\n<VuMeter value={74} rightValue={62} mode="led" label="PEAK" />`,
-    render: () => (
-      <div className="grid gap-3 sm:grid-cols-2">
-        <VuMeter value={68} mode="analog" label="ANALOG COIL" />
-        <VuMeter value={74} rightValue={62} mode="led" label="PEAK HOLD LED" />
-      </div>
-    ),
+    render: () => <VuMeterLive />,
   },
   {
     slug: "seven-segment-display",
@@ -200,9 +381,7 @@ export const HARDWARE_DEMOS: ShowcaseEntry[] = [
     descEn: "Tektronix-inspired HiDPI smooth vector CRT waveform scope with 10×8 graticule, FM, and Lissajous XY.",
     descVi: "Máy đo sóng CRT vector HiDPI mượt chuẩn Tektronix hỗ trợ FM và chế độ XY Lissajous.",
     jsx: `<OscilloscopeCanvas waveform="fm" frequency={2.8} amplitude={0.82} modulation={0.45} height={150} />`,
-    render: () => (
-      <OscilloscopeCanvas waveform="fm" frequency={2.8} amplitude={0.82} modulation={0.45} height={150} />
-    ),
+    render: () => <OscilloscopeLive />,
   },
   {
     slug: "patch-cable-board",
@@ -254,7 +433,7 @@ export const HARDWARE_DEMOS: ShowcaseEntry[] = [
     descEn: "Real-time multi-band calibrated audio frequency spectrum analyzer with peak hold markers.",
     descVi: "Máy phân tích phổ tần số đa băng tần theo thời gian thực có vạch giữ đỉnh.",
     jsx: `<SpectrumAnalyzer energy={0.72} tilt={0.55} />`,
-    render: () => <SpectrumAnalyzer energy={0.72} tilt={0.55} />,
+    render: () => <SpectrumLive />,
   },
   {
     slug: "hardware-rack",
@@ -282,6 +461,48 @@ export const HARDWARE_DEMOS: ShowcaseEntry[] = [
     descVi: "Máy ghi âm di động lấy cảm hứng TP-7 với cuộn băng quay thật, nút REC/PLAY/STOP, thanh đo VU 16 đoạn và phát lại bản ghi synth Web Audio.",
     jsx: `<FieldRecorder modelLabel="TP-7 FIELD RECORDER" initialMemo="MEMO 01 · TAPE A" />`,
     render: () => <FieldRecorder />,
+  },
+  {
+    slug: "xy-pad",
+    title: "XYPad",
+    type: "block",
+    category: "hardware",
+    descEn: "2D vector modulation pad with crosshair trail, axis locking, optional spring-return, and keyboard fine-tuning.",
+    descVi: "Bàn điều chế vector 2D có tâm ngắm, vệt chuyển động, khóa trục X/Y, hồi tâm lò xo và chỉnh tinh bằng bàn phím.",
+    jsx: `<XYPad xLabel="CUTOFF" yLabel="RESO" defaultValue={{ x: 62, y: 48 }} />`,
+    render: () => <XYPadLive />,
+  },
+  {
+    slug: "channel-strip",
+    title: "ChannelStrip",
+    type: "block",
+    category: "hardware",
+    descEn: "Mixing console strip combining Trim/Pan rotary knobs, Mute/Solo/Rec switches, unity-detent fader, and 12-segment LED meter.",
+    descVi: "Dải kênh bàn trộn âm thanh gồm núm Trim/Pan, công tắc Mute/Solo/Rec, cần trượt detent 0dB và cột LED 12 đoạn.",
+    jsx: `<ChannelStrip name="SYNTH" channelNumber="01" defaultLevel={78} />`,
+    render: () => <ChannelStripLive />,
+  },
+  {
+    slug: "transport-bar",
+    title: "TransportBar",
+    type: "block",
+    category: "hardware",
+    wide: true,
+    descEn: "DAW & sequencer transport bar with Rewind, Stop, Play/Pause, Record, Loop, Metronome, live bar:beat timecode, BPM stepper, and Tap Tempo.",
+    descVi: "Thanh điều khiển phát DAW/sequencer gồm Tua đầu, Dừng, Phát/Tạm dừng, Thu, Lặp, Nhịp click, đồng hồ timecode và Tap Tempo.",
+    jsx: `<TransportBar defaultBpm={124} defaultLoop />`,
+    render: () => <TransportBar defaultBpm={124} />,
+  },
+  {
+    slug: "modulation-matrix",
+    title: "ModulationMatrix",
+    type: "block",
+    category: "hardware",
+    wide: true,
+    descEn: "Bipolar synth modulation matrix mapping sources (LFO, ENV, VEL, XY) to destinations with -100%..+100% depth cells, bypass, and clear.",
+    descVi: "Ma trận điều chế lưỡng cực nối nguồn (LFO, ENV, VEL, XY) tới đích với độ sâu -100%..+100%, nút Bypass và xóa nhanh.",
+    jsx: `<ModulationMatrix title="MODULATION MATRIX" />`,
+    render: () => <ModulationMatrix />,
   },
   {
     slug: "theme-console",

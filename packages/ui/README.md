@@ -2,7 +2,7 @@
 
 Tactile Hardware, Industrial Design & Analog Synth Component Library for React 19 & Tailwind CSS v4.
 
-One unified, accessible non-pixel API switching cleanly across **5 industrial eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — featuring stationary studio metallic lighting on `RotaryKnob`, sculpted dual-bevel concave `DetentFader` with mouse-wheel parity, `FieldRecorder` with brushed platter & `0.5x/1x/1.5x` tape speed, drag-to-patch `PatchCableBoard` with animated CV signal pulses, zero-asset procedural Web Audio acoustics, 66 `@base-ui/react` primitives & tactile micro-components, 45 hardware & app blocks, and 71 precision 24×24 technical vector SVG icons.
+One unified, accessible non-pixel API switching cleanly across **5 industrial eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — featuring stationary studio metallic lighting on `RotaryKnob`, sculpted dual-bevel concave `DetentFader` with mouse-wheel parity, `FieldRecorder` with brushed platter & `0.5x/1x/1.5x` tape speed, drag-to-patch `PatchCableBoard` with animated CV signal pulses, `XYPad`, `ChannelStrip`, `TransportBar`, `ModulationMatrix`, zero-asset procedural Web Audio acoustics, 66 `@base-ui/react` primitives & tactile micro-components, 49 hardware & app blocks, and 71 precision 24×24 technical vector SVG icons.
 
 **[Live Showcase (EN / VI)](https://trungtien-org.github.io/dial-ui/)** · **[Component Docs](https://trungtien-org.github.io/dial-ui/docs/rotary-knob)** · **[Registry JSON](https://trungtien-org.github.io/dial-ui/r/registry.json)** · **[CHANGELOG](../../CHANGELOG.md)**
 
@@ -58,7 +58,7 @@ export function App() {
 
 ## Exports
 
-- `@trungtien-org/dial-ui` — `DialProvider`, `useDial`, `dialAudio`, physics utilities, 66 Base UI primitives & tactile micro-components, 45 hardware & app blocks.
+- `@trungtien-org/dial-ui` — `DialProvider`, `useDial`, `dialAudio`, physics utilities, 66 Base UI primitives & tactile micro-components, 49 hardware & app blocks.
 - `@trungtien-org/dial-ui/icons` — 71 precision 24×24 technical vector SVG icons & `DIAL_ICONS` map.
 - `@trungtien-org/dial-ui/styles.css` — Minified core `--dial-*` tokens, hardware surface primitives, and all 5 themes × Light/Dark.
 

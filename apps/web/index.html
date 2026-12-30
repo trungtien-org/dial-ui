@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dial-ui — Tactile Hardware &amp; Synth UI Library (v2.4)</title>
+    <title>dial-ui — Tactile Hardware &amp; Synth UI Library</title>
     <meta
       name="description"
-      content="Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 across 5 hardware eras (Rams, Field, Eurorack, Avionics, Oscilloscope). 114 shadcn-compatible registry items."
+      content="Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 across 5 hardware eras (Rams, Field, Eurorack, Avionics, Oscilloscope) with playable Web Audio acoustics and shadcn-compatible Registry JSON."
     />
+    <link rel="canonical" href="https://trungtien-org.github.io/dial-ui/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="dial-ui" />
     <meta property="og:title" content="dial-ui — Tactile Hardware &amp; Synth UI Library" />
@@ -23,11 +24,11 @@
     <meta name="twitter:title" content="dial-ui — Tactile Hardware &amp; Synth UI Library" />
     <meta
       name="twitter:description"
-      content="Tactile hardware & analog synth React 19 + Tailwind v4 UI library across 5 eras with playable synth instruments and 114 shadcn registry items."
+      content="Tactile hardware & analog synth React 19 + Tailwind v4 UI library across 5 eras with playable synth instruments and shadcn Registry JSON."
     />
     <meta name="twitter:image" content="https://trungtien-org.github.io/dial-ui/og.png" />
     <meta name="theme-color" content="#eae6dc" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,15 +39,13 @@
       (function () {
         try {
           var params = new URLSearchParams(window.location.search);
-          var spa = params.get("spa");
-          if (spa && spa.startsWith("/")) {
-            var base = window.location.pathname.replace(/\/+$/, "");
-            window.history.replaceState(null, "", base + spa);
-          }
           var themes = ["rams", "field", "eurorack", "avionics", "oscilloscope"];
-          var theme = params.get("theme");
-          var mode = params.get("mode");
-          var lang = params.get("lang");
+          var storedTheme = window.localStorage.getItem("dial-ui:theme");
+          var storedMode = window.localStorage.getItem("dial-ui:mode");
+          var storedLang = window.localStorage.getItem("dial-ui:lang");
+          var theme = params.get("theme") || storedTheme;
+          var mode = params.get("mode") || storedMode;
+          var lang = params.get("lang") || storedLang;
           var root = document.documentElement;
           if (theme && themes.indexOf(theme) !== -1) {
             root.setAttribute("data-dial-theme", theme);

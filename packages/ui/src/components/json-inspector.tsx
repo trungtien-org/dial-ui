@@ -107,24 +107,60 @@ export function JsonInspector({
   ...props
 }: JsonInspectorProps) {
   const { playSound } = useDial();
-  const [copiedPath, setCopiedPath] = React.useState<string | null>(null);
+  const [copyNotice, setCopyNotice] = React.useState<{
+    kind: "copied" | "error";
+    text: string;
+  } | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+  const reqIdRef = React.useRef(0);
 
-  const handleCopyPath = (p: string) => {
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyPath = async (p: string) => {
     playSound("click");
-    void navigator.clipboard?.writeText(p).catch(() => {});
-    setCopiedPath(p);
-    window.setTimeout(() => setCopiedPath(null), 1400);
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current !== null && typeof window !== "undefined") {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(p);
+      if (reqId !== reqIdRef.current) return;
+      setCopyNotice({ kind: "copied", text: p });
+      if (typeof window !== "undefined") {
+        timerRef.current = window.setTimeout(() => {
+          if (reqId === reqIdRef.current) setCopyNotice(null);
+        }, 1400);
+      }
+    } catch {
+      if (reqId !== reqIdRef.current) return;
+      setCopyNotice({ kind: "error", text: "Clipboard unavailable" });
+    }
   };
 
   return (
     <div className={cn("dial-screen overflow-hidden", className)} {...props}>
       <div className="flex items-center justify-between border-b border-white/12 px-3 py-1.5 text-[11px] tracking-[0.1em] uppercase">
         <span className="opacity-75">{title}</span>
-        {copiedPath && (
-          <span className="inline-flex items-center gap-1 text-[var(--dial-screen-accent)]">
-            <CheckIcon size={11} /> {copiedPath}
-          </span>
-        )}
+        {copyNotice &&
+          (copyNotice.kind === "copied" ? (
+            <span className="inline-flex items-center gap-1 text-[var(--dial-screen-accent)]">
+              <CheckIcon size={11} /> {copyNotice.text}
+            </span>
+          ) : (
+            <span role="alert" className="text-[var(--dial-warning)]">
+              {copyNotice.text}
+            </span>
+          ))}
       </div>
       <div className="dial-scrollbar max-h-64 overflow-auto p-2.5">
         <JsonNode
@@ -132,7 +168,7 @@ export function JsonInspector({
           depth={0}
           defaultExpandDepth={defaultExpandDepth}
           path="$"
-          onCopyPath={handleCopyPath}
+          onCopyPath={(p) => void handleCopyPath(p)}
         />
       </div>
     </div>

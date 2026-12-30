@@ -27,7 +27,17 @@ export function SecretField({
 }: SecretFieldProps) {
   const { playSound } = useDial();
   const [revealed, setRevealed] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+  const reqIdRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const masked =
     value.length > 8
@@ -36,13 +46,27 @@ export function SecretField({
 
   const copy = async () => {
     playSound("click");
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // ignore in headless env
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current !== null && typeof window !== "undefined") {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(value);
+      if (reqId !== reqIdRef.current) return;
+      setCopyStatus("copied");
+      if (typeof window !== "undefined") {
+        timerRef.current = window.setTimeout(() => {
+          if (reqId === reqIdRef.current) setCopyStatus("idle");
+        }, 1500);
+      }
+    } catch {
+      if (reqId !== reqIdRef.current) return;
+      setCopyStatus("error");
+    }
   };
 
   return (
@@ -71,11 +95,17 @@ export function SecretField({
           </button>
           <button
             type="button"
-            aria-label="Copy secret"
+            aria-label={
+              copyStatus === "copied"
+                ? "Secret copied"
+                : copyStatus === "error"
+                  ? "Retry copy secret"
+                  : "Copy secret"
+            }
             onClick={() => void copy()}
             className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-[var(--dial-screen-fg)]/10 text-[var(--dial-screen-fg)] transition hover:bg-[var(--dial-screen-fg)]/20"
           >
-            {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+            {copyStatus === "copied" ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
           </button>
           {onRotate && (
             <button
@@ -92,6 +122,18 @@ export function SecretField({
           )}
         </div>
       </div>
+      {copyStatus === "error" ? (
+        <span
+          role="alert"
+          className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-danger)]"
+        >
+          Clipboard unavailable — reveal to copy manually or retry.
+        </span>
+      ) : (
+        <span className="sr-only" aria-live="polite">
+          {copyStatus === "copied" ? "Credential copied to clipboard." : ""}
+        </span>
+      )}
     </div>
   );
 }

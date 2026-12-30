@@ -51,18 +51,9 @@
   --dial-knob-pointer: #f8fafc;
   --dial-track-bg: #aeb7c4;
 
-  /* Horizontal Brushed Raw Aluminum Grain */
-  --dial-chassis-pattern:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.18) 0px,
-      rgba(255, 255, 255, 0.18) 1px,
-      rgba(20, 24, 32, 0.045) 1px,
-      rgba(20, 24, 32, 0.045) 2px,
-      transparent 2px,
-      transparent 4px
-    );
-  --dial-chassis-pattern-size: 100% 4px;
+  /* Calm raw steel desk backdrop (brushed aluminum lives on faceplates/panels) */
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
   --dial-chassis-pattern-position: 0 0;
 
   /* Panel: Horizontal Brushed Steel; 4 corner mounting screws live on .dial-card with safe padding so inner LEDs/labels never collide */
@@ -121,17 +112,15 @@
   --dial-btn-letter-spacing: 0.07em;
   --dial-btn-bg-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0.08) 100%);
   --dial-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 2px 0 #667080,
-    0 4px 6px rgba(20, 24, 32, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(20, 24, 32, 0.14);
   --dial-btn-primary-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 2px 0 #821b14,
-    0 0 12px rgba(176, 32, 22, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 3px rgba(176, 32, 22, 0.22);
   --dial-btn-hardware-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 3px 0 #586272,
-    0 5px 8px rgba(20, 24, 32, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1.5px 0 #586272,
+    0 2px 4px rgba(20, 24, 32, 0.14);
 
   /* Silkscreen Legend Plates */
   --dial-badge-radius: 2px;
@@ -189,18 +178,9 @@
   --dial-knob-pointer: #f59e0b;
   --dial-track-bg: #0e1015;
 
-  /* Horizontal Brushed Black Anodized Aluminum */
-  --dial-chassis-pattern:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.032) 0px,
-      rgba(255, 255, 255, 0.032) 1px,
-      rgba(0, 0, 0, 0.14) 1px,
-      rgba(0, 0, 0, 0.14) 2px,
-      transparent 2px,
-      transparent 4px
-    );
-  --dial-chassis-pattern-size: 100% 4px;
+  /* Calm dark anodized studio desk backdrop */
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
 
   /* Panel: Horizontal Brushed Anodized Metal; 4 Steel Screws live on .dial-card */
   --dial-panel-border-color: #464e62;
@@ -234,17 +214,15 @@
     0 5px 14px rgba(0, 0, 0, 0.55);
 
   --dial-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 2px 0 #090b0f,
-    0 4px 10px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.35);
   --dial-btn-primary-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 2px 0 #945c02,
-    0 0 16px rgba(245, 158, 11, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 6px rgba(245, 158, 11, 0.26);
   --dial-btn-hardware-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 3px 0 #07090c,
-    0 6px 12px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1.5px 0 #07090c,
+    0 2px 5px rgba(0, 0, 0, 0.4);
 
   --dial-screen-border: #4e586e;
   --dial-screen-text-shadow: 0 0 10px rgba(245, 158, 11, 0.32);

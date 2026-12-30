@@ -45,6 +45,8 @@ export function CommandMenu({
   const [internalOpen, setInternalOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [activeIndex, setActiveIndex] = React.useState(0);
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
 
   const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
   const setOpen = React.useCallback(
@@ -54,10 +56,24 @@ export function CommandMenu({
       if (!next) {
         setQuery("");
         setActiveIndex(0);
+        window.setTimeout(() => triggerRef.current?.focus(), 0);
       }
     },
     [controlledOpen, onOpenChange],
   );
+
+  React.useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, [open, setOpen]);
 
   React.useEffect(() => {
     if (!enableHotkey) return;
@@ -90,6 +106,7 @@ export function CommandMenu({
   return (
     <div className={cn("inline-flex", className)}>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => {
           playSound("click");
@@ -139,6 +156,7 @@ export function CommandMenu({
             <div className="flex items-center gap-2.5 border-b border-[var(--dial-border)] px-3.5 py-2.5">
               <SearchIcon size={16} className="text-[var(--dial-accent)]" />
               <input
+                ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => {

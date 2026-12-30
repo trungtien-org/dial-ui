@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Badge, Input, useDialToast } from "dial-ui";
 import { DIAL_ICONS, DIAL_ICON_NAMES, SearchIcon } from "dial-ui/icons";
+import { copyTextToClipboard } from "../lib/clipboard";
 import type { Lang } from "../i18n";
 
 export function IconsPage({ lang }: { lang: Lang }) {
@@ -24,8 +25,8 @@ export function IconsPage({ lang }: { lang: Lang }) {
         </div>
         <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
           {lang === "vi"
-            ? "71 biểu tượng phần cứng vector mượt — không pixel."
-            : "71 smooth geometric hardware vector icons."}
+            ? `${DIAL_ICON_NAMES.length} biểu tượng phần cứng vector mượt — không pixel.`
+            : `${DIAL_ICON_NAMES.length} smooth geometric hardware vector icons.`}
         </h1>
         <p className="max-w-2xl text-sm text-[var(--dial-muted)] leading-relaxed">
           {lang === "vi"
@@ -65,11 +66,23 @@ export function IconsPage({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={() => {
                   const snippet = `<${name} size={18} />`;
-                  void navigator.clipboard?.writeText(snippet).catch(() => {});
-                  notify({
-                    title: lang === "vi" ? "ĐÃ SAO CHÉP ICON JSX" : "COPIED ICON JSX",
-                    description: snippet,
-                    tone: "info",
+                  void copyTextToClipboard(snippet).then((ok) => {
+                    if (ok) {
+                      notify({
+                        title: lang === "vi" ? "ĐÃ SAO CHÉP ICON JSX" : "COPIED ICON JSX",
+                        description: snippet,
+                        tone: "info",
+                      });
+                    } else {
+                      notify({
+                        title: lang === "vi" ? "KHÔNG THỂ SAO CHÉP" : "CLIPBOARD UNAVAILABLE",
+                        description:
+                          lang === "vi"
+                            ? `Trình duyệt chặn clipboard. Mã JSX: ${snippet}`
+                            : `Clipboard blocked. Copy manually: ${snippet}`,
+                        tone: "warning",
+                      });
+                    }
                   });
                 }}
                 className="dial-panel dial-tactile dial-focus-ring flex cursor-pointer flex-col items-center gap-2 p-3.5 text-center hover:border-[var(--dial-accent)]"

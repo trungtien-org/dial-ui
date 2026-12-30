@@ -44,25 +44,25 @@
   --dial-info: #2a669c;
 
   /* Hardware Lighting, Depth & Geometry */
-  --dial-radius-sm: 4px;
+  --dial-radius-sm: 5px;
   --dial-radius: 10px;
   --dial-radius-lg: 14px;
   --dial-inner-radius: max(2px, calc(var(--dial-panel-radius, var(--dial-radius)) - 4px));
   --dial-recessed-inner-radius: max(2px, calc(var(--dial-recessed-radius, var(--dial-radius-sm)) - 4px));
-  --dial-bevel-light: rgba(255, 255, 255, 0.78);
-  --dial-bevel-dark: rgba(20, 18, 15, 0.12);
-  --dial-shadow: 0 2px 6px rgba(18, 16, 12, 0.08), 0 1px 0 rgba(18, 16, 12, 0.05);
-  --dial-shadow-lg: 0 14px 34px rgba(18, 16, 12, 0.16), 0 2px 6px rgba(18, 16, 12, 0.08);
-  --dial-shadow-inset: inset 0 2px 5px rgba(15, 13, 10, 0.14), inset 0 1px 1px rgba(15, 13, 10, 0.1);
+  --dial-bevel-light: rgba(255, 255, 255, 0.72);
+  --dial-bevel-dark: rgba(20, 18, 15, 0.08);
+  --dial-shadow: 0 1px 2px rgba(18, 16, 12, 0.06);
+  --dial-shadow-lg: 0 10px 28px rgba(18, 16, 12, 0.11), 0 1px 3px rgba(18, 16, 12, 0.05);
+  --dial-shadow-inset: inset 0 1px 3px rgba(15, 13, 10, 0.12);
   --dial-glow: 0 0 0 rgba(0, 0, 0, 0);
   --dial-knob-body: radial-gradient(circle at 35% 30%, #f8f6f2 0%, #dcd7cd 65%, #bfb9ad 100%);
   --dial-knob-ring: #9d9688;
   --dial-knob-pointer: #e84e1b;
   --dial-track-bg: #cfc9bc;
 
-  /* Chassis Texture */
-  --dial-chassis-pattern: radial-gradient(circle, rgba(25, 24, 23, 0.07) 1px, transparent 2px);
-  --dial-chassis-pattern-size: 16px 16px;
+  /* Calm Studio Desk Surface (texture lives on instrument enclosures, not covering the whole page) */
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
   --dial-chassis-pattern-position: 0 0;
 
   /* Structural Surface Variables (overridden per era) */
@@ -104,19 +104,19 @@
     0 1px 0 var(--dial-bevel-light);
   --dial-screen-text-shadow: none;
 
-  /* Button Physical Keycap Chrome */
+  /* Button Physical Keycap Chrome (crisp machined contact shadow, zero heavy slabs) */
   --dial-btn-radius: var(--dial-radius-sm);
   --dial-btn-clip: none;
   --dial-btn-border-width: 1px;
   --dial-btn-text-transform: none;
   --dial-btn-letter-spacing: 0em;
   --dial-btn-bg-image: none;
-  --dial-btn-shadow: inset 0 1px 0 var(--dial-bevel-light), var(--dial-shadow);
-  --dial-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--dial-shadow);
+  --dial-btn-shadow: inset 0 1px 0 var(--dial-bevel-light), 0 1px 1px rgba(18, 16, 12, 0.07);
+  --dial-btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(18, 16, 12, 0.12);
   --dial-btn-hardware-shadow:
     inset 0 1px 0 var(--dial-bevel-light),
-    0 3px 0 var(--dial-border-strong),
-    var(--dial-shadow);
+    0 1.5px 0 var(--dial-border-strong),
+    0 2px 4px rgba(18, 16, 12, 0.06);
 
   /* Badge / Legend Plate Chrome */
   --dial-badge-radius: var(--dial-radius-sm);

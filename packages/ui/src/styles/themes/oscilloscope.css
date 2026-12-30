@@ -53,14 +53,10 @@
   --dial-knob-pointer: #39ff88;
   --dial-track-bg: #b4cfbf;
 
-  /* Lab Calibration Graticule Field with Fine Center Sub-Ticks */
-  --dial-chassis-pattern:
-    linear-gradient(to right, rgba(9, 138, 82, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 138, 82, 0.14) 1px, transparent 1px),
-    linear-gradient(to right, rgba(9, 138, 82, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 138, 82, 0.05) 1px, transparent 1px);
-  --dial-chassis-pattern-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
-  --dial-chassis-pattern-position: 0 0, 0 0, 0 0, 0 0;
+  /* Calm lab bench backdrop (calibrated graticule lives inside CRT screens & panels) */
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
+  --dial-chassis-pattern-position: 0 0;
 
   /* Panel: Curved CRT Glass Bezel + Embedded Lab Graticule */
   --dial-panel-radius: 16px;
@@ -157,13 +153,9 @@
   --dial-knob-pointer: #39ff88;
   --dial-track-bg: #04100a;
 
-  /* Luminous P31 10x8 Graticule Coordinate Field */
-  --dial-chassis-pattern:
-    linear-gradient(to right, rgba(57, 255, 136, 0.13) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(57, 255, 136, 0.13) 1px, transparent 1px),
-    linear-gradient(to right, rgba(57, 255, 136, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(57, 255, 136, 0.045) 1px, transparent 1px);
-  --dial-chassis-pattern-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+  /* Calm dark CRT lab backdrop */
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
 
   /* Panel: Curved CRT Phosphor Bezel + Luminous Vector Bloom + Graticule */
   --dial-panel-border-color: #216645;

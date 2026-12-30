@@ -21,12 +21,38 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
   const { playSound } = useDial();
   const [mode, setMode] = React.useState<"password" | "pin">("password");
   const [email, setEmail] = React.useState("operator@dial-ui.dev");
-  const [password, setPassword] = React.useState("••••••••••••");
-  const [pin, setPin] = React.useState("4829");
+  const [password, setPassword] = React.useState("dial-demo-key");
+  const [pin, setPin] = React.useState("482910");
   const [unlocked, setUnlocked] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (unlocked) {
+      playSound("toggle-off");
+      setUnlocked(false);
+      setError(null);
+      return;
+    }
+    if (mode === "password") {
+      const trimmedEmail = email.trim();
+      if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+        playSound("click");
+        setError("Enter a valid demo operator email (e.g. operator@dial-ui.dev).");
+        return;
+      }
+      if (password.trim().length < 4) {
+        playSound("click");
+        setError("Passkey must be at least 4 characters.");
+        return;
+      }
+    } else if (pin.replace(/\D/g, "").length < 6) {
+      playSound("click");
+      setError("Enter all 6 numeric PIN digits to unlock.");
+      return;
+    }
+
+    setError(null);
     playSound("toggle-on");
     setUnlocked(true);
     onAuthenticated?.(mode);
@@ -51,7 +77,7 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
               Operator Console
             </div>
             <div className="dial-etched text-[11px]">
-              {unlocked ? "CLEARANCE GRANTED" : "LEVEL-2 AUTH REQUIRED"}
+              {unlocked ? "LOCAL DEMO UNLOCKED" : "LOCAL DEMO AUTH"}
             </div>
           </div>
         </div>
@@ -66,6 +92,7 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
               playSound("click");
               setMode(tab);
               setUnlocked(false);
+              setError(null);
             }}
             className={cn(
               "cursor-pointer rounded-[var(--dial-radius-sm)] py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase",
@@ -79,7 +106,7 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
         ))}
       </div>
 
-      <form onSubmit={submit} className="flex flex-col gap-3">
+      <form noValidate onSubmit={submit} className="flex flex-col gap-3">
         {mode === "password" ? (
           <>
             <div className="flex flex-col gap-1">
@@ -108,11 +135,20 @@ export function AuthCard({ onAuthenticated, className, ...props }: AuthCardProps
           </div>
         )}
 
+        {error && (
+          <div
+            role="alert"
+            className="rounded-[var(--dial-radius-sm)] border border-[var(--dial-danger)]/60 bg-[var(--dial-danger)]/10 px-2.5 py-1.5 text-xs text-[var(--dial-danger)]"
+          >
+            {error}
+          </div>
+        )}
+
         <button
           type="submit"
           className="dial-tactile dial-focus-ring mt-1 h-9 w-full cursor-pointer rounded-[var(--dial-radius-sm)] bg-[var(--dial-accent)] font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-wider text-[var(--dial-accent-fg)] uppercase"
         >
-          {unlocked ? "SESSION UNLOCKED" : "ENGAGE ACCESS"}
+          {unlocked ? "LOCK SESSION" : "ENGAGE ACCESS"}
         </button>
       </form>
     </div>

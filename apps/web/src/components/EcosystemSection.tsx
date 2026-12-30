@@ -7,6 +7,7 @@ import {
   CardTitle,
   CodeBlock,
 } from "dial-ui";
+import { INVENTORY_STATS } from "../catalog/stats";
 import type { CopyDict, Lang } from "../i18n";
 
 const SKILLS_PREVIEW = [
@@ -77,8 +78,8 @@ npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/field-recorder.j
             </div>
             <CardDescription>
               {lang === "vi"
-                ? "Gói @trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.4.0) hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org). CLI đóng gói sẵn toàn bộ 114 mục & 8 skills trong dist/assets/."
-                : "@trungtien-org/dial-ui & @trungtien-org/dial-ui-cli (v2.4.0) currently ship via GitHub / local tarball (not yet published on npmjs.org). CLI bundles all 114 registry items & 8 skills inside dist/assets/."}
+                ? `Gói @trungtien-org/dial-ui & @trungtien-org/dial-ui-cli hiện phân phối qua GitHub/tarball (chưa publish lên npmjs.org). CLI đóng gói sẵn toàn bộ ${INVENTORY_STATS.totalRegistryItems} mục registry & ${INVENTORY_STATS.skillsCount} skills trong dist/assets/.`
+                : `@trungtien-org/dial-ui & @trungtien-org/dial-ui-cli currently ship via GitHub / local tarball (not yet published on npmjs.org). CLI bundles all ${INVENTORY_STATS.totalRegistryItems} registry items & ${INVENTORY_STATS.skillsCount} skills inside dist/assets/.`}
             </CardDescription>
           </CardHeader>
           <CardContent>

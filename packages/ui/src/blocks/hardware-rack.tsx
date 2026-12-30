@@ -64,24 +64,18 @@ export function HardwareRack({
       )}
       {...props}
     >
-      {/* Era-specific top architectural strip */}
+      {/* Era-specific subtle architectural top trim */}
       {theme === "avionics" && (
         <div
           aria-hidden="true"
-          className="dial-hazard-stripe h-1.5 w-full border-b border-black/40"
-        />
-      )}
-      {theme === "rams" && (
-        <div
-          aria-hidden="true"
-          className="dial-grille h-2.5 w-full border-b border-[var(--dial-border)] opacity-60"
+          className="h-[2px] w-full bg-[var(--dial-accent)]/75"
         />
       )}
 
       {/* Top instrument mounting rail */}
       <div
         className={cn(
-          "flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dial-border)] px-4 py-2",
+          "flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 border-b border-[var(--dial-border)] px-3 py-2 sm:px-4",
           theme === "eurorack"
             ? "dial-brushed-metal bg-[var(--dial-recessed)]"
             : theme === "oscilloscope"
@@ -89,7 +83,7 @@ export function HardwareRack({
               : "bg-[var(--dial-recessed)]/85",
         )}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           {theme === "eurorack" ? (
             <SlottedScrew />
           ) : theme === "field" ? (
@@ -121,7 +115,7 @@ export function HardwareRack({
           {title && (
             <span
               className={cn(
-                "font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.1em] uppercase",
+                "whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.08em] uppercase",
                 theme === "oscilloscope" ? "text-[var(--dial-screen-fg)]" : "text-[var(--dial-fg)]",
               )}
             >
@@ -170,38 +164,16 @@ export function HardwareRack({
       {/* Rack body */}
       <div className="p-4">{children}</div>
 
-      {/* Bottom era-specific rail */}
-      {theme === "eurorack" ? (
-        <div className="dial-brushed-metal flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)] px-4 py-1.5">
-          <SlottedScrew />
-          <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.16em] text-[var(--dial-muted)] uppercase">
-            3U EURORACK · ±12V ANALOG BUS · 84HP
-          </span>
-          <SlottedScrew />
-        </div>
-      ) : theme === "avionics" ? (
-        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)] px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.16em] text-[var(--dial-accent)] uppercase">
-          <span>SYS:NOMINAL</span>
-          <span>MIL-STD-1553B</span>
-          <span>NVIS-A</span>
-        </div>
-      ) : theme === "oscilloscope" ? (
-        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-screen-bg)]/80 px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.14em] text-[var(--dial-screen-fg)]/85 uppercase">
-          <span>P31 PHOSPHOR</span>
-          <span>10×8 DIV GRATICULE</span>
-          <span>CAL 1kHz 0.5V</span>
-        </div>
-      ) : theme === "field" ? (
-        <div className="flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)]/50 px-4 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.16em] text-[var(--dial-muted)] uppercase">
-          <span>CNC 6061-T6</span>
-          <span>OLED FLUSH</span>
-          <span>24-BIT / 96kHz</span>
-        </div>
-      ) : (
+      {/* Clean era-specific structural bottom seam (zero fake serial plates) */}
+      {theme === "eurorack" && (
         <div
           aria-hidden="true"
-          className="dial-grille h-2 w-full border-t border-[var(--dial-border)] opacity-55"
-        />
+          className="dial-brushed-metal flex items-center justify-between border-t border-[var(--dial-border)] bg-[var(--dial-recessed)]/75 px-3 py-1.5"
+        >
+          <SlottedScrew />
+          <span className="h-[1px] flex-1 mx-3 bg-[var(--dial-border)]/70" />
+          <SlottedScrew />
+        </div>
       )}
     </section>
   );

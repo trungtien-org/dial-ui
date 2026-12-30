@@ -514,9 +514,7 @@ function generateSitemapXml(items) {
     "/skills",
     "/releases",
   ];
-  const docRoutes = items
-    .filter((i) => i.type === "registry:ui" || i.type === "registry:block")
-    .map((i) => `/docs/${i.name}`);
+  const docRoutes = items.map((i) => `/docs/${i.name}`);
 
   const urls = [...staticRoutes, ...docRoutes]
     .map(

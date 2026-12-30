@@ -115,6 +115,124 @@ function SecretFieldLive() {
   );
 }
 
+function ButtonLive() {
+  const [busState, setBusState] = React.useState<"STANDBY" | "ENGAGED" | "CALIBRATING" | "E-STOP">("STANDBY");
+  const [pressCount, setPressCount] = React.useState(0);
+  const trigger = (next: typeof busState) => {
+    setBusState(next);
+    setPressCount((c) => c + 1);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="primary" led={busState === "ENGAGED" ? "active" : "off"} onClick={() => trigger("ENGAGED")}>
+          Primary
+        </Button>
+        <Button variant="secondary" onClick={() => trigger("STANDBY")}>
+          Secondary
+        </Button>
+        <Button variant="hardware" onClick={() => trigger("CALIBRATING")}>
+          Hardware
+        </Button>
+        <Button
+          variant="recessed"
+          onClick={() => {
+            setBusState("STANDBY");
+            setPressCount(0);
+          }}
+        >
+          Reset
+        </Button>
+        <Button variant="danger" onClick={() => trigger("E-STOP")}>
+          E-Stop
+        </Button>
+      </div>
+      <div
+        role="status"
+        className="dial-recessed flex items-center justify-between px-3 py-1.5 font-mono text-xs"
+      >
+        <span className="text-[var(--dial-muted)]">BUS STATE</span>
+        <span className="font-bold text-[var(--dial-fg)]">
+          {busState} · {pressCount} ACTUATIONS
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function AnnouncementBarLive({ lang }: { lang: "en" | "vi" }) {
+  const [dismissed, setDismissed] = React.useState(false);
+  const [inspected, setInspected] = React.useState(false);
+  const [key, setKey] = React.useState(0);
+  return (
+    <div className="flex flex-col gap-2.5">
+      {dismissed ? (
+        <div className="flex items-center justify-between rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] px-3 py-2 text-xs text-[var(--dial-muted)]">
+          <span>{lang === "vi" ? "Đã đóng thanh thông báo." : "Announcement dismissed."}</span>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => {
+              setDismissed(false);
+              setKey((k) => k + 1);
+            }}
+          >
+            {lang === "vi" ? "Hiện lại" : "Restore"}
+          </Button>
+        </div>
+      ) : (
+        <AnnouncementBar
+          key={key}
+          badge="DIAL v2.4"
+          message={
+            lang === "vi"
+              ? "118 mục registry phần cứng & synth hoạt động trực tiếp."
+              : "118 hardware & synth registry items live across 5 eras."
+          }
+          countdownSeconds={640}
+          ctaLabel={lang === "vi" ? "KIỂM TRA" : "INSPECT"}
+          onCtaClick={() => setInspected((v) => !v)}
+          onDismiss={() => setDismissed(true)}
+        />
+      )}
+      {inspected && !dismissed && (
+        <div role="status" className="dial-screen px-3 py-2 text-xs">
+          DIAGNOSTIC OK · 5 ERAS × 2 MODES · ALL RAILS NOMINAL
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProgressLive() {
+  const [dsp, setDsp] = React.useState(78);
+  const [buf, setBuf] = React.useState(54);
+  return (
+    <div className="flex flex-col gap-3">
+      <Progress value={dsp} label="DSP LOAD" showValue segmented />
+      <Progress value={buf} label="BUFFER SYNC" showValue />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="hardware" onClick={() => setDsp((v) => Math.min(100, v + 10))}>
+          +10% DSP
+        </Button>
+        <Button size="sm" variant="hardware" onClick={() => setBuf((v) => Math.max(0, v - 12))}>
+          -12% BUF
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => {
+            setDsp(78);
+            setBuf(54);
+          }}
+        >
+          Reset
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function SearchFormFieldLive() {
   const [q, setQ] = React.useState("48kHz");
   const [step, setStep] = React.useState(64);
@@ -181,15 +299,7 @@ export const BASE_FORM_DEMOS: ShowcaseEntry[] = [
     descEn: "Tactile push-button with physical press travel, optional status LED dot, and procedural click audio.",
     descVi: "Nút nhấn công nghiệp có độ lún vật lý, đèn LED trạng thái và âm tách Web Audio.",
     jsx: `<Button variant="primary" led="active">Engage</Button>\n<Button variant="hardware">Calibrate</Button>\n<Button variant="danger">E-Stop</Button>`,
-    render: () => (
-      <div className="flex flex-wrap gap-2">
-        <Button variant="primary" led="active">Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="hardware">Hardware</Button>
-        <Button variant="recessed">Recessed</Button>
-        <Button variant="danger">E-Stop</Button>
-      </div>
-    ),
+    render: () => <ButtonLive />,
   },
   {
     slug: "action-button",
@@ -502,19 +612,8 @@ export const BASE_FORM_DEMOS: ShowcaseEntry[] = [
     category: "base-form",
     descEn: "System annunciator status strip with tone LED, live countdown badge, CTA, and dismiss.",
     descVi: "Dải thông báo trạng thái hệ thống có đếm ngược, nút hành động và nút đóng.",
-    jsx: `<AnnouncementBar badge="v2.0" message="101 hardware components live." countdownSeconds={640} ctaLabel="INSPECT" />`,
-    render: (lang) => (
-      <AnnouncementBar
-        badge="DIAL v2.0"
-        message={
-          lang === "vi"
-            ? "101 thành phần phần cứng & synth hoạt động trực tiếp."
-            : "101 hardware & synth components live across 5 eras."
-        }
-        countdownSeconds={640}
-        ctaLabel={lang === "vi" ? "XEM NGAY" : "INSPECT"}
-      />
-    ),
+    jsx: `<AnnouncementBar badge="v2.4" message="118 hardware registry items live." countdownSeconds={640} ctaLabel="INSPECT" onCtaClick={inspect} />`,
+    render: (lang) => <AnnouncementBarLive lang={lang} />,
   },
   {
     slug: "alert",
@@ -540,12 +639,7 @@ export const BASE_FORM_DEMOS: ShowcaseEntry[] = [
     descEn: "Calibrated linear or segmented LED bar gauge built on @base-ui/react.",
     descVi: "Thanh tiến trình tuyến tính hoặc chia vạch LED trên nền @base-ui/react.",
     jsx: `<Progress value={78} label="DSP LOAD" showValue segmented />`,
-    render: () => (
-      <div className="flex flex-col gap-3">
-        <Progress value={78} label="DSP LOAD" showValue segmented />
-        <Progress value={54} label="BUFFER SYNC" showValue />
-      </div>
-    ),
+    render: () => <ProgressLive />,
   },
   {
     slug: "spinner",

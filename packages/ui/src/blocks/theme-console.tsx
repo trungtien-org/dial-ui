@@ -38,7 +38,7 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
   return (
     <div
       className={cn(
-        "inline-flex max-w-full flex-nowrap items-center justify-between gap-1 rounded-[var(--dial-radius)] border border-[var(--dial-border)] bg-[var(--dial-surface-elevated)]/70 p-0.5 sm:gap-1.5 sm:p-1",
+        "inline-flex max-w-full flex-nowrap items-center justify-between gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] bg-[var(--dial-recessed)]/55 p-0.5 sm:gap-1.5 sm:p-1",
         className,
       )}
       {...props}
@@ -47,7 +47,7 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
         role="group"
         aria-label="Hardware theme selector"
         className={cn(
-          "dial-recessed flex min-w-0 max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto p-0.5",
+          "flex min-w-0 max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto",
           compact && "flex-1 sm:flex-initial",
         )}
       >
@@ -65,13 +65,12 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
               aria-pressed={active}
               aria-label={fullName}
               className={cn(
-                "dial-btn dial-focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-[var(--dial-recessed-inner-radius)] font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase tracking-[0.02em] transition-colors sm:tracking-[0.04em]",
-                compact ? "h-7 flex-1 px-1.5 sm:flex-initial sm:px-2" : "px-2.5 py-1.5",
+                "dial-focus-ring inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-recessed-inner-radius)] font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.02em] transition-colors",
+                compact ? "h-7 flex-1 px-2 sm:flex-initial sm:px-2.5" : "px-2.5 py-1.5",
                 active
-                  ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
-                  : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
+                  ? "bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] ring-1 ring-[var(--dial-border-strong)]"
+                  : "bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
               )}
-              data-variant={active ? "primary" : "ghost"}
             >
               <span
                 aria-hidden="true"
@@ -80,8 +79,8 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
                   compact && "hidden sm:inline-block",
                 )}
                 style={{
-                  backgroundColor: active ? "currentColor" : ERA_SWATCH[id],
-                  boxShadow: active ? "0 0 6px currentColor" : "none",
+                  backgroundColor: ERA_SWATCH[id],
+                  opacity: active ? 1 : 0.65,
                 }}
               />
               {compact ? (
@@ -97,7 +96,7 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
         })}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-1 border-l border-[var(--dial-border)] pl-1">
         <button
           type="button"
           onClick={() => {
@@ -105,10 +104,9 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
             toggleMode();
           }}
           aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
-          data-variant="secondary"
           className={cn(
-            "dial-btn dial-tactile dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase text-[var(--dial-fg)]",
-            compact ? "h-7 w-7 justify-center p-0 sm:h-8 sm:w-auto sm:px-2" : "h-8 px-2",
+            "dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--dial-recessed-inner-radius)] border border-transparent bg-transparent font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase text-[var(--dial-fg)] transition-colors hover:bg-[var(--dial-surface-elevated)]",
+            compact ? "h-7 w-7 justify-center p-0 sm:h-7 sm:w-7" : "h-8 px-2",
           )}
         >
           {mode === "light" ? <SunIcon size={14} /> : <MoonIcon size={14} />}
@@ -123,14 +121,14 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
             if (next) playSound("click");
           }}
           aria-pressed={sound}
-          aria-label={sound ? "Mute tactile audio" : "Enable tactile audio"}
-          data-variant={sound ? "secondary" : "recessed"}
+          aria-label={sound ? "Mute UI click SFX" : "Enable UI click SFX"}
+          title={sound ? "UI click SFX: ON (separate from synth audio)" : "UI click SFX: OFF (separate from synth audio)"}
           className={cn(
-            "dial-btn dial-tactile dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 border font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
-            compact ? "h-7 w-7 justify-center p-0 sm:h-8 sm:w-auto sm:px-2" : "h-8 px-2",
+            "dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--dial-recessed-inner-radius)] border font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition-colors",
+            compact ? "h-7 w-7 justify-center p-0 sm:h-7 sm:w-7" : "h-8 px-2",
             sound
-              ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)] text-[var(--dial-accent)]"
-              : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)]",
+              ? "border-[var(--dial-accent)]/60 bg-[var(--dial-surface-elevated)] text-[var(--dial-accent)]"
+              : "border-transparent bg-transparent text-[var(--dial-muted)] hover:bg-[var(--dial-surface-elevated)] hover:text-[var(--dial-fg)]",
           )}
         >
           {sound ? <VolumeIcon size={14} /> : <MuteIcon size={14} />}

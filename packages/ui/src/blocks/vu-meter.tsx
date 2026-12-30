@@ -103,17 +103,30 @@ export function VuMeter({
   }, [mode, reducedMotion, value]);
 
   const formattedReadout =
-    unit === "dB" ? (value * 0.23 - 20).toFixed(1) : `${Math.round(value)}`;
+    unit === "dB"
+      ? value <= 0
+        ? "-∞"
+        : (value * 0.23 - 20).toFixed(1)
+      : `${Math.round(value)}`;
 
   if (mode === "led") {
     const segments = 16;
+    const clampedMain = clamp(value, 0, 100);
     const channels = rightValue !== undefined ? [
-      { id: "L", val: clamp(value, 0, 100), peak: peakL },
+      { id: "L", val: clampedMain, peak: peakL },
       { id: "R", val: clamp(rightValue, 0, 100), peak: peakR },
-    ] : [{ id: "M", val: clamp(value, 0, 100), peak: peakL }];
+    ] : [{ id: "M", val: clampedMain, peak: peakL }];
 
     return (
-      <div className={cn("dial-panel flex flex-col gap-2 p-3", className)}>
+      <div
+        role="meter"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(clampedMain)}
+        aria-valuetext={`${formattedReadout} ${unit}`}
+        className={cn("dial-panel flex flex-col gap-2 p-3", className)}
+      >
         <div className="flex items-center justify-between gap-2">
           <span className="dial-etched">{label}</span>
           <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)] dial-tabular">
