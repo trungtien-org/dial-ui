@@ -25,7 +25,8 @@ export function ExportPanel({
 }: ExportPanelProps) {
   const { theme, mode, playSound } = useDial();
   const [format, setFormat] = React.useState<ExportFormat>("json");
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const [exportNotice, setExportNotice] = React.useState<string | null>(null);
 
   const snippet = React.useMemo(() => {
     if (format === "css") {
@@ -37,25 +38,36 @@ export function ExportPanel({
     return JSON.stringify({ theme, mode, density: "comfortable", sound: true }, null, 2);
   }, [format, theme, mode]);
 
-  const copy = () => {
+  const copy = async () => {
     playSound("click");
-    void navigator.clipboard?.writeText(snippet).catch(() => {});
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(snippet);
+      setCopyStatus("copied");
+      setExportNotice(`Copied ${snippet.length} chars (${format.toUpperCase()})`);
+    } catch {
+      setCopyStatus("error");
+      setExportNotice("Clipboard write unavailable in this context");
+    }
+    window.setTimeout(() => setCopyStatus("idle"), 1600);
   };
 
   const download = () => {
     playSound("toggle-on");
     try {
+      const filename = `dial-ui-${theme}.${format}`;
       const blob = new Blob([snippet], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `dial-ui-${theme}.${format}`;
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
+      setExportNotice(`Exported ${filename} (${blob.size} B)`);
     } catch {
-      // ignore in non-browser envs
+      setExportNotice("File export unavailable in this environment");
     }
   };
 
@@ -89,22 +101,30 @@ export function ExportPanel({
         <code>{snippet}</code>
       </pre>
 
-      <div className="flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={copy}
-          className="dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)]"
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span
+          role="status"
+          className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]"
         >
-          {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-          {copied ? "COPIED" : "COPY"}
-        </button>
-        <button
-          type="button"
-          onClick={download}
-          className="dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] bg-[var(--dial-accent)] px-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent-fg)]"
-        >
-          <DownloadIcon size={13} /> EXPORT
-        </button>
+          {exportNotice ?? `${format.toUpperCase()} · ${snippet.length} B`}
+        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void copy()}
+            className="dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)]"
+          >
+            {copyStatus === "copied" ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+            {copyStatus === "copied" ? "COPIED" : copyStatus === "error" ? "COPY FAILED" : "COPY"}
+          </button>
+          <button
+            type="button"
+            onClick={download}
+            className="dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] bg-[var(--dial-accent)] px-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent-fg)]"
+          >
+            <DownloadIcon size={13} /> EXPORT
+          </button>
+        </div>
       </div>
     </div>
   );

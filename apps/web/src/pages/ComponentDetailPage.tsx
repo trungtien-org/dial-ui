@@ -43,6 +43,41 @@ interface RegistryMetaRecord {
 const META_MAP = registryMeta as Record<string, RegistryMetaRecord>;
 const REGISTRY_BASE = "https://trungtien-org.github.io/dial-ui/r";
 
+const GESTURE_HINTS: Record<string, { en: string; vi: string }> = {
+  "rotary-knob": {
+    en: "Drag vertically/diagonally, scroll wheel, or press Arrow / Shift+Arrow; double-click resets.",
+    vi: "Kéo dọc/chéo, cuộn chuột hoặc dùng phím mũi tên / Shift+Mũi tên; nhấp đúp để đặt lại.",
+  },
+  "detent-fader": {
+    en: "Drag vertically, scroll wheel, or use Arrow / Shift+Arrow; snaps magnetically near unity.",
+    vi: "Kéo dọc, cuộn chuột hoặc dùng phím mũi tên / Shift+Mũi tên; tự hít nhẹ tại mốc 0 dB.",
+  },
+  "xy-pad": {
+    en: "Drag puck or use Arrow / Shift+Arrow keys; toggle axis lock (free → X → Y) or Home to center.",
+    vi: "Kéo điểm ngắm hoặc dùng phím mũi tên / Shift+Mũi tên; khóa trục (tự do → X → Y) hoặc bấm Home về tâm.",
+  },
+  "toggle-guard-switch": {
+    en: "Two-step interlock: lift the red guard cover first, then flip the toggle switch.",
+    vi: "Khóa an toàn 2 bước: mở nắp bảo vệ trước rồi mới gạt công tắc.",
+  },
+  "patch-cable-board": {
+    en: "Click or drag from an OUT jack to an IN jack to patch; click a connected cable to unplug.",
+    vi: "Nhấn hoặc kéo từ cổng OUT sang cổng IN để cắm dây; nhấn vào dây đang nối để rút.",
+  },
+  "slide-to-confirm": {
+    en: "Drag slider >=82% to arm, or focus and press Enter / Space.",
+    vi: "Kéo nút trượt >=82% để kích hoạt, hoặc focus rồi nhấn Enter / Space.",
+  },
+  "field-recorder": {
+    en: "Local synth memo tape (no mic capture): press REC, tap C4–B4 pads, then press PLAY or hold platter to brake.",
+    vi: "Băng ghi nốt synth cục bộ (không thu micro): bấm REC, gõ pad C4–B4 rồi bấm PLAY hoặc giữ đĩa để phanh.",
+  },
+  "modulation-matrix": {
+    en: "Click any cell to step bipolar depth (-100%..+100%) or use ArrowUp/Down when focused.",
+    vi: "Nhấn từng ô để đổi độ sâu điều chế (-100%..+100%) hoặc dùng mũi tên Lên/Xuống khi focus.",
+  },
+};
+
 function DialStylesPreview({ lang }: { lang: Lang }) {
   return (
     <div className="grid gap-3 sm:grid-cols-5">
@@ -97,7 +132,14 @@ export function ComponentDetailPage({
   const { notify } = useDialToast();
   const [stageTheme, setStageTheme] = React.useState<DialTheme | null>(null);
   const [stageMode, setStageMode] = React.useState<DialMode | null>(null);
+  const [previewKey, setPreviewKey] = React.useState(0);
   const [copiedShadcn, setCopiedShadcn] = React.useState(false);
+
+  React.useEffect(() => {
+    setStageTheme(null);
+    setStageMode(null);
+    setPreviewKey(0);
+  }, [slug]);
 
   const index = ALL_SHOWCASE_ITEMS.findIndex((item) => item.slug === slug);
   const entry = index >= 0 ? ALL_SHOWCASE_ITEMS[index] : null;
@@ -134,9 +176,17 @@ export function ComponentDetailPage({
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${slug}`;
-  const usageSnippet =
+  const baseSnippet =
     entry?.jsx ??
     `/* In your global stylesheet (e.g. src/index.css): */\n@import "./styles/dial/index.css";`;
+  const usageSnippet =
+    !isStyleFoundation && (stageTheme || stageMode)
+      ? `<DialProvider${stageTheme ? ` theme="${stageTheme}"` : ""}${stageMode ? ` mode="${stageMode}"` : ""} target="self">\n${baseSnippet
+          .split("\n")
+          .map((line) => `  ${line}`)
+          .join("\n")}\n</DialProvider>`
+      : baseSnippet;
+  const gestureHint = GESTURE_HINTS[slug];
 
   const regDeps = (meta?.registryDependencies ?? []).map((url) => {
     const m = url.match(/\/r\/([^/]+)\.json$/);
@@ -283,14 +333,34 @@ export function ComponentDetailPage({
                   </button>
                 ))}
               </div>
+
+              <button
+                type="button"
+                aria-label={lang === "vi" ? "Đặt lại bàn thử" : "Reset live preview"}
+                onClick={() => {
+                  setStageTheme(null);
+                  setStageMode(null);
+                  setPreviewKey((k) => k + 1);
+                }}
+                className="dial-focus-ring cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+              >
+                {lang === "vi" ? "Đặt lại" : "Reset"}
+              </button>
             </div>
           )}
         </div>
+
+        {gestureHint && (
+          <p className="text-xs text-[var(--dial-muted)] leading-relaxed">
+            {lang === "vi" ? gestureHint.vi : gestureHint.en}
+          </p>
+        )}
 
         {isStyleFoundation ? (
           <DialStylesPreview lang={lang} />
         ) : stageTheme || stageMode ? (
           <DialProvider
+            key={`${slug}-${previewKey}`}
             target="self"
             theme={stageTheme ?? undefined}
             mode={activePreviewMode}
@@ -300,7 +370,10 @@ export function ComponentDetailPage({
             {entry!.render(lang)}
           </DialProvider>
         ) : (
-          <div className="rounded-[var(--dial-inner-radius)] bg-[var(--dial-bg)]/65 p-5 sm:p-6">
+          <div
+            key={`${slug}-${previewKey}`}
+            className="rounded-[var(--dial-inner-radius)] bg-[var(--dial-bg)]/65 p-5 sm:p-6"
+          >
             {entry!.render(lang)}
           </div>
         )}

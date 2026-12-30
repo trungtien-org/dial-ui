@@ -13,7 +13,6 @@ import {
   AlertDialogTrigger,
   Breadcrumb,
   BreadcrumbItem,
-  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
@@ -59,6 +58,221 @@ import {
   useDialToast,
 } from "dial-ui";
 import type { ShowcaseEntry } from "./types";
+
+function BreadcrumbLive() {
+  const trail = ["Rack-A", "Synth Bus", "VCO-01"] as const;
+  const [depth, setDepth] = React.useState(2);
+  return (
+    <div className="flex flex-col gap-2.5">
+      <Breadcrumb>
+        <BreadcrumbList>
+          {trail.slice(0, depth + 1).map((label, idx) => (
+            <React.Fragment key={label}>
+              {idx > 0 && <BreadcrumbSeparator />}
+              <BreadcrumbItem>
+                {idx === depth ? (
+                  <BreadcrumbPage>{label}</BreadcrumbPage>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setDepth(idx)}
+                    className="dial-focus-ring cursor-pointer text-xs text-[var(--dial-muted)] hover:text-[var(--dial-accent)]"
+                  >
+                    {label}
+                  </button>
+                )}
+              </BreadcrumbItem>
+            </React.Fragment>
+          ))}
+        </BreadcrumbList>
+      </Breadcrumb>
+      <div className="flex items-center justify-between text-xs text-[var(--dial-muted)]">
+        <span role="status" className="font-mono">
+          VIEWING: {trail[depth]}
+        </span>
+        {depth < trail.length - 1 && (
+          <Button size="sm" variant="secondary" onClick={() => setDepth(trail.length - 1)}>
+            Drill to VCO-01
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CommandMenuLive() {
+  const [lastCmd, setLastCmd] = React.useState("IDLE");
+  return (
+    <div className="flex flex-col gap-2.5">
+      <CommandMenu
+        items={[
+          { id: "cal", label: "Calibrate Oscilloscope", group: "Scope", shortcut: "C", onSelect: () => setLastCmd("Calibrate Oscilloscope") },
+          { id: "era", label: "Switch Era to Eurorack", group: "Theme", shortcut: "E", onSelect: () => setLastCmd("Switch Era to Eurorack") },
+          { id: "patch", label: "Recall Patch Bank A-01", group: "Synth", shortcut: "P", onSelect: () => setLastCmd("Recall Patch Bank A-01") },
+          { id: "mute", label: "Toggle Procedural Audio", group: "Audio", shortcut: "M", onSelect: () => setLastCmd("Toggle Procedural Audio") },
+        ]}
+      />
+      <div role="status" className="dial-recessed px-3 py-1.5 font-mono text-xs text-[var(--dial-fg)]">
+        LAST COMMAND: {lastCmd}
+      </div>
+    </div>
+  );
+}
+
+function ContextAndMenubarLive({ lang }: { lang: "en" | "vi" }) {
+  const [lastAction, setLastAction] = React.useState("READY");
+  return (
+    <div className="flex flex-col gap-2.5">
+      <Menubar
+        menus={[
+          {
+            id: "file",
+            label: "Patch",
+            items: [
+              { id: "new", label: "New Patch", shortcut: "⌘N", onSelect: () => setLastAction("Patch → New Patch") },
+              { id: "save", label: "Store Bank", shortcut: "⌘S", onSelect: () => setLastAction("Patch → Store Bank") },
+              { id: "sep", divider: true },
+              { id: "reset", label: "Erase Slot", danger: true, onSelect: () => setLastAction("Patch → Erase Slot") },
+            ],
+          },
+          {
+            id: "view",
+            label: "Scope",
+            items: [
+              { id: "xy", label: "Lissajous X-Y", onSelect: () => setLastAction("Scope → Lissajous X-Y") },
+              { id: "grid", label: "Toggle Graticule", onSelect: () => setLastAction("Scope → Toggle Graticule") },
+            ],
+          },
+        ]}
+      />
+      <ContextMenu
+        items={[
+          { id: "cal", label: "Calibrate Channel", shortcut: "C", onSelect: () => setLastAction("Context → Calibrate Channel") },
+          { id: "dup", label: "Duplicate Module", shortcut: "⌘D", onSelect: () => setLastAction("Context → Duplicate Module") },
+          { id: "sep", divider: true },
+          { id: "del", label: "Unplug & Remove", danger: true, onSelect: () => setLastAction("Context → Unplug & Remove") },
+        ]}
+      >
+        <div className="dial-recessed border border-dashed border-[var(--dial-border-strong)] p-4 text-center font-mono text-xs text-[var(--dial-muted)]">
+          {lang === "vi" ? "Nhấn chuột phải tại đây để mở ContextMenu" : "Right-click this rack bay for ContextMenu"}
+        </div>
+      </ContextMenu>
+      <div role="status" className="dial-recessed px-3 py-1.5 font-mono text-xs text-[var(--dial-fg)]">
+        ACTION: {lastAction}
+      </div>
+    </div>
+  );
+}
+
+function DropdownMenuLive() {
+  const [lastAction, setLastAction] = React.useState("None");
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button size="sm" variant="hardware" />}>
+          Bus Actions ▾
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem onClick={() => setLastAction("Telemetry snapshot captured")}>
+            Snapshot Telemetry
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLastAction("Calibration JSON staged")}>
+            Export Calibration JSON
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLastAction("Peak hold markers cleared")}>
+            Reset Peak Hold
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <span role="status" className="font-mono text-xs text-[var(--dial-muted)]">
+        STATUS: <strong className="text-[var(--dial-fg)]">{lastAction}</strong>
+      </span>
+    </div>
+  );
+}
+
+function DialogLive() {
+  const [open, setOpen] = React.useState(false);
+  const [commits, setCommits] = React.useState(0);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger render={<Button size="sm" variant="hardware" />}>
+          Open Calibration Dialog
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>1V/Octave Calibration</DialogTitle>
+            <DialogDescription>
+              Verify voltage tracking across channels 1 through 4 before saving to local EEPROM demo state.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setCommits((c) => c + 1);
+                setOpen(false);
+              }}
+            >
+              Commit EEPROM
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <span role="status" className="font-mono text-xs text-[var(--dial-muted)]">
+        EEPROM: <strong className="text-[var(--dial-fg)]">{commits > 0 ? `COMMITTED #${commits}` : "UNSAVED"}</strong>
+      </span>
+    </div>
+  );
+}
+
+function AlertDialogLive() {
+  const [patchCount, setPatchCount] = React.useState(16);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <AlertDialog>
+        <AlertDialogTrigger render={<Button size="sm" variant="danger" disabled={patchCount === 0} />}>
+          Purge Preset Bank
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>Confirm EEPROM Wipe?</AlertDialogTitle>
+          <AlertDialogDescription>
+            All {patchCount} user patch slots will revert to factory defaults (local demo state).
+          </AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogClose render={<Button size="sm" variant="secondary" />}>
+              Cancel
+            </AlertDialogClose>
+            <AlertDialogClose
+              render={
+                <Button
+                  size="sm"
+                  variant="danger"
+                  onClick={() => setPatchCount(0)}
+                />
+              }
+            >
+              Confirm Purge
+            </AlertDialogClose>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <span role="status" className="font-mono text-xs text-[var(--dial-muted)]">
+        SLOTS: <strong className="text-[var(--dial-fg)]">{patchCount} / 16</strong>
+      </span>
+      {patchCount === 0 && (
+        <Button size="sm" variant="secondary" onClick={() => setPatchCount(16)}>
+          Restore 16 Patches
+        </Button>
+      )}
+    </div>
+  );
+}
 
 function PaginationLive() {
   const [page, setPage] = React.useState(3);
@@ -179,27 +393,7 @@ export const OVERLAY_NAV_DEMOS: ShowcaseEntry[] = [
     descEn: "Machined faceplate navigation trail with etched chevron separators.",
     descVi: "Đường dẫn điều hướng khắc mặt máy với mũi tên phân tách.",
     jsx: `<Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="#">Rack</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>VCO-01</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>`,
-    render: () => (
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#rack" onClick={(e) => e.preventDefault()}>
-              Rack-A
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#bus" onClick={(e) => e.preventDefault()}>
-              Synth Bus
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>VCO-01</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-    ),
+    render: () => <BreadcrumbLive />,
   },
   {
     slug: "pagination",
@@ -251,17 +445,8 @@ export const OVERLAY_NAV_DEMOS: ShowcaseEntry[] = [
     category: "overlay-nav",
     descEn: "Global ⌘K hardware command palette with live filtering and keycap shortcuts.",
     descVi: "Hộp lệnh toàn cục ⌘K tìm nhanh thao tác với phím tắt cơ học.",
-    jsx: `<CommandMenu items={[{ id: "cal", label: "Calibrate Oscilloscope", shortcut: "C" }]} />`,
-    render: () => (
-      <CommandMenu
-        items={[
-          { id: "cal", label: "Calibrate Oscilloscope", group: "Scope", shortcut: "C" },
-          { id: "era", label: "Switch Era to Eurorack", group: "Theme", shortcut: "E" },
-          { id: "patch", label: "Recall Patch Bank A-01", group: "Synth", shortcut: "P" },
-          { id: "mute", label: "Toggle Procedural Audio", group: "Audio", shortcut: "M" },
-        ]}
-      />
-    ),
+    jsx: `<CommandMenu items={[{ id: "cal", label: "Calibrate Oscilloscope", shortcut: "C", onSelect: runCal }]} />`,
+    render: () => <CommandMenuLive />,
   },
   {
     slug: "context-menu",
@@ -270,45 +455,8 @@ export const OVERLAY_NAV_DEMOS: ShowcaseEntry[] = [
     category: "overlay-nav",
     descEn: "Right-click machined hardware context menu paired with an instrument top Menubar.",
     descVi: "Menu chuột phải phần cứng kết hợp thanh trình đơn Menubar chuẩn thiết bị.",
-    jsx: `<ContextMenu items={[{ id: "copy", label: "Copy Patch", shortcut: "⌘C" }]}>Right-click bay</ContextMenu>`,
-    render: (lang) => (
-      <div className="flex flex-col gap-2.5">
-        <Menubar
-          menus={[
-            {
-              id: "file",
-              label: "Patch",
-              items: [
-                { id: "new", label: "New Patch", shortcut: "⌘N" },
-                { id: "save", label: "Store Bank", shortcut: "⌘S" },
-                { id: "sep", divider: true },
-                { id: "reset", label: "Erase Slot", danger: true },
-              ],
-            },
-            {
-              id: "view",
-              label: "Scope",
-              items: [
-                { id: "xy", label: "Lissajous X-Y" },
-                { id: "grid", label: "Toggle Graticule" },
-              ],
-            },
-          ]}
-        />
-        <ContextMenu
-          items={[
-            { id: "cal", label: "Calibrate Channel", shortcut: "C" },
-            { id: "dup", label: "Duplicate Module", shortcut: "⌘D" },
-            { id: "sep", divider: true },
-            { id: "del", label: "Unplug & Remove", danger: true },
-          ]}
-        >
-          <div className="dial-recessed border border-dashed border-[var(--dial-border-strong)] p-4 text-center font-mono text-xs text-[var(--dial-muted)]">
-            {lang === "vi" ? "Nhấn chuột phải tại đây để mở ContextMenu" : "Right-click this rack bay for ContextMenu"}
-          </div>
-        </ContextMenu>
-      </div>
-    ),
+    jsx: `<ContextMenu items={[{ id: "copy", label: "Copy Patch", shortcut: "⌘C", onSelect: copyPatch }]}>Right-click bay</ContextMenu>`,
+    render: (lang) => <ContextAndMenubarLive lang={lang} />,
   },
   {
     slug: "dropdown-menu",
@@ -317,19 +465,8 @@ export const OVERLAY_NAV_DEMOS: ShowcaseEntry[] = [
     category: "overlay-nav",
     descEn: "Contextual hardware command menu powered by @base-ui/react.",
     descVi: "Menu thả xuống chuẩn bàn phím trên nền @base-ui/react.",
-    jsx: `<DropdownMenu><DropdownMenuTrigger render={<Button size="sm" />}>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Export JSON</DropdownMenuItem></DropdownMenuContent></DropdownMenu>`,
-    render: () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button size="sm" variant="hardware" />}>
-          Bus Actions ▾
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Snapshot Telemetry</DropdownMenuItem>
-          <DropdownMenuItem>Export Calibration JSON</DropdownMenuItem>
-          <DropdownMenuItem>Reset Peak Hold</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
+    jsx: `<DropdownMenu><DropdownMenuTrigger render={<Button size="sm" />}>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem onClick={onExport}>Export JSON</DropdownMenuItem></DropdownMenuContent></DropdownMenu>`,
+    render: () => <DropdownMenuLive />,
   },
   {
     slug: "dialog",
@@ -338,25 +475,8 @@ export const OVERLAY_NAV_DEMOS: ShowcaseEntry[] = [
     category: "overlay-nav",
     descEn: "Hardware inspection modal dialog built on @base-ui/react.",
     descVi: "Hộp thoại kiểm tra phần cứng xây dựng trên @base-ui/react.",
-    jsx: `<Dialog><DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger><DialogContent>...</DialogContent></Dialog>`,
-    render: () => (
-      <Dialog>
-        <DialogTrigger render={<Button size="sm" variant="hardware" />}>
-          Open Calibration Dialog
-        </DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>1V/Octave Calibration</DialogTitle>
-            <DialogDescription>
-              Verify voltage tracking across channels 1 through 4 before saving to EEPROM.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="primary" size="sm">Commit EEPROM</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    ),
+    jsx: `<Dialog open={open} onOpenChange={setOpen}><DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger><DialogContent>...</DialogContent></Dialog>`,
+    render: () => <DialogLive />,
   },
   {
     slug: "alert-dialog",
@@ -366,27 +486,7 @@ export const OVERLAY_NAV_DEMOS: ShowcaseEntry[] = [
     descEn: "Critical hardware interlock confirmation dialog built on @base-ui/react.",
     descVi: "Hộp thoại xác nhận khóa an toàn phần cứng trên nền @base-ui/react.",
     jsx: `<AlertDialog><AlertDialogTrigger render={<Button variant="danger" size="sm" />}>Purge Bank</AlertDialogTrigger><AlertDialogContent>...</AlertDialogContent></AlertDialog>`,
-    render: () => (
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button size="sm" variant="danger" />}>
-          Purge Preset Bank
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogTitle>Confirm EEPROM Wipe?</AlertDialogTitle>
-          <AlertDialogDescription>
-            All 16 user patch slots will revert to factory defaults. This action cannot be undone.
-          </AlertDialogDescription>
-          <AlertDialogFooter>
-            <AlertDialogClose render={<Button size="sm" variant="secondary" />}>
-              Cancel
-            </AlertDialogClose>
-            <AlertDialogClose render={<Button size="sm" variant="danger" />}>
-              Purge Bank
-            </AlertDialogClose>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    ),
+    render: () => <AlertDialogLive />,
   },
   {
     slug: "drawer",

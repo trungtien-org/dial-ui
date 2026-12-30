@@ -163,9 +163,10 @@ export function ComponentsGallery({
   const [iconQuery, setIconQuery] = React.useState("");
   const [viewMode, setViewMode] = React.useState<"audition" | "grid">("audition");
 
-  // Audition Bay local era/mode override & code toggle
+  // Audition Bay local era/mode override, reset key & code toggle
   const [auditionTheme, setAuditionTheme] = React.useState<DialTheme | null>(null);
   const [auditionMode, setAuditionMode] = React.useState<DialMode | null>(null);
+  const [auditionKey, setAuditionKey] = React.useState(0);
   const [showCode, setShowCode] = React.useState(false);
   const [copiedCli, setCopiedCli] = React.useState(false);
 
@@ -290,6 +291,14 @@ export function ComponentsGallery({
   );
 
   const activeStageMode = auditionMode ?? mode;
+  const auditionCodeSnippet = mountedItem
+    ? auditionTheme || auditionMode
+      ? `<DialProvider${auditionTheme ? ` theme="${auditionTheme}"` : ""}${auditionMode ? ` mode="${auditionMode}"` : ""} target="self">\n${mountedItem.jsx
+          .split("\n")
+          .map((line) => `  ${line}`)
+          .join("\n")}\n</DialProvider>`
+      : mountedItem.jsx
+    : "";
 
   return (
     <section className="flex flex-col gap-6">
@@ -719,6 +728,18 @@ export function ComponentsGallery({
                           </button>
                         ))}
                       </div>
+                      <button
+                        type="button"
+                        aria-label={lang === "vi" ? "Đặt lại bàn thử" : "Reset audition preview"}
+                        onClick={() => {
+                          setAuditionTheme(null);
+                          setAuditionMode(null);
+                          setAuditionKey((k) => k + 1);
+                        }}
+                        className="dial-focus-ring cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] bg-[var(--dial-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+                      >
+                        {lang === "vi" ? "Đặt lại" : "Reset"}
+                      </button>
                     </div>
                   </div>
 
@@ -726,6 +747,7 @@ export function ComponentsGallery({
                   <div className="p-4 sm:p-6">
                     {auditionTheme || auditionMode ? (
                       <DialProvider
+                        key={`${mountedItem.slug}-${auditionKey}`}
                         target="self"
                         theme={auditionTheme ?? undefined}
                         mode={activeStageMode}
@@ -735,20 +757,23 @@ export function ComponentsGallery({
                         {mountedItem.render(lang)}
                       </DialProvider>
                     ) : (
-                      <div className="min-h-[260px] rounded-[var(--dial-inner-radius)] bg-[var(--dial-bg)]/75 p-5 sm:p-7">
+                      <div
+                        key={`${mountedItem.slug}-${auditionKey}`}
+                        className="min-h-[260px] rounded-[var(--dial-inner-radius)] bg-[var(--dial-bg)]/75 p-5 sm:p-7"
+                      >
                         {mountedItem.render(lang)}
                       </div>
                     )}
                   </div>
 
-                  {/* Collapsible JSX Code */}
+                  {/* Collapsible JSX Code (live-synced to Audition Finish overrides) */}
                   <div
                     className="dial-fold px-4 sm:px-6"
                     data-open={showCode ? "true" : "false"}
                     aria-hidden={!showCode}
                   >
                     <div className="pb-4">
-                      <CodeBlock filename={`${mountedItem.slug}.tsx`} code={mountedItem.jsx} />
+                      <CodeBlock filename={`${mountedItem.slug}.tsx`} code={auditionCodeSnippet} />
                     </div>
                   </div>
 

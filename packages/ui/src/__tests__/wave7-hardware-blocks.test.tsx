@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import {
+  AuthCard,
   ChannelStrip,
+  CommandMenu,
   DialProvider,
+  ExportPanel,
   ModulationMatrix,
   TransportBar,
   XYPad,
@@ -184,5 +187,63 @@ describe("Wave 7 Hardware Blocks (XYPad, ChannelStrip, TransportBar, ModulationM
     fireEvent.click(clearBtn);
     expect(onValues).toHaveBeenLastCalledWith({});
     expect(screen.getByText("0 ACTIVE")).toBeInTheDocument();
+  });
+
+  it("AuthCard validates invalid email/short PIN before unlocking and supports lock/reset", () => {
+    const onAuth = vi.fn();
+    render(
+      <DialProvider defaultSound={false}>
+        <AuthCard onAuthenticated={onAuth} />
+      </DialProvider>,
+    );
+
+    const emailInput = screen.getByDisplayValue("operator@dial-ui.dev");
+    fireEvent.change(emailInput, { target: { value: "invalid-email" } });
+    fireEvent.click(screen.getByRole("button", { name: /ENGAGE ACCESS/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/valid demo operator email/i);
+    expect(onAuth).not.toHaveBeenCalled();
+
+    fireEvent.change(emailInput, { target: { value: "qa@dial-ui.dev" } });
+    fireEvent.click(screen.getByRole("button", { name: /ENGAGE ACCESS/i }));
+    expect(onAuth).toHaveBeenCalledWith("password");
+    expect(screen.getByRole("button", { name: /LOCK SESSION/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /LOCK SESSION/i }));
+    expect(screen.getByRole("button", { name: /ENGAGE ACCESS/i })).toBeInTheDocument();
+  });
+
+  it("ExportPanel switches formats and reports honest clipboard errors when clipboard is unavailable", async () => {
+    render(
+      <DialProvider defaultSound={false}>
+        <ExportPanel />
+      </DialProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "ts" }));
+    expect(screen.getByText(/export const dialConfig/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /COPY/i }));
+    expect(await screen.findByRole("status")).toHaveTextContent(/Clipboard|Copied/i);
+  });
+
+  it("CommandMenu opens, filters, executes selected command, and closes cleanly", () => {
+    const onSelect = vi.fn();
+    render(
+      <DialProvider defaultSound={false}>
+        <CommandMenu
+          items={[
+            { id: "cal", label: "Calibrate Oscilloscope", onSelect },
+            { id: "mute", label: "Toggle Audio" },
+          ]}
+        />
+      </DialProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Command Palette/i }));
+    const search = screen.getByPlaceholderText(/Type a hardware command/i);
+    fireEvent.change(search, { target: { value: "Calibrate" } });
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

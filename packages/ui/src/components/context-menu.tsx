@@ -120,9 +120,16 @@ export function Menubar({
     const onDoc = (e: MouseEvent) => {
       if (!barRef.current?.contains(e.target as Node)) setOpenId(null);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && openId !== null) setOpenId(null);
+    };
     document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openId]);
 
   return (
     <div

@@ -134,8 +134,8 @@ export function FieldRecorder({
         setElapsedMs(nextElapsed);
 
         if (transport === "recording") {
-          const ambient = Math.round(20 + Math.abs(Math.sin(now / 180)) * (gain * 0.42));
-          setVuLevel((prev) => Math.max(ambient, Math.round(prev * 0.88)));
+          // Decay honestly toward idle floor unless the user taps a synth pad (no fake mic noise)
+          setVuLevel((prev) => Math.max(8, Math.round(prev * 0.86)));
         } else if (transport === "playing") {
           const take = events.length > 0 ? events : DEFAULT_TAKE;
           const totalDur = Math.max(2400, (take[take.length - 1]?.offsetMs ?? 1800) + 600);
@@ -237,7 +237,7 @@ export function FieldRecorder({
             {modelLabel}
           </span>
         </div>
-        <span className="dial-etched whitespace-nowrap">24-BIT · 96kHz</span>
+        <span className="dial-etched whitespace-nowrap">LOCAL SYNTH TAPE</span>
       </div>
 
       {/* Main Deck: Motorized Tape Reel + OLED Status & VU Meter */}
@@ -403,13 +403,13 @@ export function FieldRecorder({
             </div>
           </div>
 
-          {/* Input Gain Control */}
+          {/* Synth Pad Output Gain Control */}
           <div className="flex items-center justify-between gap-3">
             <label
               htmlFor="dial-field-rec-gain"
               className="dial-etched shrink-0"
             >
-              MIC GAIN
+              PAD GAIN
             </label>
             <input
               id="dial-field-rec-gain"

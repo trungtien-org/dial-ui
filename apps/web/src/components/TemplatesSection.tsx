@@ -45,17 +45,77 @@ export function TemplatesSection({
 }) {
   const { notify } = useDialToast();
 
-  // Template 1: Audio Mastering Console
+  // Template 1: Audio Mastering Console (full Mute + Solo bus isolation + local JSON mix snapshot)
   const [chLevels, setChLevels] = React.useState([76, 68, 82, 60]);
   const [chMuted, setChMuted] = React.useState([false, false, false, false]);
+  const [chSolo, setChSolo] = React.useState([false, false, false, false]);
   const [dawPlaying, setDawPlaying] = React.useState(false);
   const [dawBpm, setDawBpm] = React.useState(124);
   const [airEq, setAirEq] = React.useState(58);
   const [glueComp, setGlueComp] = React.useState(44);
   const [limiterOn, setLimiterOn] = React.useState(true);
+  const [exportStatus, setExportStatus] = React.useState<string | null>(null);
 
-  const activeSum = chLevels.reduce((acc, v, i) => acc + (chMuted[i] ? 0 : v), 0);
-  const masterLevel = Math.min(96, Math.round(activeSum / 4 + (limiterOn ? 4 : 12)));
+  const anySolo = chSolo.some(Boolean);
+  const effectiveChannelLevels = chLevels.map((lvl, idx) => {
+    if (chMuted[idx]) return 0;
+    if (anySolo && !chSolo[idx]) return 0;
+    return lvl;
+  });
+  const activeChannelCount = effectiveChannelLevels.filter((v) => v > 0).length;
+  const activeSum = effectiveChannelLevels.reduce((acc, v) => acc + v, 0);
+  const masterLevel =
+    activeChannelCount === 0
+      ? 0
+      : Math.min(96, Math.round(activeSum / (anySolo ? activeChannelCount : 4) + (limiterOn ? 4 : 12)));
+
+  const resetMix = () => {
+    setChLevels([76, 68, 82, 60]);
+    setChMuted([false, false, false, false]);
+    setChSolo([false, false, false, false]);
+    setAirEq(58);
+    setGlueComp(44);
+    setLimiterOn(true);
+    setExportStatus(null);
+  };
+
+  const exportMixSnapshot = () => {
+    const names = ["DRUMS", "BASS", "SYNTH", "VOX"];
+    const payload = {
+      demo: "local-mix-snapshot",
+      bpm: dawBpm,
+      limiter: limiterOn,
+      airEq,
+      glueComp,
+      masterLevel,
+      soloActive: anySolo,
+      channels: names.map((name, idx) => ({
+        name,
+        level: chLevels[idx],
+        muted: chMuted[idx],
+        solo: chSolo[idx],
+        effectiveOutput: effectiveChannelLevels[idx],
+      })),
+    };
+    const json = JSON.stringify(payload, null, 2);
+    try {
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dial-mix-${dawBpm}bpm.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setExportStatus(`Exported dial-mix-${dawBpm}bpm.json (${blob.size} B)`);
+      notify({
+        title: lang === "vi" ? "ĐÃ XUẤT BẢN MIX JSON (DEMO)" : "EXPORTED MIX SNAPSHOT (JSON)",
+        description: `dial-mix-${dawBpm}bpm.json · ${blob.size} B · Master ${masterLevel}%`,
+        tone: "success",
+      });
+    } catch {
+      setExportStatus("Export unavailable in this environment");
+    }
+  };
 
   // Template 2: AI Agent Fleet Ops
   const [deployArmed, setDeployArmed] = React.useState(false);
@@ -116,6 +176,8 @@ export function TemplatesSection({
                       channelNumber={`0${idx + 1}`}
                       level={chLevels[idx]}
                       muted={chMuted[idx]}
+                      solo={chSolo[idx]}
+                      meterLevel={Math.round(effectiveChannelLevels[idx] * 0.9)}
                       color={
                         idx === 0
                           ? "accent"
@@ -131,32 +193,45 @@ export function TemplatesSection({
                       onMutedChange={(next) =>
                         setChMuted((prev) => prev.map((m, i) => (i === idx ? next : m)))
                       }
+                      onSoloChange={(next) =>
+                        setChSolo((prev) => prev.map((s, i) => (i === idx ? next : s)))
+                      }
                     />
                   ))}
                 </div>
 
                 <div className="flex flex-col gap-4 lg:col-span-5">
-                  <VuMeter value={masterLevel} rightValue={Math.max(10, masterLevel - 4)} mode="led" label="MASTER BUS STEREO" />
+                  <VuMeter
+                    value={masterLevel}
+                    rightValue={masterLevel === 0 ? 0 : Math.max(6, masterLevel - 4)}
+                    mode="led"
+                    label={anySolo ? "MASTER BUS · SOLO ISOLATED" : "MASTER BUS STEREO"}
+                  />
                   <SpectrumAnalyzer energy={masterLevel / 100} tilt={airEq / 100} peakCenter={glueComp / 100} />
-                  <div className="dial-panel flex flex-wrap items-center justify-around gap-4 p-3.5">
-                    <RotaryKnob label="AIR EQ" value={airEq} onValueChange={setAirEq} unit="%" />
-                    <RotaryKnob label="GLUE COMP" value={glueComp} onValueChange={setGlueComp} color="accent-2" unit="%" />
-                    <div className="flex flex-col items-center gap-2">
-                      <Switch checked={limiterOn} onCheckedChange={setLimiterOn} label="True Peak" />
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() =>
-                          notify({
-                            title: lang === "vi" ? "ĐÃ XẾP LỆNH XUẤT MASTER" : "MASTER BOUNCE QUEUED",
-                            description: `Exporting 24-bit WAV @ ${masterLevel}% loudness.`,
-                            tone: "success",
-                          })
-                        }
-                      >
-                        {lang === "vi" ? "Xuất Bản Master" : "Bounce Master"}
-                      </Button>
+                  <div className="dial-panel flex flex-col gap-3 p-3.5">
+                    <div className="flex flex-wrap items-center justify-around gap-4">
+                      <RotaryKnob label="AIR EQ" value={airEq} onValueChange={setAirEq} unit="%" />
+                      <RotaryKnob label="GLUE COMP" value={glueComp} onValueChange={setGlueComp} color="accent-2" unit="%" />
+                      <div className="flex flex-col items-center gap-2">
+                        <Switch checked={limiterOn} onCheckedChange={setLimiterOn} label="True Peak" />
+                        <div className="flex items-center gap-1.5">
+                          <Button variant="primary" size="sm" onClick={exportMixSnapshot}>
+                            {lang === "vi" ? "Xuất Mix JSON" : "Export Mix JSON"}
+                          </Button>
+                          <Button variant="secondary" size="sm" onClick={resetMix}>
+                            {lang === "vi" ? "Đặt lại" : "Reset"}
+                          </Button>
+                        </div>
+                      </div>
                     </div>
+                    {exportStatus && (
+                      <div
+                        role="status"
+                        className="border-t border-[var(--dial-border)] pt-2 font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]"
+                      >
+                        {exportStatus}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
