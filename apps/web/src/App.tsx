@@ -144,9 +144,9 @@ function ShowcaseShell({
     <div className="dial-chassis flex min-h-dvh flex-col overflow-x-clip">
       {/* Sticky Machined Hardware Instrument Console Topbar */}
       <header className="sticky top-0 z-40 border-b border-[var(--dial-border-strong)] bg-[var(--dial-surface)]/95 backdrop-blur-md">
-        {/* Era-Adaptive Top Instrument Telemetry Rail */}
+        {/* Era-Adaptive Top Instrument Telemetry Rail (desktop/tablet) */}
         <div
-          className={`border-b border-[var(--dial-border)] px-3 py-0.5 sm:px-6 sm:py-1 ${
+          className={`hidden border-b border-[var(--dial-border)] px-3 py-0.5 sm:block sm:px-6 sm:py-1 ${
             theme === "eurorack"
               ? "dial-brushed-metal bg-[var(--dial-recessed)]"
               : theme === "oscilloscope"
