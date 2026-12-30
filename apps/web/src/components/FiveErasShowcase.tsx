@@ -115,7 +115,7 @@ export function FiveErasShowcase({
         </div>
 
         <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-wider text-[var(--dial-muted)] uppercase">
-          {lang === "vi" ? "5 CỖ MÁY VẬT LÝ · TƯƠNG TÁC TRỰC TIẾP" : "5 PHYSICAL MACHINES · LIVE FACEPLATES"}
+          {lang === "vi" ? "5 CHẤT LIỆU · NHẤN ĐỂ ÁP DỤNG" : "5 FINISHES · CLICK TO SWITCH"}
         </div>
       </div>
 
@@ -142,7 +142,7 @@ export function FiveErasShowcase({
                 01 · RAMS
               </div>
               <div className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent)]">
-                SK-4 · 1962
+                {lang === "vi" ? "Nhôm lì · 1962" : "Matte · 1962"}
               </div>
             </div>
             <div
@@ -229,7 +229,7 @@ export function FiveErasShowcase({
                 02 · FIELD
               </div>
               <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent-2)]">
-                OP-1 FIELD · CNC
+                {lang === "vi" ? "Nhôm CNC · OLED" : "CNC · OLED"}
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -352,7 +352,7 @@ export function FiveErasShowcase({
                 03 · EURORACK
               </div>
               <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent)]">
-                3U-RACK 84HP · ±12V
+                {lang === "vi" ? "Tủ 3U · Dây nối" : "3U Modular"}
               </div>
             </div>
             <span className="h-2 w-2 rounded-full bg-[var(--dial-accent)] shadow-[0_0_8px_var(--dial-accent)]" />
@@ -472,7 +472,7 @@ export function FiveErasShowcase({
                 04 · AVIONICS
               </div>
               <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent)]">
-                MFD-900 HUD · NVIS
+                {lang === "vi" ? "Buồng lái · HUD" : "Cockpit HUD"}
               </div>
             </div>
             <span className="border border-[var(--dial-warning)]/60 bg-[var(--dial-warning)]/15 px-1.5 py-0.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-warning)]">
@@ -578,7 +578,7 @@ export function FiveErasShowcase({
                 05 · OSCILLOSCOPE
               </div>
               <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent)]">
-                TEK-2465 CRT · P31
+                {lang === "vi" ? "Ống kính CRT · P31" : "CRT Vector · P31"}
               </div>
             </div>
             <span className="h-2.5 w-2.5 rounded-full bg-[var(--dial-accent)] shadow-[0_0_10px_var(--dial-accent)]" />

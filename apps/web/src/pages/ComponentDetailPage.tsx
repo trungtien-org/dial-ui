@@ -306,9 +306,9 @@ export function ComponentDetailPage({
         )}
       </section>
 
-      {/* Calm Editorial Documentation Sections: Install & Usage */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="flex flex-col gap-3 rounded-[var(--dial-radius)] border border-[var(--dial-border)] bg-[var(--dial-surface)] p-5">
+      {/* Calm Editorial Documentation Sections: Install & Usage (clean dividers, no card-around-everything clutter) */}
+      <div className="grid gap-8 border-t border-[var(--dial-border)] pt-7 lg:grid-cols-2">
+        <section className="flex flex-col gap-3">
           <h2 className="font-[family-name:var(--dial-font-display)] text-base font-bold text-[var(--dial-fg)]">
             {lang === "vi" ? "Cài đặt" : "Installation"}
           </h2>
@@ -323,7 +323,7 @@ export function ComponentDetailPage({
           </p>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-[var(--dial-radius)] border border-[var(--dial-border)] bg-[var(--dial-surface)] p-5">
+        <section className="flex flex-col gap-3">
           <h2 className="font-[family-name:var(--dial-font-display)] text-base font-bold text-[var(--dial-fg)]">
             {lang === "vi" ? "Ví dụ sử dụng" : "Usage"}
           </h2>
@@ -332,7 +332,7 @@ export function ComponentDetailPage({
       </div>
 
       {/* Dependencies Graph */}
-      <section className="grid gap-6 rounded-[var(--dial-radius)] border border-[var(--dial-border)] bg-[var(--dial-surface)] p-5 md:grid-cols-2">
+      <section className="grid gap-6 border-t border-[var(--dial-border)] pt-7 md:grid-cols-2">
         <div className="flex flex-col gap-2.5">
           <h2 className="font-[family-name:var(--dial-font-display)] text-sm font-bold text-[var(--dial-fg)]">
             {lang === "vi" ? "Phụ thuộc Registry" : "Registry Dependencies"}
@@ -385,7 +385,7 @@ export function ComponentDetailPage({
       </section>
 
       {/* Extracted TypeScript Props / API Table (calm high-legibility layout) */}
-      <section className="flex flex-col gap-3 rounded-[var(--dial-radius)] border border-[var(--dial-border)] bg-[var(--dial-surface)] p-5">
+      <section className="flex flex-col gap-3 border-t border-[var(--dial-border)] pt-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-[family-name:var(--dial-font-display)] text-base font-bold text-[var(--dial-fg)]">
             {lang === "vi" ? "Bảng Props / API (trích xuất từ TypeScript)" : "Props & API Reference"}
@@ -446,7 +446,7 @@ export function ComponentDetailPage({
       </section>
 
       {/* Keyboard, Focus & Motion Notes */}
-      <section className="flex flex-col gap-2.5 rounded-[var(--dial-radius)] border border-[var(--dial-border)] bg-[var(--dial-surface)] p-5">
+      <section className="flex flex-col gap-2.5 border-t border-[var(--dial-border)] pt-7">
         <h2 className="font-[family-name:var(--dial-font-display)] text-base font-bold text-[var(--dial-fg)]">
           {lang === "vi" ? "Bàn phím, tương phản & giảm chuyển động" : "Keyboard, Contrast & Reduced Motion"}
         </h2>

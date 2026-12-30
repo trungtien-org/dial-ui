@@ -53,27 +53,23 @@
   --dial-knob-pointer: #ff5c28;
   --dial-track-bg: #ccd2da;
 
-  /* Precision CNC laser coordinate micro-ticks */
-  --dial-chassis-pattern:
-    linear-gradient(90deg, rgba(17, 19, 23, 0.04) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(17, 19, 23, 0.04) 1px, transparent 1px);
-  --dial-chassis-pattern-size: 28px 28px;
+  /* Calm anodized bead-blasted desk backdrop */
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
   --dial-chassis-pattern-position: 0 0;
 
-  /* Panel: Clean flat CNC slab; 4 OP-1 encoder dots live on .dial-card so nested widgets never overlap */
+  /* Panel: Clean flat CNC slab */
   --dial-panel-radius: 4px;
   --dial-panel-border-width: 1px;
   --dial-panel-border-color: #c2c8d1;
-  --dial-panel-bg-image: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(205, 212, 222, 0.14) 100%);
+  --dial-panel-bg-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(205, 212, 222, 0.12) 100%);
   --dial-panel-bg-position: 0 0;
   --dial-panel-bg-size: 100% 100%;
   --dial-panel-bg-repeat: no-repeat;
-  --dial-card-bg-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='6' viewBox='0 0 36 6'%3E%3Ccircle cx='3' cy='3' r='2.4' fill='%232e86ff'/%3E%3Ccircle cx='13' cy='3' r='2.4' fill='%23e5a93b'/%3E%3Ccircle cx='23' cy='3' r='2.4' fill='%239ca3af'/%3E%3Ccircle cx='33' cy='3' r='2.4' fill='%23ff5c28'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(205, 212, 222, 0.14) 100%);
-  --dial-card-bg-position: right 14px top 6px, 0 0;
-  --dial-card-bg-size: 36px 6px, 100% 100%;
-  --dial-card-bg-repeat: no-repeat, no-repeat;
+  --dial-card-bg-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(205, 212, 222, 0.12) 100%);
+  --dial-card-bg-position: 0 0;
+  --dial-card-bg-size: 100% 100%;
+  --dial-card-bg-repeat: no-repeat;
   --dial-panel-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 1px 0 rgba(17, 19, 23, 0.09);
@@ -155,16 +151,12 @@
   --dial-knob-pointer: #ff5c28;
   --dial-track-bg: #0b0c0f;
 
-  --dial-chassis-pattern:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  --dial-chassis-pattern-size: 28px 28px;
+  --dial-chassis-pattern: none;
+  --dial-chassis-pattern-size: auto;
 
   --dial-panel-border-color: #2c303b;
-  --dial-panel-bg-image: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.14) 100%);
-  --dial-card-bg-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='6' viewBox='0 0 36 6'%3E%3Ccircle cx='3' cy='3' r='2.4' fill='%233b8eff'/%3E%3Ccircle cx='13' cy='3' r='2.4' fill='%23f2b73b'/%3E%3Ccircle cx='23' cy='3' r='2.4' fill='%239ca3af'/%3E%3Ccircle cx='33' cy='3' r='2.4' fill='%23ff5c28'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.14) 100%);
+  --dial-panel-bg-image: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.12) 100%);
+  --dial-card-bg-image: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.12) 100%);
   --dial-panel-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 2px 10px rgba(0, 0, 0, 0.42);

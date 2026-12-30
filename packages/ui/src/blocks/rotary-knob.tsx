@@ -300,11 +300,11 @@ export function RotaryKnob({
             </>
           )}
 
-          {/* Outer recessed shadow well + machined concentric flange */}
+          {/* Outer recessed shadow well + coaxial machined flange */}
           <circle
             cx="50"
             cy="50"
-            r="32"
+            r="32.5"
             fill="var(--dial-recessed)"
             stroke="var(--dial-border-strong)"
             strokeWidth="1"
@@ -313,14 +313,22 @@ export function RotaryKnob({
             cx="50"
             cy="50"
             r="30"
+            fill="var(--dial-surface)"
+            stroke="var(--dial-border)"
+            strokeWidth="0.9"
+          />
+          <circle
+            cx="50"
+            cy="50"
+            r="28.5"
             fill="none"
             stroke="var(--dial-bevel-light)"
-            strokeWidth="1"
-            opacity="0.32"
+            strokeWidth="0.9"
+            opacity="0.4"
           />
         </svg>
 
-        {/* Stationary machined knob body: cast shadow & directional studio light stay anchored while turning */}
+        {/* Stationary coaxial machined knob body: stepped outer skirt + concentric top cap */}
         <div
           aria-hidden="true"
           data-dragging={dragging ? "true" : undefined}
@@ -328,7 +336,7 @@ export function RotaryKnob({
             "dial-tactile-handle pointer-events-none absolute flex items-center justify-center border border-[var(--dial-knob-ring)]",
             theme === "avionics" ? "rounded-[2px]" : "rounded-full",
             theme === "eurorack" &&
-              "ring-2 ring-[var(--dial-border-strong)]/65 ring-offset-1 ring-offset-[var(--dial-recessed)]",
+              "ring-1 ring-[var(--dial-border-strong)]/80 ring-offset-1 ring-offset-[var(--dial-recessed)]",
             theme === "oscilloscope" && "ring-1 ring-[var(--dial-accent)]/55",
           )}
           style={{
@@ -337,27 +345,33 @@ export function RotaryKnob({
             background: "var(--dial-knob-body)",
             clipPath: capClip,
             boxShadow: dragging
-              ? `2px 5px 12px rgba(0, 0, 0, 0.38), inset 1px 2px 2px rgba(255, 255, 255, 0.42), inset -1px -2px 3px rgba(0, 0, 0, 0.28), 0 0 0 2px ${colorVar}`
-              : "2px 4px 9px rgba(0, 0, 0, 0.34), inset 1px 2px 2px rgba(255, 255, 255, 0.38), inset -1px -2px 3px rgba(0, 0, 0, 0.24)",
+              ? `1px 3px 8px rgba(0, 0, 0, 0.32), inset 1px 1.5px 1.5px rgba(255, 255, 255, 0.42), inset -1px -1.5px 2px rgba(0, 0, 0, 0.24), 0 0 0 2px ${colorVar}`
+              : "1px 3px 7px rgba(0, 0, 0, 0.26), inset 1px 1.5px 1.5px rgba(255, 255, 255, 0.38), inset -1px -1.5px 2px rgba(0, 0, 0, 0.2)",
           }}
         >
           {/* Subtle stationary conic brushed-metal sheen */}
           <span
             className={cn(
-              "pointer-events-none absolute inset-[2px] opacity-35",
+              "pointer-events-none absolute inset-[2px] opacity-30",
               theme === "avionics" ? "rounded-[2px]" : "rounded-full",
             )}
             style={{
               background:
-                "conic-gradient(from 315deg, rgba(255,255,255,0.45) 0deg, rgba(255,255,255,0.04) 75deg, rgba(0,0,0,0.18) 150deg, rgba(255,255,255,0.32) 225deg, rgba(0,0,0,0.12) 300deg, rgba(255,255,255,0.45) 360deg)",
+                "conic-gradient(from 315deg, rgba(255,255,255,0.45) 0deg, rgba(255,255,255,0.04) 75deg, rgba(0,0,0,0.16) 150deg, rgba(255,255,255,0.3) 225deg, rgba(0,0,0,0.1) 300deg, rgba(255,255,255,0.45) 360deg)",
             }}
           />
 
-          {/* Inner machined cap dish bevel */}
+          {/* Coaxial stepped inner cap ring */}
           <span
             className={cn(
-              "pointer-events-none absolute inset-[4px] border border-white/15",
+              "pointer-events-none absolute inset-[5px] border border-[var(--dial-border-strong)]/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]",
               theme === "avionics" ? "rounded-[2px]" : "rounded-full",
+            )}
+          />
+          <span
+            className={cn(
+              "pointer-events-none absolute h-[30%] w-[30%] border border-[var(--dial-border-strong)]/35 bg-[var(--dial-surface)]/40",
+              theme === "avionics" ? "rounded-[1px]" : "rounded-full",
             )}
           />
 
@@ -368,14 +382,14 @@ export function RotaryKnob({
           >
             {theme === "rams" ? (
               <span
-                className="mt-1.5 h-2 w-2 rounded-full shadow-[inset_0_1px_1px_rgba(0,0,0,0.45)]"
+                className="mt-1.5 h-2 w-2 rounded-full shadow-[inset_0_1px_1px_rgba(0,0,0,0.4)]"
                 style={{
                   backgroundColor: color === "accent" ? "var(--dial-knob-pointer)" : colorVar,
                 }}
               />
             ) : (
               <span
-                className="mt-1.5 h-[32%] w-[3px] rounded-full shadow-[0_0_2px_rgba(0,0,0,0.45)]"
+                className="mt-1.5 h-[30%] w-[2.5px] rounded-full"
                 style={{
                   backgroundColor: color === "accent" ? "var(--dial-knob-pointer)" : colorVar,
                 }}

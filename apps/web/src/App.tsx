@@ -1,6 +1,7 @@
 import * as React from "react";
 import {
   Button,
+  CopyField,
   DIAL_THEMES,
   DIAL_THEME_META,
   DialProvider,
@@ -246,8 +247,8 @@ function ShowcaseShell({
 
   return (
     <div className="dial-chassis flex min-h-dvh flex-col overflow-x-clip">
-      {/* Streamlined Single-Tier Header (Desktop 61px / Mobile 52px + Accessible Menu Drawer) */}
-      <header className="sticky top-0 z-40 border-b border-[var(--dial-border)] bg-[var(--dial-surface)]/95 backdrop-blur-md">
+      {/* Flat-Machined Single-Tier Studio Header (zero chunky shadows) */}
+      <header className="sticky top-0 z-40 border-b border-[var(--dial-border)] bg-[var(--dial-surface)]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-2 sm:gap-2 sm:px-6 xl:gap-4">
           {/* Brand */}
           <a
@@ -257,9 +258,9 @@ function ShowcaseShell({
               playSound("click");
               navigate("/");
             }}
-            className="dial-focus-ring flex shrink-0 cursor-pointer items-center gap-1.5 text-left sm:gap-2"
+            className="dial-focus-ring flex shrink-0 cursor-pointer items-center gap-2 text-left"
           >
-            <span className="dial-btn flex h-7 w-7 items-center justify-center border border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-[var(--dial-radius-sm)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]">
               <DialKnobIcon size={15} />
             </span>
             <span className="font-[family-name:var(--dial-font-display)] text-sm font-bold tracking-tight text-[var(--dial-fg)] sm:text-base">
@@ -267,7 +268,7 @@ function ShowcaseShell({
             </span>
           </a>
 
-          {/* Desktop Inline Navigation (xl+ single-row header) */}
+          {/* Desktop Inline Navigation (xl+ single-row header, calm underline/tonal active state) */}
           <nav
             aria-label="Primary sections"
             className="hidden items-center gap-0.5 xl:flex"
@@ -288,8 +289,8 @@ function ShowcaseShell({
                   }}
                   className={`dial-focus-ring shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--dial-radius-sm)] px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     isCurrent
-                      ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
-                      : "text-[var(--dial-muted)] hover:bg-[var(--dial-recessed)]/70 hover:text-[var(--dial-fg)]"
+                      ? "bg-[var(--dial-recessed)] text-[var(--dial-fg)]"
+                      : "text-[var(--dial-muted)] hover:bg-[var(--dial-recessed)]/55 hover:text-[var(--dial-fg)]"
                   }`}
                 >
                   {item.label}
@@ -518,6 +519,79 @@ function ShowcaseShell({
             </section>
 
             <StudiosSection copy={copy.studios} lang={lang} />
+
+            {/* Dedicated Developer Install & Honest Inventory Band (moved down from hero) */}
+            <section
+              aria-label={lang === "vi" ? "Cài đặt cho lập trình viên" : "Developer installation"}
+              className="grid gap-6 border-t border-[var(--dial-border)] pt-10 lg:grid-cols-12"
+            >
+              <div className="flex flex-col gap-2 lg:col-span-5">
+                <span className="dial-etched">
+                  {lang === "vi" ? "CÀI ĐẶT & HỆ REGISTRY" : "DEVELOPER INSTALL & REGISTRY"}
+                </span>
+                <h2 className="font-[family-name:var(--dial-font-display)] text-xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-2xl">
+                  {lang === "vi"
+                    ? "Cài từng module trực tiếp qua shadcn hoặc CLI."
+                    : "Add any module directly via shadcn Registry or CLI."}
+                </h2>
+                <p className="text-sm text-[var(--dial-muted)] leading-relaxed">
+                  {copy.hero.installHint}
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Button size="sm" variant="primary" onClick={() => navigate("/components")}>
+                    {lang === "vi" ? "Mở Danh mục Module" : "Open Module Catalog"}
+                  </Button>
+                  <Button size="sm" variant="secondary" onClick={() => navigate("/skills")}>
+                    {lang === "vi" ? "CLI, MCP & Skills" : "CLI, MCP & Skills"}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between gap-4 lg:col-span-7">
+                <CopyField
+                  screen
+                  label="$"
+                  value="npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json"
+                />
+                <dl className="grid grid-cols-2 gap-4 border-t border-[var(--dial-border)]/70 pt-4 text-xs sm:grid-cols-4">
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[var(--dial-muted)]">
+                      {lang === "vi" ? "Tổng Registry" : "Registry Items"}
+                    </dt>
+                    <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                      {INVENTORY_STATS.totalRegistryItems}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[var(--dial-muted)]">
+                      {lang === "vi" ? "Nền tảng / UI" : "Foundation / UI"}
+                    </dt>
+                    <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                      {INVENTORY_STATS.foundationCount} · {INVENTORY_STATS.uiComponentsCount}
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[var(--dial-muted)]">
+                      {lang === "vi" ? "Khối / Biểu tượng" : "Blocks / Icons"}
+                    </dt>
+                    <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                      {INVENTORY_STATS.blocksCount} · {INVENTORY_STATS.iconsCount} SVG
+                    </dd>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[var(--dial-muted)]">
+                      {lang === "vi" ? "Kỷ nguyên / Chế độ" : "Eras / Modes"}
+                    </dt>
+                    <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                      5 × Light/Dark
+                    </dd>
+                  </div>
+                </dl>
+                <p className="text-xs text-[var(--dial-muted)] leading-relaxed">
+                  {copy.hero.inventoryNote}
+                </p>
+              </div>
+            </section>
           </>
         )}
 

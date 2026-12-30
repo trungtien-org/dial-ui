@@ -39,18 +39,18 @@ export function MicroBenchSection({
         <div className="flex flex-col gap-2">
           <span className="dial-etched">
             {lang === "vi"
-              ? "MỚI TRONG v2.4.0 · 12 VI THÀNH PHẦN PHẦN CỨNG"
-              : "NEW IN v2.4.0 · 12 TACTILE MICRO-COMPONENTS"}
+              ? "ĐIỀU KHIỂN XÚC GIÁC HÀNG NGÀY"
+              : "DAILY INSTRUMENT MICRO-CONTROLS"}
           </span>
           <h2 className="dial-display-title font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
             {lang === "vi"
-              ? "Tinh chỉnh xúc giác & 12 công cụ đo đạc nhỏ gọn."
-              : "Tactile micro-controls engineered for daily instrument UI."}
+              ? "Công tắc gạt, bộ đếm bước, khóa trượt & đồng hồ mini."
+              : "Switches, steppers, safety interlocks & live sparklines."}
           </h2>
-          <p className="max-w-3xl text-sm leading-relaxed text-[var(--dial-muted)]">
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--dial-muted)]">
             {lang === "vi"
-              ? "Đáp ứng đầy đủ nhịp nhấn xúc giác (0.97 / 0.94 / 0.90), tối đa 2 lớp viền sạch sẽ, bo góc đồng tâm và chữ số tabular-nums — mọi công tắc, bước chỉnh số, thanh trượt an toàn và dạng sóng mini đều chạy trực tiếp."
-              : "Built with calibrated press detents (0.97 / 0.94 / 0.90), two-layer max surface discipline, concentric geometry, and tabular-nums readouts — every switch, stepper, interlock slider, and sparkline runs live."}
+              ? "Mọi điều khiển nhỏ đều dùng chung vật lý nhấn, dấu tiếng Việt sắc nét và số liệu thẳng hàng tabular-nums."
+              : "Shared tactile press detents, keyboard navigation, and tabular-nums alignment across everyday application controls."}
           </p>
         </div>
 
