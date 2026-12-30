@@ -265,7 +265,7 @@ export function HeroStage({
 
   const specMetrics = [
     { code: "CH-01", value: "5 × 2", label: copy.stats.themes },
-    { code: "CH-02", value: "54", label: copy.stats.components },
+    { code: "CH-02", value: "66", label: copy.stats.components },
     { code: "CH-03", value: "45", label: copy.stats.hardware },
     { code: "CH-04", value: "71", label: copy.stats.icons },
   ];
@@ -328,7 +328,7 @@ export function HeroStage({
           <Badge variant="accent" dot>
             {copy.badge}
           </Badge>
-          <Badge variant="outline">v2.3.0</Badge>
+          <Badge variant="outline">v2.4.0</Badge>
         </div>
 
         <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-3xl font-bold tracking-tight text-[var(--dial-fg)] leading-[1.12] sm:text-[2.7rem]">

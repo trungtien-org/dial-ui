@@ -323,8 +323,9 @@ export function RotaryKnob({
         {/* Stationary machined knob body: cast shadow & directional studio light stay anchored while turning */}
         <div
           aria-hidden="true"
+          data-dragging={dragging ? "true" : undefined}
           className={cn(
-            "pointer-events-none absolute flex items-center justify-center border border-[var(--dial-knob-ring)] transition-shadow duration-150",
+            "dial-tactile-handle pointer-events-none absolute flex items-center justify-center border border-[var(--dial-knob-ring)]",
             theme === "avionics" ? "rounded-[2px]" : "rounded-full",
             theme === "eurorack" &&
               "ring-2 ring-[var(--dial-border-strong)]/65 ring-offset-1 ring-offset-[var(--dial-recessed)]",

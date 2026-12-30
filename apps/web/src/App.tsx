@@ -17,6 +17,7 @@ import { ComponentsGallery } from "./components/ComponentsGallery";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FiveErasShowcase } from "./components/FiveErasShowcase";
 import { HeroStage } from "./components/HeroStage";
+import { MicroBenchSection } from "./components/MicroBenchSection";
 import { StudiosSection } from "./components/StudiosSection";
 import { TemplatesSection } from "./components/TemplatesSection";
 import { COPY, type Lang } from "./i18n";
@@ -109,8 +110,8 @@ function ShowcaseShell({
             : route.page === "not-found"
               ? "404 · dial-ui"
               : lang === "vi"
-                ? "dial-ui — Thư viện UI Phần cứng Xúc giác & Synth (v2.3)"
-                : "dial-ui — Tactile Hardware & Synth UI Library (v2.3)";
+                ? "dial-ui — Thư viện UI Phần cứng Xúc giác & Synth (v2.4)"
+                : "dial-ui — Tactile Hardware & Synth UI Library (v2.4)";
       document.title = pageLabel;
     }
 
@@ -140,7 +141,7 @@ function ShowcaseShell({
     route.page === "docs" && ALL_SHOWCASE_ITEMS.some((i) => i.slug === route.slug);
 
   return (
-    <div className="dial-chassis flex min-h-screen flex-col">
+    <div className="dial-chassis flex min-h-dvh flex-col overflow-x-clip">
       {/* Sticky Machined Hardware Instrument Console Topbar */}
       <header className="sticky top-0 z-40 border-b border-[var(--dial-border-strong)] bg-[var(--dial-surface)]/95 backdrop-blur-md">
         {/* Era-Adaptive Top Instrument Telemetry Rail */}
@@ -221,7 +222,7 @@ function ShowcaseShell({
                 dial-ui
               </span>
               <span className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] tracking-[0.08em] text-[var(--dial-muted)] uppercase">
-                v2.3 · {meta.modelCode}
+                v2.4 · {meta.modelCode}
               </span>
             </span>
           </a>
@@ -291,7 +292,10 @@ function ShowcaseShell({
             />
             <FiveErasShowcase copy={copy.eras} lang={lang} />
 
-            {/* v2.2 Spotlight: FieldRecorder Block */}
+            {/* v2.4 Micro-Components Hardware Bench */}
+            <MicroBenchSection lang={lang} onNavigate={navigate} />
+
+            {/* Spotlight: FieldRecorder Block */}
             <section className="grid items-center gap-6 lg:grid-cols-12">
               <div className="flex flex-col gap-3 lg:col-span-5">
                 <span className="dial-etched">
@@ -407,7 +411,7 @@ function ShowcaseShell({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-[var(--dial-muted)] sm:px-6">
           <div className="flex flex-col gap-1">
             <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[var(--dial-fg)] uppercase">
-              DIAL-UI v2.3.0 · {meta.modelCode} · {rail.serial}
+              DIAL-UI v2.4.0 · {meta.modelCode} · {rail.serial}
             </span>
             <p className="max-w-xl leading-relaxed">{copy.footer.note}</p>
           </div>

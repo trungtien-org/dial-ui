@@ -14,9 +14,30 @@ interface ReleaseItem {
 
 const RELEASES: ReleaseItem[] = [
   {
+    version: "v2.4.0",
+    date: "2026-12-30",
+    tag: "LATEST",
+    summaryEn:
+      "Tactile UI craft overhaul across all 5 hardware eras (surface theming, concentric alignment, tactile press detents 0.97/0.94/0.90, asymmetric view choreography, responsive mobile ergonomics) plus 12 essential hardware micro-components (114 registry items, 113/113 live).",
+    summaryVi:
+      "Đại tu thẩm mỹ & trải nghiệm xúc giác trên cả 5 kỷ nguyên (tối đa 2 lớp viền, bo góc đồng tâm, lực nhấn 0.97/0.94/0.90, đóng mở bất đối xứng, responsive di động) cùng 12 vi thành phần phần cứng mới (114 mục registry, 113/113 live).",
+    highlightsEn: [
+      "Added 12 standalone tactile micro-components: SegmentedSwitch (segmented-control), PrecisionStepper (number-stepper), StatusLed (status-dot), TechCallout (callout), CopyField (copy-field), InlineEdit (inline-edit), AvatarGroup (avatar-group), SignalRating (rating), OscSparkline (sparkline), SafetySlideSwitch (slide-to-confirm), ColorSwatchPicker (color-swatch-picker), and EmptyState (empty-state).",
+      "Upgraded core CSS & DialProvider with native color-scheme light/dark sync, one-frame transition-storm suppression on era switches, concentric --dial-inner-radius tokens, canonical motion duration/easing tokens (120/180/280/410ms), asymmetric enter/exit choreography for Dialog/AlertDialog/Popover/Sheet/Drawer, and coarse-pointer >=44px touch targets + >=16px mobile inputs.",
+      "Refactored FiveErasShowcase to 100% semantic --dial-* tokens inside scoped <DialProvider target='self'> machines — preserving all 5 distinct hardware silhouettes while passing 6/6 strict automated craft checkers (including responsive) with 0 issues across both packages/ui and apps/web.",
+      "Added live MicroBenchSection on the Landing page and expanded Vitest & CLI/MCP test coverage across all 114 registry items.",
+    ],
+    highlightsVi: [
+      "Bổ sung 12 vi thành phần phần cứng độc lập: SegmentedSwitch, PrecisionStepper, StatusLed, TechCallout, CopyField, InlineEdit, AvatarGroup, SignalRating, OscSparkline, SafetySlideSwitch, ColorSwatchPicker và EmptyState.",
+      "Nâng cấp tokens.css & DialProvider: đồng bộ color-scheme sáng/tối, khử giật chuyển cảnh khi đổi theme, token bo góc đồng tâm, thang thời gian chuẩn (120/180/280/410ms), đóng mở bất đối xứng cho Dialog/Popover/Sheet/Drawer, vùng chạm >=44px và input di động >=16px.",
+      "Chuẩn hóa FiveErasShowcase dùng 100% biến ngữ nghĩa --dial-* trong 5 thẻ DialProvider cô lập — giữ nguyên 5 cỗ máy vật lý khác biệt và đạt 6/6 bộ kiểm tra tự động = 0 lỗi trên cả packages/ui và apps/web.",
+      "Bổ sung khu vực thực hành MicroBenchSection ngay trang chủ và mở rộng bộ kiểm thử Vitest & CLI/MCP cho toàn bộ 114 mục registry.",
+    ],
+  },
+  {
     version: "v2.3.0",
     date: "2026-12-29",
-    tag: "LATEST",
+    tag: "CRAFT",
     summaryEn:
       "Direct competitor field study & tactile hardware craft polish: stationary studio lighting on RotaryKnob, sculpted concave DetentFader with mouse-wheel parity, FieldRecorder 0.5x/1x/1.5x tape speed, PatchCableBoard drag-to-patch + animated CV pulses, Hero playable ARP/CHORD patch presets, and flagship README overhaul.",
     summaryVi:

@@ -1,6 +1,6 @@
 {
   "name": "@trungtien-org/dial-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 (rams, field, eurorack, avionics, oscilloscope)",
   "license": "MIT",
   "author": "trungtien-org",

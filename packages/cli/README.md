@@ -1,10 +1,10 @@
-# `@trungtien-org/dial-ui-cli` (`v2.3.0`)
+# `@trungtien-org/dial-ui-cli` (`v2.4.0`)
 
 Standalone offline-bundled CLI & zero-dependency stdio MCP Server for **`dial-ui`** — Tactile Hardware & Analog Synth UI Library for React 19 + Tailwind CSS v4.
 
-Bundles all **`102` Registry JSON items**, **`llms.txt`**, and all **`8` modular `dial-*` AI skills** directly inside `dist/assets/` (with automatic remote fallback to `https://trungtien-org.github.io/dial-ui/r/`), so every CLI command and MCP tool works reliably from any directory outside the monorepo (including `/tmp`).
+Bundles all **`114` Registry JSON items**, **`llms.txt`**, and all **`8` modular `dial-*` AI skills** directly inside `dist/assets/` (with automatic remote fallback to `https://trungtien-org.github.io/dial-ui/r/`), so every CLI command and MCP tool works reliably from any directory outside the monorepo (including `/tmp`).
 
-> **Distribution status:** `@trungtien-org/dial-ui-cli` (`v2.3.0`) is currently distributed via **GitHub source / local build (`node packages/cli/dist/index.js`)** and has **not yet been published to `npmjs.org`**. For instant zero-install component installation in any React 19 + Tailwind v4 project, use the `shadcn` Registry URL directly:
+> **Distribution status:** `@trungtien-org/dial-ui-cli` (`v2.4.0`) is currently distributed via **GitHub source / local build (`node packages/cli/dist/index.js`)** and has **not yet been published to `npmjs.org`**. For instant zero-install component installation in any React 19 + Tailwind v4 project, use the `shadcn` Registry URL directly:
 >
 > ```bash
 > npx shadcn@latest add https://trungtien-org.github.io/dial-ui/r/rotary-knob.json
@@ -15,13 +15,13 @@ Bundles all **`102` Registry JSON items**, **`llms.txt`**, and all **`8` modular
 ## CLI Commands
 
 ```bash
-# Check version (2.3.0)
+# Check version (2.4.0)
 node packages/cli/dist/index.js --version
 
 # Configure @dial-ui registry in components.json
 node packages/cli/dist/index.js init
 
-# List all 102 registry items (works offline from any directory)
+# List all 114 registry items (works offline from any directory)
 node packages/cli/dist/index.js list
 
 # Install registry items with automatic dependency resolution

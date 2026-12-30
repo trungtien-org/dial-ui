@@ -44,6 +44,7 @@
   --dial-radius-sm: 4px;
   --dial-radius: 10px;
   --dial-radius-lg: 14px;
+  --dial-inner-radius: max(2px, calc(var(--dial-panel-radius, var(--dial-radius)) - 4px));
   --dial-bevel-light: rgba(255, 255, 255, 0.78);
   --dial-bevel-dark: rgba(20, 18, 15, 0.12);
   --dial-shadow: 0 2px 6px rgba(18, 16, 12, 0.08), 0 1px 0 rgba(18, 16, 12, 0.05);
@@ -136,9 +137,32 @@
   --dial-pad-y: 0.75rem;
   --dial-gap: 0.75rem;
 
+  /* Canonical Motion & Tactile Choreography Tokens */
+  --dial-dur-fast: 120ms;
+  --dial-dur-base: 180ms;
+  --dial-dur-slow: 280ms;
+  --dial-dur-glide: 410ms;
+  --dial-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dial-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Tactile Feel Transition */
   --dial-transition: 140ms cubic-bezier(0.22, 1, 0.36, 1);
   --dial-press-y: 1px;
+  color-scheme: light;
+}
+
+[data-dial-mode="light"] {
+  color-scheme: light;
+}
+
+[data-dial-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* Transition-storm suppression during instant theme/era flips */
+[data-dial-theme-switching="true"],
+[data-dial-theme-switching="true"] * {
+  transition: none !important;
 }
 
 /* Density Presets */
@@ -367,15 +391,222 @@
 
 .dial-tactile {
   transition:
-    transform var(--dial-transition),
-    box-shadow var(--dial-transition),
-    background-color var(--dial-transition),
-    border-color var(--dial-transition),
-    color var(--dial-transition);
+    transform var(--dial-dur-base) var(--dial-ease-out),
+    box-shadow var(--dial-dur-fast) var(--dial-ease-out),
+    background-color var(--dial-dur-fast) var(--dial-ease-out),
+    border-color var(--dial-dur-fast) var(--dial-ease-out),
+    color var(--dial-dur-fast) var(--dial-ease-out);
 }
 
 .dial-tactile:active:not(:disabled) {
-  transform: translateY(var(--dial-press-y));
+  transition-duration: var(--dial-dur-fast);
+  transform: translateY(var(--dial-press-y)) scale(0.97);
+}
+
+.dial-tactile-chip {
+  transition:
+    transform var(--dial-dur-base) var(--dial-ease-out),
+    background-color var(--dial-dur-fast) var(--dial-ease-out),
+    border-color var(--dial-dur-fast) var(--dial-ease-out),
+    color var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-tactile-chip:active:not(:disabled) {
+  transition-duration: var(--dial-dur-fast);
+  transform: scale(0.94);
+}
+
+.dial-tactile-handle {
+  transition:
+    transform var(--dial-dur-base) var(--dial-ease-out),
+    box-shadow var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-tactile-handle[data-dragging="true"],
+.dial-tactile-handle:active:not(:disabled) {
+  transition-duration: var(--dial-dur-fast);
+  transform: scale(0.9);
+}
+
+/* Asymmetric View Choreography (Enter 180-280ms ease-out / Exit 120ms ease-out) */
+@keyframes dial-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dial-dialog-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dial-popover-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dial-sheet-right-enter {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dial-sheet-left-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dial-drawer-bottom-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dial-overlay-backdrop {
+  animation: dial-fade-in var(--dial-dur-fast) var(--dial-ease-out);
+  transition: opacity var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-overlay-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.dial-dialog-surface {
+  animation: dial-dialog-enter var(--dial-dur-slow) var(--dial-ease-out);
+  transition:
+    opacity var(--dial-dur-fast) var(--dial-ease-out),
+    transform var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-dialog-surface[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+}
+
+.dial-popover-surface {
+  transform-origin: top center;
+  animation: dial-popover-enter var(--dial-dur-base) var(--dial-ease-out);
+  transition:
+    opacity var(--dial-dur-fast) var(--dial-ease-out),
+    transform var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-popover-surface[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+}
+
+.dial-sheet-right {
+  animation: dial-sheet-right-enter var(--dial-dur-slow) var(--dial-ease-out);
+  transition:
+    opacity var(--dial-dur-fast) var(--dial-ease-out),
+    transform var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-sheet-right[data-ending-style] {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.dial-sheet-left {
+  animation: dial-sheet-left-enter var(--dial-dur-slow) var(--dial-ease-out);
+  transition:
+    opacity var(--dial-dur-fast) var(--dial-ease-out),
+    transform var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-sheet-left[data-ending-style] {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.dial-drawer-bottom {
+  animation: dial-drawer-bottom-enter var(--dial-dur-slow) var(--dial-ease-out);
+}
+
+/* Layout-shift-free grid-row fold */
+.dial-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dial-dur-fast) var(--dial-ease-out),
+    opacity var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--dial-dur-slow) var(--dial-ease-out),
+    opacity var(--dial-dur-base) var(--dial-ease-out);
+}
+
+.dial-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Pointer & Touch Ergonomics */
+.dial-touch-target {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .dial-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  [data-dial-theme] input,
+  [data-dial-theme] textarea,
+  [data-dial-theme] select {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-dial-theme] *,
+  .dial-tactile,
+  .dial-tactile-chip,
+  .dial-tactile-handle,
+  .dial-overlay-backdrop,
+  .dial-dialog-surface,
+  .dial-popover-surface,
+  .dial-sheet-right,
+  .dial-sheet-left,
+  .dial-drawer-bottom,
+  .dial-fold {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .dial-focus-ring:focus-visible,

@@ -4,12 +4,12 @@
 
 **Tactile Hardware, Industrial Design & Analog Synth Component Library for React 19 & Tailwind CSS v4.**
 
-*One unified, accessible React API that morphs seamlessly across **5 iconic physical hardware eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — built with smooth precision vector geometry (**zero pixel art**), stationary studio lighting, tactile rotary/catenary/spring physics, zero-asset procedural Web Audio acoustics, 100% real `shadcn` Registry JSON (`102` items), standalone offline CLI & stdio MCP Server, and 8 modular AI skills.*
+*One unified, accessible React API that morphs seamlessly across **5 iconic physical hardware eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — built with smooth precision vector geometry (**zero pixel art**), stationary studio lighting, tactile rotary/catenary/spring physics, zero-asset procedural Web Audio acoustics, 100% real `shadcn` Registry JSON (`114` items), standalone offline CLI & stdio MCP Server, and 8 modular AI skills.*
 
-[![Version](https://img.shields.io/badge/version-2.3.0-c73c0e?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.0-c73c0e?style=flat-square)](./CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/trungtien-org/dial-ui/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/trungtien-org/dial-ui/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/trungtien-org/dial-ui/pages.yml?branch=main&label=GitHub%20Pages&style=flat-square)](https://trungtien-org.github.io/dial-ui/)
-[![Registry](https://img.shields.io/badge/shadcn%20registry-102%20items-181715?style=flat-square)](https://trungtien-org.github.io/dial-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/shadcn%20registry-114%20items-181715?style=flat-square)](https://trungtien-org.github.io/dial-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/vector%20icons-71%20SVG-2a669c?style=flat-square)](https://trungtien-org.github.io/dial-ui/icons)
 [![React 19](https://img.shields.io/badge/React-19-149eca?style=flat-square)](https://react.dev)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-06b6d4?style=flat-square)](https://tailwindcss.com)
@@ -18,11 +18,11 @@
 
 <br />
 
-**[Live Showcase (EN / VI)](https://trungtien-org.github.io/dial-ui/)** · **[Components (54)](https://trungtien-org.github.io/dial-ui/components)** · **[Hardware & App Blocks (45)](https://trungtien-org.github.io/dial-ui/blocks)** · **[Interactive Studios](https://trungtien-org.github.io/dial-ui/studios)** · **[Full-App Templates](https://trungtien-org.github.io/dial-ui/templates)** · **[71 Icons](https://trungtien-org.github.io/dial-ui/icons)** · **[CLI · MCP · Skills](https://trungtien-org.github.io/dial-ui/skills)** · **[Releases](./CHANGELOG.md)** · **[Registry JSON](https://trungtien-org.github.io/dial-ui/r/registry.json)** · **[llms.txt](https://trungtien-org.github.io/dial-ui/llms.txt)**
+**[Live Showcase (EN / VI)](https://trungtien-org.github.io/dial-ui/)** · **[Components (66)](https://trungtien-org.github.io/dial-ui/components)** · **[Hardware & App Blocks (45)](https://trungtien-org.github.io/dial-ui/blocks)** · **[Interactive Studios](https://trungtien-org.github.io/dial-ui/studios)** · **[Full-App Templates](https://trungtien-org.github.io/dial-ui/templates)** · **[71 Icons](https://trungtien-org.github.io/dial-ui/icons)** · **[CLI · MCP · Skills](https://trungtien-org.github.io/dial-ui/skills)** · **[Releases](./CHANGELOG.md)** · **[Registry JSON](https://trungtien-org.github.io/dial-ui/r/registry.json)** · **[llms.txt](https://trungtien-org.github.io/dial-ui/llms.txt)**
 
 <br />
 
-![dial-ui v2.3.0 — Dieter Rams Industrial Light Overview & Playable Synth Bench](./docs/screenshots/rams-light.png)
+![dial-ui v2.4.0 — Dieter Rams Industrial Light Overview & Playable Synth Bench](./docs/screenshots/rams-light.png)
 
 </div>
 
@@ -34,16 +34,19 @@ Most web UI libraries treat every surface as flat glass or generic SaaS cards. *
 
 - **Stationary directional metallic lighting & precision geometry**: `RotaryKnob` separates stationary top-left studio lighting, conic brushed-aluminum sheen, and lower-right cast shadow from the rotating indicator flute; `DetentFader` pairs a deep recessed slot and calibrated detent ticks with a sculpted dual-bevel concave cap.
 - **Playable instrument on first load**: The live Hero bench includes 4 instant patch presets (`BRAUN BELL`, `OP-1 LEAD`, `ACID 303`, `CRT DRONE`), a polyphonic `CHORD` triad mode, a one-click `PLAY ARP` Web Audio arpeggiator, and a 1-octave keyboard (`A–K` + `W·E·T·Y·U`) driving real-time oscilloscope traces and stereo VU meters.
-- **Real engineering foundations**: Every interactive base primitive is powered by `@base-ui/react`, validated against WCAG AA contrast across all 10 era × mode pairs, audited to `0` issues across all 5 Knowns UI checkers, and tested with real `npx shadcn@latest add` builds.
+- **Real engineering foundations**: Every interactive base primitive is powered by `@base-ui/react`, validated against WCAG AA contrast across all 10 era × mode pairs, audited to `0` issues across all 6 strict craft checkers (including responsive), and tested with real `npx shadcn@latest add` builds.
 
 > See our direct live field analysis of SynthKit, Audiorective, RetroDeck UI, Ely NSH UI, Omarchy "Less, but Better", yeet/ui, and Tactile UI in **[docs/competitor-study.md](./docs/competitor-study.md)**.
 
 ---
 
-## Visual Showcase (`v2.3.0`)
+## Visual Showcase (`v2.4.0`)
 
 ### Five Distinct Physical Hardware Machines (`01–05`) — One Unified API
-![dial-ui v2.3.0 — Five Physical Hardware Eras Side-by-Side](./docs/screenshots/five-eras-row.png)
+![dial-ui v2.4.0 — Five Physical Hardware Eras Side-by-Side](./docs/screenshots/five-eras-row.png)
+
+### 12 Tactile Hardware Micro-Components Bench (`v2.4.0`)
+![dial-ui v2.4.0 — 12 Tactile Hardware Micro-Components Bench](./docs/screenshots/micro-bench-rams.png)
 
 ### Teenage Engineering Field (Dark · Tiếng Việt) — Live `PLAY ARP` & Dual-Trace OLED
 ![dial-ui v2.3.0 — Field Dark Playable Synth with Live ARP](./docs/screenshots/field-dark-hero-arp.png)
@@ -158,7 +161,7 @@ export function SynthBench() {
 
 ### 2. Standalone Workspace Packages (`@trungtien-org/dial-ui` & `@trungtien-org/dial-ui-cli`)
 
-> **Distribution status (transparent notice):** `@trungtien-org/dial-ui` and `@trungtien-org/dial-ui-cli` (`v2.3.0`) are currently distributed via **GitHub source / local tarball (`npm pack`)** and have **not yet been published to `npmjs.org`**. For zero-setup consumption in external apps today, use the live `shadcn` Registry URL above.
+> **Distribution status (transparent notice):** `@trungtien-org/dial-ui` and `@trungtien-org/dial-ui-cli` (`v2.4.0`) are currently distributed via **GitHub source / local tarball (`npm pack`)** and have **not yet been published to `npmjs.org`**. For zero-setup consumption in external apps today, use the live `shadcn` Registry URL above.
 
 ```bash
 git clone https://github.com/trungtien-org/dial-ui.git
@@ -170,7 +173,7 @@ npm pack --workspace=packages/ui
 
 ---
 
-## Complete Catalog (102 Registry Items · 71 Technical Vector Icons)
+## Complete Catalog (114 Registry Items · 71 Technical Vector Icons)
 
 Every UI primitive and hardware block has a dedicated interactive documentation page at `https://trungtien-org.github.io/dial-ui/docs/<slug>` featuring an isolated 5-era preview, extracted TypeScript props table, JSX snippet, keyboard/a11y guidance, and one-click `shadcn` install command.
 
@@ -195,10 +198,11 @@ Every UI primitive and hardware block has a dedicated interactive documentation 
 | [`led-indicator`](https://trungtien-org.github.io/dial-ui/docs/led-indicator) | LedIndicator | [`annunciator-panel`](https://trungtien-org.github.io/dial-ui/docs/annunciator-panel) | AnnunciatorPanel *(Master Caution grid)* |
 | [`dial-pad`](https://trungtien-org.github.io/dial-ui/docs/dial-pad) | DialPad *(ET-66 numeric instrument pad)* | [`theme-console`](https://trungtien-org.github.io/dial-ui/docs/theme-console) | ThemeConsole *(5-era + mode + audio switch)* |
 
-### Accessible Base UI Primitives (54 Items — `@base-ui/react` + CVA + Tailwind v4)
+### Accessible Base UI & Tactile Micro-Components (66 Items — `@base-ui/react` + CVA + Tailwind v4)
 
 | Group | Components (linked directly to Live Docs `/docs/<slug>`) |
 |---|---|
+| **Tactile Hardware Micro-Components (12 · New in v2.4)** | [`segmented-control`](https://trungtien-org.github.io/dial-ui/docs/segmented-control) *(SegmentedSwitch)* · [`number-stepper`](https://trungtien-org.github.io/dial-ui/docs/number-stepper) *(PrecisionStepper)* · [`status-dot`](https://trungtien-org.github.io/dial-ui/docs/status-dot) *(StatusLed)* · [`callout`](https://trungtien-org.github.io/dial-ui/docs/callout) *(TechCallout)* · [`copy-field`](https://trungtien-org.github.io/dial-ui/docs/copy-field) *(CopyField)* · [`inline-edit`](https://trungtien-org.github.io/dial-ui/docs/inline-edit) *(InlineEdit)* · [`avatar-group`](https://trungtien-org.github.io/dial-ui/docs/avatar-group) *(AvatarGroup)* · [`rating`](https://trungtien-org.github.io/dial-ui/docs/rating) *(SignalRating)* · [`sparkline`](https://trungtien-org.github.io/dial-ui/docs/sparkline) *(OscSparkline)* · [`slide-to-confirm`](https://trungtien-org.github.io/dial-ui/docs/slide-to-confirm) *(SafetySlideSwitch)* · [`color-swatch-picker`](https://trungtien-org.github.io/dial-ui/docs/color-swatch-picker) *(ColorSwatchPicker)* · [`empty-state`](https://trungtien-org.github.io/dial-ui/docs/empty-state) *(EmptyState)* |
 | **Buttons & Actions (4)** | [`button`](https://trungtien-org.github.io/dial-ui/docs/button) · [`action-button`](https://trungtien-org.github.io/dial-ui/docs/action-button) *(ActionButton & HoldButton)* · [`toggle-group`](https://trungtien-org.github.io/dial-ui/docs/toggle-group) · [`kbd`](https://trungtien-org.github.io/dial-ui/docs/kbd) |
 | **Forms & Precision Inputs (17)** | [`input`](https://trungtien-org.github.io/dial-ui/docs/input) · [`input-group`](https://trungtien-org.github.io/dial-ui/docs/input-group) · [`form-field`](https://trungtien-org.github.io/dial-ui/docs/form-field) *(FormField, SearchInput & NumberStepper)* · [`textarea`](https://trungtien-org.github.io/dial-ui/docs/textarea) · [`label`](https://trungtien-org.github.io/dial-ui/docs/label) · [`checkbox`](https://trungtien-org.github.io/dial-ui/docs/checkbox) · [`switch`](https://trungtien-org.github.io/dial-ui/docs/switch) · [`radio-group`](https://trungtien-org.github.io/dial-ui/docs/radio-group) · [`select`](https://trungtien-org.github.io/dial-ui/docs/select) · [`combobox`](https://trungtien-org.github.io/dial-ui/docs/combobox) · [`slider`](https://trungtien-org.github.io/dial-ui/docs/slider) · [`otp-input`](https://trungtien-org.github.io/dial-ui/docs/otp-input) · [`secret-field`](https://trungtien-org.github.io/dial-ui/docs/secret-field) · [`tag-input`](https://trungtien-org.github.io/dial-ui/docs/tag-input) · [`file-dropzone`](https://trungtien-org.github.io/dial-ui/docs/file-dropzone) · [`calendar`](https://trungtien-org.github.io/dial-ui/docs/calendar) · [`date-picker`](https://trungtien-org.github.io/dial-ui/docs/date-picker) |
 | **Overlays, Dialogs & Menus (11)** | [`dialog`](https://trungtien-org.github.io/dial-ui/docs/dialog) · [`alert-dialog`](https://trungtien-org.github.io/dial-ui/docs/alert-dialog) · [`drawer`](https://trungtien-org.github.io/dial-ui/docs/drawer) · [`sheet`](https://trungtien-org.github.io/dial-ui/docs/sheet) · [`popover`](https://trungtien-org.github.io/dial-ui/docs/popover) · [`hover-card`](https://trungtien-org.github.io/dial-ui/docs/hover-card) · [`tooltip`](https://trungtien-org.github.io/dial-ui/docs/tooltip) · [`command-menu`](https://trungtien-org.github.io/dial-ui/docs/command-menu) · [`context-menu`](https://trungtien-org.github.io/dial-ui/docs/context-menu) *(ContextMenu & Menubar)* · [`dropdown-menu`](https://trungtien-org.github.io/dial-ui/docs/dropdown-menu) · [`toast`](https://trungtien-org.github.io/dial-ui/docs/toast) |
@@ -218,13 +222,13 @@ Every UI primitive and hardware block has a dedicated interactive documentation 
 
 ## AI-Native Ecosystem (CLI · Stdio MCP · 8 Skills · `llms.txt`)
 
-`dial-ui` is engineered from day one for both human craftspeople and AI coding agents. All registry JSON files (`102` items), `llms.txt`, and `8` modular skills are bundled directly inside `packages/cli/dist/assets/` so the CLI and MCP server run standalone from any directory (including `/tmp`, with automatic GitHub Pages fallback).
+`dial-ui` is engineered from day one for both human craftspeople and AI coding agents. All registry JSON files (`114` items), `llms.txt`, and `8` modular skills are bundled directly inside `packages/cli/dist/assets/` so the CLI and MCP server run standalone from any directory (including `/tmp`, with automatic GitHub Pages fallback).
 
 ### Standalone CLI (`@trungtien-org/dial-ui-cli`)
 ```bash
-node packages/cli/dist/index.js --version                               # 2.3.0
+node packages/cli/dist/index.js --version                               # 2.4.0
 node packages/cli/dist/index.js init                                    # Configure components.json
-node packages/cli/dist/index.js list                                    # List all 102 registry items
+node packages/cli/dist/index.js list                                    # List all 114 registry items
 node packages/cli/dist/index.js add rotary-knob field-recorder          # Install with dependency resolution
 node packages/cli/dist/index.js skill list                              # List all 8 modular dial-* skills
 node packages/cli/dist/index.js skill add all                           # Install all 8 skills into .agents/skills/
@@ -268,16 +272,16 @@ Add `dial-ui` to Claude Code, Cursor, Windsurf, or Antigravity (`mcp.json`):
 
 Every release of `dial-ui` is gated by automated unit, registry, accessibility, and browser visual checks:
 
-| Gate | Requirement | Verified Status (`v2.3.0`) |
+| Gate | Requirement | Verified Status (`v2.4.0`) |
 |---|---|---|
 | **WCAG AA Color Contrast** | ≥ `4.5:1` accent & accent-on-surface contrast across all 10 era × mode pairs | **10 / 10 PASS** (min `4.68:1`, up to `14.32:1`, locked in Vitest) |
-| **Knowns UI Skills Audit (`knu-*`)** | Zero issues across `accessibility`, `alignment`, `data-presentation`, `motion-choreography`, `surface-theming` | **5 / 5 PASS (`0` issues across 110 source files)** |
-| **Keyboard & Screen Reader Ergonomics** | `role="slider"`, `Arrow`, `Shift+Arrow` fine-tune, `PageUp/Down`, `Home/End`, `Backspace/Delete`, `aria-modal`, `:focus-visible` ring | **100% PASS** |
-| **Motion & Audio Respect** | Auto-sync OS `prefers-reduced-motion`; zero audio autoplay on page load (`defaultSound={false}` by default in showcase) | **PASS** |
+| **Strict Craft Checkers (6/6)** | Zero issues across `accessibility`, `alignment`, `data-presentation`, `motion-choreography`, `responsive`, `surface-theming` | **6 / 6 PASS (`0` issues across `packages/ui/src` & `apps/web/src`)** |
+| **Keyboard & Screen Reader Ergonomics** | `role="slider"`, `role="spinbutton"`, `role="radiogroup"`, `role="status"`, `Arrow`, `Shift+Arrow`, `Home/End`, `aria-modal`, `:focus-visible` ring | **100% PASS** |
+| **Motion & Audio Respect** | Auto-sync OS `prefers-reduced-motion`; asymmetric enter/exit; zero audio autoplay on page load | **PASS** |
 | **Bilingual EN / VI Typography** | Dynamic `<html lang>`, ≥ `11px` legibility floor, `tabular-nums`, full Vietnamese diacritic support | **PASS** |
-| **Live Showcase Coverage** | Every `registry:ui` & `registry:block` item mounted and interactive in `apps/web` | **101 / 101 (100.0%)** |
+| **Live Showcase Coverage** | Every `registry:ui` & `registry:block` item mounted and interactive in `apps/web` | **113 / 113 (100.0%)** |
 | **Real `shadcn` Install Smoke Test** | Fresh Vite 6 + React 19 + Tailwind v4 app in `/tmp` → `npx shadcn@latest add` → `tsc --noEmit && vite build` | **PASS (`0` `../` relative imports, 100% full-URL deps)** |
-| **Playwright Visual QA** | Desktop `1440×900` + Mobile `390×844`, 10× era/mode matrix, `0` horizontal overflow | **PASS (`1440/1440`, `390/390`)** |
+| **Playwright Visual QA (`2x`)** | Desktop `1440×900` + Mobile `390×844` @ `2x`, 10× era/mode matrix, `0` horizontal overflow | **PASS (`1440/1440`, `390/390`)** |
 
 ---
 
@@ -300,7 +304,7 @@ npm run build:registry # Regenerate /r/*.json, llms.txt, skills mirror, robots.t
 ### Monorepo Architecture
 ```text
 dial-ui/
-├── packages/ui/       # @trungtien-org/dial-ui — tokens, 5 themes, 54 Base UI, 45 blocks, 71 icons
+├── packages/ui/       # @trungtien-org/dial-ui — tokens, 5 themes, 66 Base UI & Micro, 45 blocks, 71 icons
 ├── packages/cli/      # @trungtien-org/dial-ui-cli — offline-bundled CLI & zero-dep stdio MCP server
 ├── apps/web/          # Bilingual EN/VI SPA showcase, /docs/:slug pages, Studios & Templates
 ├── scripts/           # build-registry.mjs & verify-showcase-coverage.mjs

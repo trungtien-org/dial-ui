@@ -1,8 +1,8 @@
-# `@trungtien-org/dial-ui` (`v2.3.0`)
+# `@trungtien-org/dial-ui` (`v2.4.0`)
 
 Tactile Hardware, Industrial Design & Analog Synth Component Library for React 19 & Tailwind CSS v4.
 
-One unified, accessible non-pixel API switching cleanly across **5 industrial eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — featuring stationary studio metallic lighting on `RotaryKnob`, sculpted dual-bevel concave `DetentFader` with mouse-wheel parity, `FieldRecorder` with brushed platter & `0.5x/1x/1.5x` tape speed, drag-to-patch `PatchCableBoard` with animated CV signal pulses, zero-asset procedural Web Audio acoustics, 54 `@base-ui/react` primitives, 45 hardware & app blocks, and 71 precision 24×24 technical vector SVG icons.
+One unified, accessible non-pixel API switching cleanly across **5 industrial eras** (`rams`, `field`, `eurorack`, `avionics`, `oscilloscope`) × **Light & Dark modes** — featuring stationary studio metallic lighting on `RotaryKnob`, sculpted dual-bevel concave `DetentFader` with mouse-wheel parity, `FieldRecorder` with brushed platter & `0.5x/1x/1.5x` tape speed, drag-to-patch `PatchCableBoard` with animated CV signal pulses, zero-asset procedural Web Audio acoustics, 66 `@base-ui/react` primitives & tactile micro-components, 45 hardware & app blocks, and 71 precision 24×24 technical vector SVG icons.
 
 **[Live Showcase (EN / VI)](https://trungtien-org.github.io/dial-ui/)** · **[Component Docs](https://trungtien-org.github.io/dial-ui/docs/rotary-knob)** · **[Registry JSON](https://trungtien-org.github.io/dial-ui/r/registry.json)** · **[CHANGELOG](../../CHANGELOG.md)**
 
@@ -30,7 +30,7 @@ Import the hardware stylesheet once in your global CSS (`src/index.css`):
 
 ## Standalone Package Usage (`@trungtien-org/dial-ui`)
 
-> **Distribution status:** `@trungtien-org/dial-ui` (`v2.3.0`) is currently distributed via **GitHub source / local tarball (`npm pack`)** and has **not yet been published to `npmjs.org`**.
+> **Distribution status:** `@trungtien-org/dial-ui` (`v2.4.0`) is currently distributed via **GitHub source / local tarball (`npm pack`)** and has **not yet been published to `npmjs.org`**.
 
 ```tsx
 import {
@@ -58,7 +58,7 @@ export function App() {
 
 ## Exports
 
-- `@trungtien-org/dial-ui` — `DialProvider`, `useDial`, `dialAudio`, physics utilities, 54 Base UI primitives, 45 hardware & app blocks.
+- `@trungtien-org/dial-ui` — `DialProvider`, `useDial`, `dialAudio`, physics utilities, 66 Base UI primitives & tactile micro-components, 45 hardware & app blocks.
 - `@trungtien-org/dial-ui/icons` — 71 precision 24×24 technical vector SVG icons & `DIAL_ICONS` map.
 - `@trungtien-org/dial-ui/styles.css` — Minified core `--dial-*` tokens, hardware surface primitives, and all 5 themes × Light/Dark.
 

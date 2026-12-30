@@ -179,11 +179,36 @@ export function DialProvider({
   React.useEffect(() => {
     if (target !== "root" || typeof document === "undefined") return;
     const el = document.documentElement;
+    const prevTheme = el.getAttribute("data-dial-theme");
+    const prevMode = el.getAttribute("data-dial-mode");
+    const isSwitch = prevTheme !== null && (prevTheme !== theme || prevMode !== mode);
+    let raf1 = 0;
+    let raf2 = 0;
+
+    if (isSwitch) {
+      el.setAttribute("data-dial-theme-switching", "true");
+    }
+
     el.setAttribute("data-dial-theme", theme);
     el.setAttribute("data-dial-mode", mode);
     el.setAttribute("data-dial-density", density);
     el.setAttribute("data-dial-feel", tactileFeel);
     el.setAttribute("data-dial-reduced-motion", String(reducedMotion));
+
+    if (isSwitch && typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          el.removeAttribute("data-dial-theme-switching");
+        });
+      });
+    } else if (isSwitch) {
+      el.removeAttribute("data-dial-theme-switching");
+    }
+
+    return () => {
+      if (raf1 && typeof window !== "undefined") window.cancelAnimationFrame(raf1);
+      if (raf2 && typeof window !== "undefined") window.cancelAnimationFrame(raf2);
+    };
   }, [target, theme, mode, density, tactileFeel, reducedMotion]);
 
   const value = React.useMemo<DialContextValue>(

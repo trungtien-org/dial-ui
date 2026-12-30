@@ -45,7 +45,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
             <BaseSlider.Indicator className="h-full rounded-full bg-[var(--dial-accent)]" />
             <BaseSlider.Thumb
               className={cn(
-                "block h-5 w-3.5 rounded-[3px] border border-[var(--dial-border-strong)]",
+                "dial-tactile-handle block h-5 w-3.5 rounded-[3px] border border-[var(--dial-border-strong)]",
                 "bg-[var(--dial-surface-elevated)] shadow-[0_2px_4px_rgba(0,0,0,0.3)]",
                 "after:absolute after:inset-y-1 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-[var(--dial-accent)]",
                 "dial-focus-ring",
