@@ -147,7 +147,7 @@ export function SegmentedSwitch<T extends string = string>({
       {thumb.width > 0 && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-[var(--dial-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] shadow-[var(--dial-shadow)]"
+          className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-[var(--dial-recessed-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] shadow-[var(--dial-shadow)]"
           style={{
             width: `${thumb.width}px`,
             transform: `translateX(${thumb.x}px)`,
@@ -160,6 +160,14 @@ export function SegmentedSwitch<T extends string = string>({
 
       {options.map((opt, idx) => {
         const selected = opt.value === current;
+        const padClass =
+          size === "sm"
+            ? opt.icon
+              ? "h-7 pl-2 pr-2.5 text-[11px]"
+              : "h-7 px-2.5 text-[11px]"
+            : opt.icon
+              ? "h-8 pl-2.5 pr-3 text-xs"
+              : "h-8 px-3 text-xs";
         return (
           <button
             key={opt.value}
@@ -174,12 +182,14 @@ export function SegmentedSwitch<T extends string = string>({
             onClick={() => selectIndex(idx)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={cn(
-              "dial-focus-ring relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-inner-radius)] font-[family-name:var(--dial-font-mono)] font-semibold tracking-[0.04em] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45",
-              size === "sm" ? "h-7 px-2.5 text-[11px]" : "h-8 px-3 text-xs",
+              "dial-focus-ring relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--dial-recessed-inner-radius)] font-[family-name:var(--dial-font-mono)] font-semibold tracking-[0.04em] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45",
+              padClass,
               fullWidth && "flex-1 min-w-0",
-              selected
-                ? "text-[var(--dial-fg)]"
-                : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
+              selected && thumb.width === 0
+                ? "border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] shadow-[var(--dial-shadow)]"
+                : selected
+                  ? "text-[var(--dial-fg)]"
+                  : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]",
             )}
           >
             {opt.icon && <span aria-hidden="true" className="shrink-0">{opt.icon}</span>}

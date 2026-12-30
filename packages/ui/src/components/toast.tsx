@@ -90,7 +90,7 @@ export function DialToastViewport() {
           <div
             key={item.id}
             className={cn(
-              "dial-panel-elevated flex items-start justify-between gap-3 border-l-4 px-4 py-3",
+              "dial-panel-elevated dial-toast-item flex items-start justify-between gap-3 border-l-4 px-4 py-3",
               barColor,
             )}
           >

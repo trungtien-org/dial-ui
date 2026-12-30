@@ -107,7 +107,7 @@ export function ColorSwatchPicker({
       <div
         role="radiogroup"
         aria-label={label}
-        className="dial-recessed inline-flex flex-wrap items-center gap-2 p-2"
+        className="dial-recessed inline-flex w-fit max-w-full flex-wrap items-center gap-2 p-2"
       >
         {swatches.map((swatch, idx) => {
           const selected = swatch.id === active?.id;
@@ -127,7 +127,7 @@ export function ColorSwatchPicker({
               onClick={() => selectIndex(idx)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
               className={cn(
-                "dial-tactile-chip dial-focus-ring relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 transition-[transform,box-shadow,border-color] duration-150",
+                "dial-tactile-chip dial-hit-44 dial-focus-ring relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 transition-[transform,box-shadow,border-color] duration-150",
                 selected
                   ? "border-[var(--dial-fg)] ring-2 ring-[var(--dial-accent)] ring-offset-2 ring-offset-[var(--dial-recessed)]"
                   : "border-[var(--dial-border-strong)] hover:border-[var(--dial-fg)]",

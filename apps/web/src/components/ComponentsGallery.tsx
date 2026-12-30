@@ -113,8 +113,12 @@ function ShowcaseCard({
       {/* Live Interactive Preview Stage */}
       <div className="min-w-0 flex-1 py-1">{item.render(lang)}</div>
 
-      {/* Collapsible JSX Code */}
-      {showCode && <CodeBlock filename={`${item.slug}.tsx`} code={item.jsx} />}
+      {/* Collapsible JSX Code (smooth grid-row fold) */}
+      <div className="dial-fold" data-open={showCode ? "true" : "false"} aria-hidden={!showCode}>
+        <div>
+          <CodeBlock filename={`${item.slug}.tsx`} code={item.jsx} />
+        </div>
+      </div>
 
       {/* Card Action Footer */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--dial-border)] pt-2.5">
@@ -284,7 +288,7 @@ export function ComponentsGallery({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(t.id)}
-                className={`dial-btn dial-tactile dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold transition-colors ${
+                className={`dial-btn dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold transition-colors ${
                   active
                     ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
                     : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-fg)] hover:border-[var(--dial-border-strong)]"

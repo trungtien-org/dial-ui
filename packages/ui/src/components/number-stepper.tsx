@@ -160,16 +160,20 @@ export function PrecisionStepper({
           onPointerDown={(e) => {
             if (e.button !== 0) return;
             e.preventDefault();
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
             startHold(-1, e.shiftKey);
           }}
-          onPointerUp={stopHold}
-          onPointerLeave={stopHold}
+          onPointerUp={(e) => {
+            try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+            stopHold();
+          }}
           onPointerCancel={stopHold}
           onClick={(e) => {
             // Support programmatic/keyboard click events when pointerDown didn't run
             if (e.detail === 0) nudge(-1, e.shiftKey ? 10 : 1);
           }}
-          className="dial-btn dial-tactile-chip dial-touch-target inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] shadow-[var(--dial-shadow)] disabled:cursor-not-allowed disabled:opacity-40"
+          className="dial-btn dial-tactile-chip dial-hit-44 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-recessed-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] shadow-[var(--dial-shadow)] disabled:cursor-not-allowed disabled:opacity-40"
+          style={{ borderRadius: "var(--dial-recessed-inner-radius)" }}
         >
           <MinusIcon size={14} />
         </button>
@@ -189,15 +193,19 @@ export function PrecisionStepper({
           onPointerDown={(e) => {
             if (e.button !== 0) return;
             e.preventDefault();
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
             startHold(1, e.shiftKey);
           }}
-          onPointerUp={stopHold}
-          onPointerLeave={stopHold}
+          onPointerUp={(e) => {
+            try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+            stopHold();
+          }}
           onPointerCancel={stopHold}
           onClick={(e) => {
             if (e.detail === 0) nudge(1, e.shiftKey ? 10 : 1);
           }}
-          className="dial-btn dial-tactile-chip dial-touch-target inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] shadow-[var(--dial-shadow)] disabled:cursor-not-allowed disabled:opacity-40"
+          className="dial-btn dial-tactile-chip dial-hit-44 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-recessed-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] shadow-[var(--dial-shadow)] disabled:cursor-not-allowed disabled:opacity-40"
+          style={{ borderRadius: "var(--dial-recessed-inner-radius)" }}
         >
           <PlusIcon size={14} />
         </button>

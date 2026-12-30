@@ -19,6 +19,8 @@ export interface StatusLedProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Optional short telemetry code (e.g. "48kHz", "+4dBu") */
   code?: string;
   pulse?: boolean;
+  /** Opt-in live region role="status" for dynamically updating telemetry */
+  live?: boolean;
   size?: "sm" | "md";
 }
 
@@ -35,6 +37,7 @@ export function StatusLed({
   label,
   code,
   pulse = false,
+  live = false,
   size = "md",
   className,
   ...props
@@ -44,7 +47,7 @@ export function StatusLed({
 
   return (
     <span
-      role="status"
+      role={live ? "status" : undefined}
       aria-label={label ? undefined : tone.fallbackLabel}
       className={cn(
         "inline-flex items-center gap-2 font-[family-name:var(--dial-font-mono)] text-xs font-semibold text-[var(--dial-fg)] select-none",
@@ -62,7 +65,7 @@ export function StatusLed({
             "relative block rounded-full transition-[background-color,opacity] duration-150",
             lensClass,
             tone.fill,
-            pulse && status !== "standby" && "animate-pulse",
+            pulse && status !== "standby" && "dial-led-pulse",
           )}
         >
           <span className="pointer-events-none absolute top-[1px] left-[1px] h-[2px] w-[2px] rounded-full bg-[var(--dial-bevel-light)]" />

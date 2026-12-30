@@ -26,7 +26,7 @@ export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentPro
         <BaseTooltip.Popup
           ref={ref}
           className={cn(
-            "dial-screen px-2.5 py-1 text-xs font-medium shadow-[var(--dial-shadow-lg)]",
+            "dial-screen dial-popover-surface px-2.5 py-1 text-xs font-medium shadow-[var(--dial-shadow-lg)]",
             className,
           )}
           {...props}

@@ -55,10 +55,13 @@ export const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <BaseAccordion.Panel
     ref={ref}
-    className={cn("px-4 pb-4 pt-1 text-sm text-[var(--dial-muted)] leading-relaxed", className)}
+    keepMounted
+    className={cn("dial-fold text-sm text-[var(--dial-muted)] leading-relaxed", className)}
     {...props}
   >
-    {children}
+    <div>
+      <div className="px-4 pb-4 pt-1">{children}</div>
+    </div>
   </BaseAccordion.Panel>
 ));
 AccordionContent.displayName = "AccordionContent";

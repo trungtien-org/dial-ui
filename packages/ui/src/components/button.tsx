@@ -46,7 +46,7 @@ export const buttonVariants = cva(
           "hover:bg-[var(--dial-recessed)] hover:border-[var(--dial-border)]",
         ],
         danger: [
-          "dial-tactile bg-[var(--dial-danger)] text-white border-[var(--dial-danger)]",
+          "dial-tactile bg-[var(--dial-danger)] text-[var(--dial-danger-fg)] border-[var(--dial-danger)]",
           "shadow-[inset_0_1px_0_rgba(255,255,255,0.25),var(--dial-shadow)]",
           "hover:brightness-105",
         ],
@@ -101,7 +101,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         data-variant={variant ?? "secondary"}
-        className={cn(buttonVariants({ variant, size }), className)}
+        className={cn(
+          buttonVariants({ variant, size }),
+          led && size === "sm" && "pl-2.5 pr-3",
+          led && (!size || size === "md") && "pl-3.5 pr-4",
+          led && size === "lg" && "pl-4 pr-5",
+          className,
+        )}
         onClick={handleClick}
         {...props}
       >

@@ -20,7 +20,7 @@
   --dial-screen-fg: #39ff88;
   --dial-screen-accent: #38bdf8;
   --dial-fg: #0b2218;
-  --dial-muted: #355447;
+  --dial-muted: #314e42;
   --dial-border: #96ada2;
   --dial-border-strong: #4d7060;
 
@@ -31,8 +31,11 @@
   --dial-accent-4: #b83333;
 
   --dial-success: #067343;
-  --dial-warning: #c27d08;
-  --dial-danger: #c42b2b;
+  --dial-success-fg: #ffffff;
+  --dial-warning: #905b00;
+  --dial-warning-fg: #ffffff;
+  --dial-danger: #b32222;
+  --dial-danger-fg: #ffffff;
   --dial-info: #0c7ea8;
 
   /* Large Curved CRT Tube Bezel Geometry */
@@ -136,8 +139,11 @@
   --dial-accent-4: #fb7185;
 
   --dial-success: #39ff88;
+  --dial-success-fg: #02170c;
   --dial-warning: #fbbf24;
+  --dial-warning-fg: #141008;
   --dial-danger: #fb7185;
+  --dial-danger-fg: #160606;
   --dial-info: #38bdf8;
 
   --dial-bevel-light: rgba(57, 255, 136, 0.16);

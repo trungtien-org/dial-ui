@@ -64,7 +64,7 @@ export function FloatingDock({
                 onSelectItem?.(item.id);
               }}
               className={cn(
-                "dial-tactile dial-focus-ring group relative flex h-11 w-11 cursor-pointer flex-col items-center justify-center rounded-[var(--dial-radius-sm)] border transition-[transform,opacity,background-color,border-color,color,box-shadow] hover:-translate-y-1",
+                "dial-tactile dial-focus-ring group relative flex h-11 w-11 cursor-pointer flex-col items-center justify-center rounded-[var(--dial-radius-sm)] border transition-[transform,opacity,background-color,border-color,color,box-shadow]",
                 isActive
                   ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
                   : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]",
@@ -72,7 +72,9 @@ export function FloatingDock({
               title={item.label}
               aria-label={item.label}
             >
-              <Icon size={18} />
+              <span className="dial-dock-lift inline-flex items-center justify-center">
+                <Icon size={18} />
+              </span>
               {isActive && (
                 <span className="absolute -bottom-1 h-1 w-4 rounded-full bg-[var(--dial-accent)]" />
               )}

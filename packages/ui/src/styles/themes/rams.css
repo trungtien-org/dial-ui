@@ -30,8 +30,11 @@
   --dial-accent-4: #4d6b47;
 
   --dial-success: #267848;
-  --dial-warning: #c97f0a;
-  --dial-danger: #cf2e24;
+  --dial-success-fg: #ffffff;
+  --dial-warning: #9a6000;
+  --dial-warning-fg: #ffffff;
+  --dial-danger: #c6261d;
+  --dial-danger-fg: #ffffff;
   --dial-info: #2a669c;
 
   /* Soft 1960s German Industrial Geometry */
@@ -137,8 +140,11 @@
   --dial-accent-4: #6a9c60;
 
   --dial-success: #38b36b;
+  --dial-success-fg: #08120c;
   --dial-warning: #eab02a;
+  --dial-warning-fg: #141008;
   --dial-danger: #ef4b42;
+  --dial-danger-fg: #160606;
   --dial-info: #4e90cc;
 
   --dial-bevel-light: rgba(255, 248, 236, 0.09);

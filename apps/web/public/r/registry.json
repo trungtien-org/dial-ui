@@ -415,7 +415,6 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
         "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
       ],
       "files": [
@@ -615,8 +614,9 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Slide-up bottom or side mechanical inspection drawer with machined grip bar, backdrop, and keyboard escape.",
+      "description": "Slide-up bottom or side mechanical inspection drawer powered by @base-ui/react/dialog with focus trap, restoreFocus, machined grip bar, and exit choreography.",
       "dependencies": [
+        "@base-ui/react",
         "clsx",
         "tailwind-merge"
       ],

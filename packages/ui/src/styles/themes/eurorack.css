@@ -18,7 +18,7 @@
   --dial-screen-fg: #e2edf7;
   --dial-screen-accent: #00b8d4;
   --dial-fg: #141820;
-  --dial-muted: #465060;
+  --dial-muted: #3b4452;
   --dial-border: #8c96a6;
   --dial-border-strong: #586272;
 
@@ -28,9 +28,12 @@
   --dial-accent-3: #d98a0b;
   --dial-accent-4: #6c47c9;
 
-  --dial-success: #168755;
-  --dial-warning: #c97d08;
-  --dial-danger: #c92d22;
+  --dial-success: #0c663d;
+  --dial-success-fg: #ffffff;
+  --dial-warning: #875100;
+  --dial-warning-fg: #ffffff;
+  --dial-danger: #a61d14;
+  --dial-danger-fg: #ffffff;
   --dial-info: #00829e;
 
   /* Square 3U Rack Faceplate Geometry */
@@ -168,8 +171,11 @@
   --dial-accent-4: #a78bfa;
 
   --dial-success: #22c55e;
+  --dial-success-fg: #08120c;
   --dial-warning: #f59e0b;
+  --dial-warning-fg: #141008;
   --dial-danger: #f43f5e;
+  --dial-danger-fg: #160606;
   --dial-info: #22d3ee;
 
   --dial-bevel-light: rgba(255, 255, 255, 0.09);

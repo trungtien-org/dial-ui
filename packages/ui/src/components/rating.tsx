@@ -94,8 +94,10 @@ export function SignalRating({
       <div
         role="radiogroup"
         aria-label={label}
-        onMouseLeave={() => setHovered(null)}
-        className="dial-recessed inline-flex items-end gap-1.5 p-1.5"
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "touch") setHovered(null);
+        }}
+        className="dial-recessed inline-flex items-end gap-1 p-1"
       >
         {Array.from({ length: safeMax }).map((_, idx) => {
           const level = idx + 1;
@@ -109,8 +111,8 @@ export function SignalRating({
                 ? "bg-[var(--dial-warning)] border-[var(--dial-warning)]"
                 : "bg-[var(--dial-success)] border-[var(--dial-success)]";
 
-          // Progressive stepped LED column height (whole pixels on 4px scale: 12, 16, 20, 24, 28)
-          const heightPx = 12 + idx * 4;
+          // Progressive stepped LED column height (whole pixels on 4px scale: 8, 12, 16, 20, 24)
+          const heightPx = 8 + idx * 4;
 
           return (
             <button
@@ -124,10 +126,12 @@ export function SignalRating({
               aria-label={`${level} of ${safeMax} (${scaleLabels[idx] ?? `Level ${level}`})`}
               tabIndex={selected || (current === 0 && idx === 0) ? 0 : -1}
               disabled={readOnly}
-              onMouseEnter={() => !readOnly && setHovered(level)}
+              onPointerEnter={(e) => {
+                if (!readOnly && e.pointerType !== "touch") setHovered(level);
+              }}
               onClick={() => selectLevel(level)}
               onKeyDown={(e) => handleKeyDown(e, level)}
-              className="dial-tactile-chip dial-focus-ring flex h-8 w-7 cursor-pointer items-end justify-center rounded-[var(--dial-inner-radius)] p-1 disabled:cursor-default"
+              className="dial-tactile-chip dial-focus-ring flex h-8 w-7 cursor-pointer items-end justify-center rounded-[var(--dial-recessed-inner-radius)] p-1 disabled:cursor-default"
             >
               <span
                 aria-hidden="true"
@@ -137,7 +141,7 @@ export function SignalRating({
                     ? barColor
                     : "border-[var(--dial-border-strong)] bg-[var(--dial-surface)] opacity-45",
                 )}
-                style={{ height: `${Math.min(28, heightPx)}px` }}
+                style={{ height: `${Math.min(24, heightPx)}px` }}
               />
             </button>
           );

@@ -37,10 +37,10 @@ export function HoverCard({
 
   const alignClass =
     align === "right"
-      ? "right-0"
+      ? "justify-end"
       : align === "center"
-        ? "left-1/2 -translate-x-1/2"
-        : "left-0";
+        ? "justify-center"
+        : "justify-start";
 
   return (
     <div
@@ -53,14 +53,20 @@ export function HoverCard({
       <div className="inline-flex">{trigger}</div>
       {open && (
         <div
-          role="tooltip"
           className={cn(
-            "dial-panel-elevated absolute top-[calc(100%+8px)] z-50 w-72 p-3.5 text-xs",
+            "pointer-events-none absolute top-[calc(100%+8px)] right-0 left-0 z-50 flex",
             alignClass,
-            className,
           )}
         >
-          {children}
+          <div
+            role="tooltip"
+            className={cn(
+              "dial-panel-elevated dial-popover-surface pointer-events-auto w-72 shrink-0 p-3.5 text-xs",
+              className,
+            )}
+          >
+            {children}
+          </div>
         </div>
       )}
     </div>

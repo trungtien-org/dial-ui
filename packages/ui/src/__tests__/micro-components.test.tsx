@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import {
@@ -5,6 +7,7 @@ import {
   ColorSwatchPicker,
   CopyField,
   DialProvider,
+  Drawer,
   EmptyState,
   InlineEdit,
   OscSparkline,
@@ -73,10 +76,19 @@ describe("v2.4.0 Tactile Hardware Micro-Components", () => {
     expect(spin).toHaveAttribute("aria-valuenow", "40");
   });
 
-  it("StatusLed renders role='status' with non-color state label and code", () => {
-    render(
+  it("StatusLed omits role='status' by default and attaches it when live={true}", () => {
+    const { rerender } = render(
       <DialProvider>
         <StatusLed status="signal" label="SIGNAL LOCK" code="48kHz" pulse />
+      </DialProvider>,
+    );
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByText("SIGNAL LOCK")).toBeInTheDocument();
+    expect(screen.getByText("48kHz")).toBeInTheDocument();
+
+    rerender(
+      <DialProvider>
+        <StatusLed status="signal" label="SIGNAL LOCK" code="48kHz" live />
       </DialProvider>,
     );
     const status = screen.getByRole("status");
@@ -167,7 +179,7 @@ describe("v2.4.0 Tactile Hardware Micro-Components", () => {
     expect(screen.getByRole("radio", { name: /4 of 5/i })).toHaveAttribute("aria-checked", "true");
   });
 
-  it("OscSparkline scrubs values via keyboard arrows with tabular readout", () => {
+  it("OscSparkline scrubs values via keyboard arrows with tabular readout and unit delta", () => {
     render(
       <DialProvider>
         <OscSparkline label="DSP" unit="%" data={[10, 25, 40, 55]} />
@@ -175,9 +187,11 @@ describe("v2.4.0 Tactile Hardware Micro-Components", () => {
     );
     const slider = screen.getByRole("slider", { name: "DSP sparkline" });
     expect(slider).toHaveAttribute("aria-valuenow", "3");
+    expect(screen.getByText("+45.0 pp")).toBeInTheDocument();
     fireEvent.keyDown(slider, { key: "ArrowLeft" });
     expect(slider).toHaveAttribute("aria-valuenow", "2");
     expect(slider).toHaveAttribute("aria-valuetext", "40.0 %");
+    expect(screen.getByText("+30.0 pp")).toBeInTheDocument();
   });
 
   it("SafetySlideSwitch supports keyboard Enter confirm fallback and Reset", () => {
@@ -225,4 +239,82 @@ describe("v2.4.0 Tactile Hardware Micro-Components", () => {
     expect(status).toHaveTextContent("No signal connected");
     expect(status).toHaveTextContent("STANDBY");
   });
+
+  it("Drawer opens via Base UI dialog trigger and closes via close button", () => {
+    render(
+      <DialProvider>
+        <Drawer
+          title="Calibration Bay"
+          description="Adjust zero-point offset"
+          trigger={<span>Open bay</span>}
+        >
+          <div>Bay controls</div>
+        </Drawer>
+      </DialProvider>,
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Open bay" }));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("Calibration Bay");
+    fireEvent.click(screen.getByRole("button", { name: "Close drawer" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});
+
+function relativeLuminance(hex: string): number {
+  const clean = hex.replace("#", "");
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const v = parseInt(clean.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(a: string, b: string): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function parseThemeBlocks(css: string): { light: Record<string, string>; dark: Record<string, string> } {
+  const blocks = [...css.matchAll(/\{([\s\S]*?)\}/g)].map((m) => m[1]);
+  const extract = (body: string) => {
+    const vars: Record<string, string> = {};
+    for (const m of body.matchAll(/(--dial-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+      vars[m[1]] = m[2];
+    }
+    return vars;
+  };
+  return {
+    light: extract(blocks[0] ?? ""),
+    dark: extract(blocks[1] ?? ""),
+  };
+}
+
+describe("WCAG AA Contrast across all 10 era × mode combinations", () => {
+  const themesDir = path.resolve(__dirname, "../styles/themes");
+  const eraNames = ["rams", "field", "eurorack", "avionics", "oscilloscope"] as const;
+
+  for (const era of eraNames) {
+    const css = fs.readFileSync(path.join(themesDir, `${era}.css`), "utf8");
+    const parsed = parseThemeBlocks(css);
+
+    for (const mode of ["light", "dark"] as const) {
+      it(`${era}.${mode} satisfies WCAG AA contrast invariants`, () => {
+        const t = parsed[mode];
+        expect(contrastRatio(t["--dial-fg"], t["--dial-surface"])).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(t["--dial-muted"], t["--dial-recessed"])).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(t["--dial-success-fg"], t["--dial-success"])).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(t["--dial-warning-fg"], t["--dial-warning"])).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(t["--dial-danger-fg"], t["--dial-danger"])).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(t["--dial-success"], t["--dial-recessed"])).toBeGreaterThanOrEqual(3.0);
+        expect(contrastRatio(t["--dial-danger"], t["--dial-surface"])).toBeGreaterThanOrEqual(3.0);
+        if (mode === "light") {
+          expect(contrastRatio(t["--dial-warning"], t["--dial-surface"])).toBeGreaterThanOrEqual(4.5);
+        } else {
+          expect(contrastRatio(t["--dial-warning"], t["--dial-surface"])).toBeGreaterThanOrEqual(3.0);
+        }
+      });
+    }
+  }
 });

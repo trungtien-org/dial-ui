@@ -67,7 +67,7 @@ export function AvatarGroup({
           <span
             key={member.id}
             title={member.role ? `${member.name} — ${member.role}` : member.name}
-            className="relative inline-flex shrink-0"
+            className="relative inline-flex shrink-0 hover:z-20"
           >
             <span
               className={cn(
@@ -89,7 +89,7 @@ export function AvatarGroup({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute right-0 bottom-0 rounded-full border border-[var(--dial-surface)]",
+                  "absolute top-0 right-0 z-10 rounded-full border border-[var(--dial-surface)]",
                   dim.dot,
                   statusTone,
                 )}

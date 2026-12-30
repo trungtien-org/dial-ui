@@ -108,7 +108,7 @@ export function InlineEdit({
                 cancel();
               }
             }}
-            className="min-w-0 flex-1 bg-transparent font-[family-name:var(--dial-font-mono)] text-base sm:text-sm font-semibold text-[var(--dial-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]"
+            className="min-w-0 flex-1 bg-transparent font-[family-name:var(--dial-font-mono)] text-base sm:text-sm font-semibold text-[var(--dial-fg)] outline-0 focus-visible:outline-transparent"
           />
         </div>
         <button
@@ -138,7 +138,7 @@ export function InlineEdit({
         disabled={disabled}
         onClick={beginEdit}
         aria-label={`${label}: ${current}`}
-        className="dial-focus-ring group inline-flex h-9 min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-[var(--dial-radius-sm)] border border-dashed border-[var(--dial-border-strong)] bg-[var(--dial-surface)]/70 px-3 text-left transition-colors hover:border-[var(--dial-accent)] hover:bg-[var(--dial-surface-elevated)] disabled:cursor-not-allowed disabled:opacity-45"
+        className="dial-focus-ring group inline-flex h-9 min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface)]/80 px-3 text-left transition-colors hover:border-[var(--dial-accent)] hover:bg-[var(--dial-surface-elevated)] disabled:cursor-not-allowed disabled:opacity-45"
       >
         {prefix && (
           <span className="shrink-0 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.08em] text-[var(--dial-muted)] uppercase">
@@ -148,7 +148,19 @@ export function InlineEdit({
         <span className="truncate font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.04em] text-[var(--dial-fg)]">
           {current || placeholder}
         </span>
-        <span className="shrink-0 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)] group-hover:text-[var(--dial-accent)]">
+        <span className="inline-flex shrink-0 items-center gap-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)] group-hover:text-[var(--dial-accent)]">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 14 14"
+            className="h-3 w-3"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M9.5 2.5L11.5 4.5L4.5 11.5H2.5V9.5L9.5 2.5Z" />
+          </svg>
           EDIT
         </span>
       </button>
