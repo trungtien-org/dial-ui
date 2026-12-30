@@ -101,10 +101,12 @@ async function main() {
   const origin = `http://127.0.0.1:${port}${BASE_PREFIX}`;
 
   const failures = [];
-  let checked200 = 0;
+  let canonicalPages200 = 0;
+  let aliasAndSlash200 = 0;
+  let assets200 = 0;
   let checked404 = 0;
 
-  async function expect200(relPath, expectedCanonical, expectedTitlePart) {
+  async function expect200(relPath, expectedCanonical, expectedTitlePart, kind = "page") {
     const res = await fetch(`${origin}${relPath}`, { redirect: "manual" });
     const body = await res.text();
     if (res.status !== 200) {
@@ -123,7 +125,8 @@ async function main() {
     if (body.includes("?spa=")) {
       failures.push(`Forbidden ?spa= redirect artifact found in ${relPath}`);
     }
-    checked200 += 1;
+    if (kind === "page") canonicalPages200 += 1;
+    else aliasAndSlash200 += 1;
   }
 
   async function expect404(relPath) {
@@ -143,32 +146,33 @@ async function main() {
   }
 
   try {
-    await expect200("/", "https://trungtien-org.github.io/dial-ui/", "dial-ui");
+    await expect200("/", "https://trungtien-org.github.io/dial-ui/", "dial-ui", "page");
     for (const r of [
       "/components",
-      "/components/",
       "/blocks",
-      "/blocks/",
       "/studios",
       "/templates",
       "/icons",
       "/skills",
       "/releases",
     ]) {
+      await expect200(r, `https://trungtien-org.github.io/dial-ui${r}`, undefined, "page");
+    }
+    for (const r of ["/components/", "/blocks/"]) {
       const canonicalSlug = r.replace(/\/+$/, "");
-      await expect200(r, `https://trungtien-org.github.io/dial-ui${canonicalSlug}`);
+      await expect200(r, `https://trungtien-org.github.io/dial-ui${canonicalSlug}`, undefined, "alias");
     }
 
     // Alias routes preserve canonical target
-    await expect200("/ecosystem", "https://trungtien-org.github.io/dial-ui/skills");
-    await expect200("/changelog", "https://trungtien-org.github.io/dial-ui/releases");
+    await expect200("/ecosystem", "https://trungtien-org.github.io/dial-ui/skills", undefined, "alias");
+    await expect200("/changelog", "https://trungtien-org.github.io/dial-ui/releases", undefined, "alias");
 
     // Every registry item (including dial-styles, button, and all blocks)
     for (const item of registry.items) {
       const canonical = `https://trungtien-org.github.io/dial-ui/docs/${item.name}`;
-      await expect200(`/docs/${item.name}`, canonical, item.title);
-      await expect200(`/docs/${item.name}/`, canonical, item.title);
-      await expect200(`/docs/components/${item.name}`, canonical, item.title);
+      await expect200(`/docs/${item.name}`, canonical, item.title, "page");
+      await expect200(`/docs/${item.name}/`, canonical, item.title, "alias");
+      await expect200(`/docs/components/${item.name}`, canonical, item.title, "alias");
     }
 
     // Public machine-readable endpoints
@@ -177,7 +181,7 @@ async function main() {
       if (res.status !== 200) {
         failures.push(`Expected 200 for static asset ${asset}, got ${res.status}`);
       } else {
-        checked200 += 1;
+        assets200 += 1;
       }
     }
 
@@ -195,8 +199,9 @@ async function main() {
     process.exit(1);
   }
 
+  const total200 = canonicalPages200 + aliasAndSlash200 + assets200;
   console.log(
-    `[verify-static-routes] PASS: ${checked200} public routes/assets returned HTTP 200 with valid canonical/title; ${checked404} unknown routes returned genuine HTTP 404 (zero SPA fallback).`,
+    `[verify-static-routes] PASS: ${total200} HTTP-200 requests (${canonicalPages200} distinct canonical pages + ${aliasAndSlash200} alias/trailing-slash routes + ${assets200} static assets); ${checked404} unknown routes returned genuine HTTP 404 (zero SPA fallback).`,
   );
 }
 

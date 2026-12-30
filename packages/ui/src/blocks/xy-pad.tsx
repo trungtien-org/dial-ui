@@ -101,11 +101,17 @@ export function XYPad({
   const normY = maxY === minY ? 0.5 : (current.y - minY) / (maxY - minY);
 
   const commit = React.useCallback(
-    (rawX: number, rawY: number, fineStep?: number) => {
+    (rawX: number | null, rawY: number | null, fineStep?: number) => {
       const s = fineStep ?? step;
       const next: XYPoint = {
-        x: axisLock === "y" ? current.x : snapToStep(rawX, minX, maxX, s),
-        y: axisLock === "x" ? current.y : snapToStep(rawY, minY, maxY, s),
+        x:
+          rawX === null || !Number.isFinite(rawX) || axisLock === "y"
+            ? current.x
+            : snapToStep(rawX, minX, maxX, s),
+        y:
+          rawY === null || !Number.isFinite(rawY) || axisLock === "x"
+            ? current.y
+            : snapToStep(rawY, minY, maxY, s),
       };
       if (next.x === current.x && next.y === current.y) return;
 
@@ -128,6 +134,7 @@ export function XYPad({
   );
 
   const updateFromClient = (clientX: number, clientY: number, shiftKey: boolean) => {
+    if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
     const rect = padRef.current?.getBoundingClientRect();
     if (!rect || rect.width <= 0 || rect.height <= 0) return;
     const nx = clamp((clientX - rect.left) / rect.width, 0, 1);
@@ -151,7 +158,14 @@ export function XYPad({
     updateFromClient(e.clientX, e.clientY, e.shiftKey);
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore if capture already released by browser
+      }
+    }
     if (!dragging) return;
     setDragging(false);
     if (springReturn && !disabled) {
@@ -168,19 +182,19 @@ export function XYPad({
     switch (e.key) {
       case "ArrowRight":
         e.preventDefault();
-        commit(current.x + delta, current.y, e.shiftKey ? Math.max(0.1, step / 2) : step);
+        commit(current.x + delta, null, e.shiftKey ? Math.max(0.1, step / 2) : step);
         break;
       case "ArrowLeft":
         e.preventDefault();
-        commit(current.x - delta, current.y, e.shiftKey ? Math.max(0.1, step / 2) : step);
+        commit(current.x - delta, null, e.shiftKey ? Math.max(0.1, step / 2) : step);
         break;
       case "ArrowUp":
         e.preventDefault();
-        commit(current.x, current.y + delta, e.shiftKey ? Math.max(0.1, step / 2) : step);
+        commit(null, current.y + delta, e.shiftKey ? Math.max(0.1, step / 2) : step);
         break;
       case "ArrowDown":
         e.preventDefault();
-        commit(current.x, current.y - delta, e.shiftKey ? Math.max(0.1, step / 2) : step);
+        commit(null, current.y - delta, e.shiftKey ? Math.max(0.1, step / 2) : step);
         break;
       case "Home":
         e.preventDefault();
@@ -232,13 +246,13 @@ export function XYPad({
             onClick={cycleAxisLock}
             aria-label={`Axis lock: ${axisLock}`}
             className={cn(
-              "dial-btn dial-focus-ring inline-flex h-6 cursor-pointer items-center gap-1 border px-2 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
+              "dial-btn dial-hit-44 dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1 border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase",
               axisLock === "free"
                 ? "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)]"
                 : "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]",
             )}
           >
-            {axisLock === "free" ? <UnlockIcon size={11} /> : <LockIcon size={11} />}
+            {axisLock === "free" ? <UnlockIcon size={12} /> : <LockIcon size={12} />}
             <span>{axisLock === "free" ? "XY" : `${axisLock.toUpperCase()} ONLY`}</span>
           </button>
           <button
@@ -246,9 +260,9 @@ export function XYPad({
             disabled={disabled}
             onClick={resetCenter}
             aria-label="Center XY pad"
-            className="dial-btn dial-focus-ring inline-flex h-6 w-6 cursor-pointer items-center justify-center border border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+            className="dial-btn dial-hit-44 dial-focus-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
           >
-            <RefreshIcon size={11} />
+            <RefreshIcon size={12} />
           </button>
         </div>
       </div>

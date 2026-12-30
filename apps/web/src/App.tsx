@@ -12,9 +12,11 @@ import {
   type DialTheme,
 } from "dial-ui";
 import {
+  CloseIcon,
   DialKnobIcon,
   ExternalLinkIcon,
   GlobeIcon,
+  MenuIcon,
   MoonIcon,
   MuteIcon,
   SunIcon,
@@ -118,12 +120,15 @@ function ShowcaseShell({
   const { theme, setTheme, mode, toggleMode, sound, setSound, playSound } = useDial();
   const copy = COPY[lang];
   const meta = DIAL_THEME_META[theme];
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const menuBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
   const isDocValid = route.page === "docs" && VALID_DOC_SLUGS.has(route.slug);
 
   const navigate = React.useCallback(
     (targetPath: string) => {
       if (typeof window === "undefined") return;
+      setMobileMenuOpen(false);
       const params = new URLSearchParams();
       params.set("theme", theme);
       params.set("mode", mode);
@@ -135,6 +140,18 @@ function ShowcaseShell({
     },
     [lang, mode, setRoute, theme],
   );
+
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   // Listen for browser back/forward navigation & sync query settings
   React.useEffect(() => {
@@ -229,9 +246,9 @@ function ShowcaseShell({
 
   return (
     <div className="dial-chassis flex min-h-dvh flex-col overflow-x-clip">
-      {/* Streamlined Single-Tier Desktop Header (<=56px) / Compact 2-Row Mobile Header (<=82px) */}
+      {/* Streamlined Single-Tier Header (Desktop 61px / Mobile 52px + Accessible Menu Drawer) */}
       <header className="sticky top-0 z-40 border-b border-[var(--dial-border)] bg-[var(--dial-surface)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 xl:gap-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-2 sm:gap-2 sm:px-6 xl:gap-4">
           {/* Brand */}
           <a
             href={buildHref("/")}
@@ -240,7 +257,7 @@ function ShowcaseShell({
               playSound("click");
               navigate("/");
             }}
-            className="dial-focus-ring flex shrink-0 cursor-pointer items-center gap-2 text-left"
+            className="dial-focus-ring flex shrink-0 cursor-pointer items-center gap-1.5 text-left sm:gap-2"
           >
             <span className="dial-btn flex h-7 w-7 items-center justify-center border border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]">
               <DialKnobIcon size={15} />
@@ -281,11 +298,11 @@ function ShowcaseShell({
             })}
           </nav>
 
-          {/* Right Controls: Desktop Full ThemeConsole; Mobile Compact Era Select + Mode/SFX/Lang */}
-          <div className="flex min-w-0 items-center gap-1.5">
+          {/* Right Controls: Desktop ThemeConsole; Narrow Viewports Era Select + Mode + VI/EN + Labeled Menu */}
+          <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
             <ThemeConsole compact className="hidden lg:inline-flex" />
 
-            {/* Compact Era Selector for Mobile & Narrow Tablets (< lg) */}
+            {/* Compact Era Selector & Mode Toggle (< lg) */}
             <div className="flex items-center gap-1 lg:hidden">
               <label className="sr-only" htmlFor="mobile-era-select">
                 {lang === "vi" ? "Chọn kỷ nguyên phần cứng" : "Select hardware era"}
@@ -300,7 +317,7 @@ function ShowcaseShell({
                     setTheme(next);
                   }
                 }}
-                className="dial-focus-ring h-7 max-w-[104px] cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-fg)]"
+                className="dial-focus-ring h-9 max-w-[70px] cursor-pointer rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-1.5 font-[family-name:var(--dial-font-mono)] text-xs font-semibold text-[var(--dial-fg)] sm:max-w-[116px] sm:px-2"
               >
                 {DIAL_THEMES.map((era) => (
                   <option key={era} value={era}>
@@ -316,27 +333,9 @@ function ShowcaseShell({
                   toggleMode();
                 }}
                 aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
-                className="dial-focus-ring inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]"
+                className="dial-hit-44 dial-focus-ring inline-flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] sm:w-9"
               >
-                {mode === "light" ? <SunIcon size={13} /> : <MoonIcon size={13} />}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const next = !sound;
-                  setSound(next);
-                  if (next) playSound("click");
-                }}
-                aria-pressed={sound}
-                aria-label={sound ? "Mute tactile audio" : "Enable tactile audio"}
-                className={`dial-focus-ring inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-radius-sm)] border ${
-                  sound
-                    ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)] text-[var(--dial-accent)]"
-                    : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)]"
-                }`}
-              >
-                {sound ? <VolumeIcon size={13} /> : <MuteIcon size={13} />}
+                {mode === "light" ? <SunIcon size={14} /> : <MoonIcon size={14} />}
               </button>
             </div>
 
@@ -348,50 +347,123 @@ function ShowcaseShell({
                 setLang(lang === "en" ? "vi" : "en");
               }}
               aria-label="Switch language EN / VI"
-              className="dial-focus-ring inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)] lg:h-8"
+              className="dial-hit-44 dial-focus-ring inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 font-[family-name:var(--dial-font-mono)] text-xs font-bold text-[var(--dial-fg)] lg:h-8"
             >
-              <GlobeIcon size={12} />
+              <GlobeIcon size={13} className="hidden sm:inline-block" />
               <span>{lang === "en" ? "VI" : "EN"}</span>
+            </button>
+
+            {/* Labeled Compact Navigation Menu Button (< xl) */}
+            <button
+              ref={menuBtnRef}
+              type="button"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={
+                mobileMenuOpen
+                  ? lang === "vi"
+                    ? "Đóng danh mục điều hướng"
+                    : "Close navigation menu"
+                  : lang === "vi"
+                    ? "Mở danh mục điều hướng"
+                    : "Open navigation menu"
+              }
+              onClick={() => {
+                playSound("click");
+                setMobileMenuOpen((open) => !open);
+              }}
+              className={`dial-hit-44 dial-focus-ring inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border px-2 text-xs font-semibold transition-colors xl:hidden ${
+                mobileMenuOpen
+                  ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                  : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]"
+              }`}
+            >
+              {mobileMenuOpen ? <CloseIcon size={14} /> : <MenuIcon size={14} />}
+              <span>
+                {mobileMenuOpen
+                  ? lang === "vi"
+                    ? "Đóng"
+                    : "Close"
+                  : lang === "vi"
+                    ? "Mục"
+                    : "Menu"}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Compact Scrollable Primary Nav Rail (only on < xl viewports) */}
-        <nav
-          aria-label="Primary sections mobile"
-          className="border-t border-[var(--dial-border)]/75 bg-[var(--dial-surface)]/80 px-3 py-1 sm:px-6 xl:hidden"
-        >
-          <div className="mx-auto flex max-w-7xl flex-nowrap items-center gap-1 overflow-x-auto">
-            {navItems.map((item) => {
-              const isCurrent =
-                route.page === item.page ||
-                (route.page === "docs" && item.page === "components");
-              return (
-                <a
-                  key={item.path}
-                  href={buildHref(item.path)}
-                  aria-current={isCurrent ? "page" : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    playSound("click");
-                    navigate(item.path);
+        {/* Accessible Collapsible Navigation Drawer (< xl) — Zero Mid-Word Clipping */}
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-nav-drawer"
+            aria-label="Primary sections mobile"
+            className="border-t border-[var(--dial-border)] bg-[var(--dial-surface)] px-3 py-3 sm:px-6 xl:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-3">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                {navItems.map((item) => {
+                  const isCurrent =
+                    route.page === item.page ||
+                    (route.page === "docs" && item.page === "components");
+                  return (
+                    <a
+                      key={item.path}
+                      href={buildHref(item.path)}
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        playSound("click");
+                        navigate(item.path);
+                      }}
+                      className={`dial-focus-ring flex min-h-[40px] cursor-pointer items-center justify-between rounded-[var(--dial-radius-sm)] border px-3 py-2 text-xs font-semibold transition-colors ${
+                        isCurrent
+                          ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                          : "border-[var(--dial-border)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+                      }`}
+                    >
+                      <span className="truncate">{item.label}</span>
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--dial-border)]/75 pt-2.5 lg:hidden">
+                <span className="font-[family-name:var(--dial-font-mono)] text-xs text-[var(--dial-muted)]">
+                  {meta.name} · {meta.modelCode}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !sound;
+                    setSound(next);
+                    if (next) playSound("click");
                   }}
-                  className={`dial-focus-ring shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--dial-radius-sm)] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    isCurrent
-                      ? "bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
-                      : "text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+                  aria-pressed={sound}
+                  className={`dial-focus-ring inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[var(--dial-radius-sm)] border px-3 font-[family-name:var(--dial-font-mono)] text-xs font-semibold ${
+                    sound
+                      ? "border-[var(--dial-accent)] bg-[var(--dial-surface-elevated)] text-[var(--dial-accent)]"
+                      : "border-[var(--dial-border)] bg-[var(--dial-recessed)] text-[var(--dial-muted)]"
                   }`}
                 >
-                  {item.label}
-                </a>
-              );
-            })}
-          </div>
-        </nav>
+                  {sound ? <VolumeIcon size={14} /> : <MuteIcon size={14} />}
+                  <span>
+                    {sound
+                      ? lang === "vi"
+                        ? "Âm cơ khí: BẬT"
+                        : "Tactile SFX: ON"
+                      : lang === "vi"
+                        ? "Âm cơ khí: TẮT"
+                        : "Tactile SFX: OFF"}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-14 px-3.5 py-6 sm:gap-16 sm:px-6 sm:py-10">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-12 px-3 py-4 sm:gap-16 sm:px-6 sm:py-10">
         {route.page === "home" && (
           <>
             <HeroStage

@@ -235,8 +235,21 @@ export function HeroStage({
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const target = e.target as HTMLElement | null;
+      if (
+        !target ||
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT" ||
+        target.isContentEditable ||
+        Boolean(
+          target.closest(
+            '[contenteditable="true"], [role="textbox"], [role="combobox"], [role="searchbox"]',
+          ),
+        )
+      ) {
+        return;
+      }
       const entry = KEY_TO_NOTE.get(e.key.toLowerCase());
       if (entry) {
         playSynthKey(entry);
@@ -264,9 +277,9 @@ export function HeroStage({
             : "TEK 2465 · P31 SCOPE";
 
   return (
-    <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-      {/* Top-Left Editorial Copy & Primary CTAs (kept compact so Synth stays above fold on mobile) */}
-      <div className="flex min-w-0 flex-col gap-3.5 lg:col-span-5 lg:gap-5 lg:pt-2">
+    <section className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+      {/* Top-Left Editorial Copy & Primary CTAs (kept compact so Synth + PLAY ARP stay above fold on 320/390 mobile) */}
+      <div className="flex min-w-0 flex-col gap-2.5 sm:gap-4 lg:col-span-5 lg:gap-5 lg:pt-2">
         <p className="font-[family-name:var(--dial-font-mono)] text-xs font-semibold tracking-[0.04em] text-[var(--dial-accent)]">
           {copy.eyebrow}
         </p>
@@ -279,7 +292,7 @@ export function HeroStage({
           {copy.subtitle}
         </p>
 
-        <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+        <div className="flex flex-wrap items-center gap-2 pt-0.5 sm:gap-2.5">
           <Button variant="primary" size="md" led="active" onClick={onExploreComponents}>
             {copy.ctaPrimary} ({INVENTORY_STATS.liveShowcaseCount})
           </Button>
@@ -357,10 +370,46 @@ export function HeroStage({
           }
         >
           <div className="flex flex-col gap-3">
-            {/* Quick-Switch Patch Presets + Live PLAY ARP & CHORD */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* Instant 3-Second Hook: Prominent PLAY ARP + CHORD + Touch-Friendly Patch Presets */}
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2 sm:order-2">
+                <button
+                  type="button"
+                  aria-pressed={arpRunning}
+                  onClick={() => {
+                    playSound(arpRunning ? "toggle-off" : "toggle-on");
+                    setArpRunning((r) => !r);
+                  }}
+                  data-variant={arpRunning ? "primary" : "hardware"}
+                  className={`dial-btn dial-tactile dial-hit-44 dial-focus-ring inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 border px-3 font-[family-name:var(--dial-font-mono)] text-xs font-bold uppercase transition-colors sm:flex-initial ${
+                    arpRunning
+                      ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
+                      : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
+                  }`}
+                >
+                  {arpRunning ? <StopIcon size={13} /> : <PlayIcon size={13} />}
+                  <span>{arpRunning ? copy.stopArp : copy.playArp}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={chordMode}
+                  onClick={() => {
+                    playSound("click");
+                    setChordMode((c) => !c);
+                  }}
+                  data-variant="hardware"
+                  className={`dial-btn dial-tactile dial-hit-44 dial-focus-ring inline-flex h-9 cursor-pointer items-center justify-center gap-1 border px-3 font-[family-name:var(--dial-font-mono)] text-xs font-bold uppercase transition-colors ${
+                    chordMode
+                      ? "border-[var(--dial-accent-2)] bg-[var(--dial-accent-2)] text-[var(--dial-accent-fg)]"
+                      : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]"
+                  }`}
+                >
+                  {copy.chord}
+                </button>
+              </div>
+
               <div
-                className="dial-recessed inline-flex flex-wrap gap-1 p-1"
+                className="dial-recessed grid grid-cols-2 gap-1 p-1 sm:order-1 sm:inline-flex sm:flex-wrap"
                 role="group"
                 aria-label="Synth patch presets"
               >
@@ -370,7 +419,7 @@ export function HeroStage({
                     type="button"
                     aria-pressed={activePresetId === preset.id}
                     onClick={() => applyPreset(preset)}
-                    className={`dial-btn dial-focus-ring cursor-pointer px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
+                    className={`dial-btn dial-hit-44 dial-focus-ring min-h-[36px] cursor-pointer px-2.5 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
                       activePresetId === preset.id
                         ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                         : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
@@ -379,42 +428,6 @@ export function HeroStage({
                     {preset.label}
                   </button>
                 ))}
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  aria-pressed={chordMode}
-                  onClick={() => {
-                    playSound("click");
-                    setChordMode((c) => !c);
-                  }}
-                  data-variant="hardware"
-                  className={`dial-btn dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1 border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
-                    chordMode
-                      ? "border-[var(--dial-accent-2)] bg-[var(--dial-accent-2)] text-[var(--dial-accent-fg)]"
-                      : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]"
-                  }`}
-                >
-                  {copy.chord}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={arpRunning}
-                  onClick={() => {
-                    playSound(arpRunning ? "toggle-off" : "toggle-on");
-                    setArpRunning((r) => !r);
-                  }}
-                  data-variant={arpRunning ? "primary" : "hardware"}
-                  className={`dial-btn dial-tactile dial-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 border px-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold uppercase transition-colors ${
-                    arpRunning
-                      ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
-                      : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
-                  }`}
-                >
-                  {arpRunning ? <StopIcon size={12} /> : <PlayIcon size={12} />}
-                  <span>{arpRunning ? copy.stopArp : copy.playArp}</span>
-                </button>
               </div>
             </div>
 

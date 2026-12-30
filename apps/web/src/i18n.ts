@@ -115,7 +115,7 @@ export const COPY: Record<Lang, CopyDict> = {
       ctaSecondary: "Open Studios",
       installHint:
         "Install any registry item directly via shadcn URL. MIT open-source; CLI/package ship via GitHub.",
-      deckTitle: "LIVE SYNTH INSTRUMENT · DL-02",
+      deckTitle: "SYNTH DL-02",
       deckHint: "Play keys (A–K), start ARP, twist knobs, or flip BOOST.",
       keysLabel: "KEYS (A–K / W·E·T·Y·U)",
       keysIdle: "CLICK KEYS OR PLAY ARP",
@@ -216,7 +216,7 @@ export const COPY: Record<Lang, CopyDict> = {
       ctaSecondary: "Vào Phòng Lab",
       installHint:
         "Cài trực tiếp từng mục qua URL shadcn Registry. Mã nguồn mở MIT; gói CLI phân phối qua GitHub.",
-      deckTitle: "NHẠC CỤ SYNTH TRỰC TIẾP · DL-02",
+      deckTitle: "SYNTH DL-02",
       deckHint: "Bấm phím (A–K), chạy ARP, xoay núm hoặc bật nắp BOOST.",
       keysLabel: "PHÍM SYNTH (A–K / W·E·T·Y·U)",
       keysIdle: "BẤM PHÍM HOẶC CHẠY ARP",

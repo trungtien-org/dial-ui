@@ -9,7 +9,7 @@ import {
 } from "../index";
 
 describe("Wave 7 Hardware Blocks (XYPad, ChannelStrip, TransportBar, ModulationMatrix)", () => {
-  it("XYPad supports keyboard arrows, axis locking, and center reset", () => {
+  it("XYPad supports keyboard arrows, Shift fine-tune, full axis lock cycle, and center reset", () => {
     const onChange = vi.fn();
     render(
       <DialProvider defaultSound={false}>
@@ -30,14 +30,89 @@ describe("Wave 7 Hardware Blocks (XYPad, ChannelStrip, TransportBar, ModulationM
     fireEvent.keyDown(pad, { key: "ArrowUp" });
     expect(onChange).toHaveBeenLastCalledWith({ x: 55, y: 55 });
 
-    // Lock X axis only -> ArrowUp should not change Y
+    // Shift+Arrow performs fine adjustment (step / 2 = 0.5)
+    fireEvent.keyDown(pad, { key: "ArrowLeft", shiftKey: true });
+    expect(onChange).toHaveBeenLastCalledWith({ x: 54.5, y: 55 });
+
+    // Lock X axis only -> ArrowUp should not change Y, ArrowRight changes X
     fireEvent.click(screen.getByRole("button", { name: /Axis lock: free/i }));
+    const callsAfterLockX = onChange.mock.calls.length;
     fireEvent.keyDown(pad, { key: "ArrowUp" });
-    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(onChange).toHaveBeenCalledTimes(callsAfterLockX);
+    fireEvent.keyDown(pad, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenLastCalledWith({ x: 60, y: 55 });
+
+    // Lock Y axis only -> ArrowRight should not change X, ArrowDown changes Y
+    fireEvent.click(screen.getByRole("button", { name: /Axis lock: x/i }));
+    const callsAfterLockY = onChange.mock.calls.length;
+    fireEvent.keyDown(pad, { key: "ArrowRight" });
+    expect(onChange).toHaveBeenCalledTimes(callsAfterLockY);
+    fireEvent.keyDown(pad, { key: "ArrowDown" });
+    expect(onChange).toHaveBeenLastCalledWith({ x: 60, y: 50 });
+
+    // Unlock back to free -> both axes move again
+    fireEvent.click(screen.getByRole("button", { name: /Axis lock: y/i }));
+    fireEvent.keyDown(pad, { key: "ArrowLeft" });
+    expect(onChange).toHaveBeenLastCalledWith({ x: 55, y: 50 });
 
     // Home resets to center
     fireEvent.keyDown(pad, { key: "Home" });
     expect(onChange).toHaveBeenLastCalledWith({ x: 50, y: 50 });
+  });
+
+  it("XYPad handles pointerdown -> pointermove -> pointercancel cleanly with springReturn and stops dragging", () => {
+    const onChange = vi.fn();
+    render(
+      <DialProvider defaultSound={false}>
+        <XYPad
+          label="MOD XY"
+          defaultValue={{ x: 50, y: 50 }}
+          springReturn
+          onValueChange={onChange}
+        />
+      </DialProvider>,
+    );
+
+    const pad = screen.getByRole("application", { name: /MOD XY/i });
+    const releaseSpy = vi.fn();
+    Object.defineProperty(pad, "getBoundingClientRect", {
+      value: () => ({
+        left: 0,
+        top: 0,
+        width: 200,
+        height: 200,
+        right: 200,
+        bottom: 200,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      }),
+    });
+    Object.defineProperty(pad, "setPointerCapture", { value: vi.fn() });
+    Object.defineProperty(pad, "hasPointerCapture", { value: () => true });
+    Object.defineProperty(pad, "releasePointerCapture", { value: releaseSpy });
+
+    const makePointer = (type: string, clientX: number, clientY: number) => {
+      const ev = new MouseEvent(type, { bubbles: true, cancelable: true, clientX, clientY });
+      Object.defineProperty(ev, "pointerId", { value: 1 });
+      return ev;
+    };
+
+    fireEvent(pad, makePointer("pointerdown", 160, 40));
+    expect(onChange).toHaveBeenLastCalledWith({ x: 80, y: 80 });
+
+    fireEvent(pad, makePointer("pointermove", 180, 20));
+    expect(onChange).toHaveBeenLastCalledWith({ x: 90, y: 90 });
+
+    // pointercancel must end drag, release capture, and snap back when springReturn=true
+    fireEvent(pad, makePointer("pointercancel", 180, 20));
+    expect(releaseSpy).toHaveBeenCalledWith(1);
+    expect(onChange).toHaveBeenLastCalledWith({ x: 50, y: 50 });
+
+    // Subsequent pointermove after pointercancel must NOT drag the puck
+    const callsAfterCancel = onChange.mock.calls.length;
+    fireEvent(pad, makePointer("pointermove", 20, 180));
+    expect(onChange).toHaveBeenCalledTimes(callsAfterCancel);
   });
 
   it("ChannelStrip toggles Mute/Solo/Rec and adjusts meter to 0 when muted", () => {

@@ -81,7 +81,7 @@ export function HardwareRack({
       {/* Top instrument mounting rail */}
       <div
         className={cn(
-          "flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dial-border)] px-4 py-2",
+          "flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 border-b border-[var(--dial-border)] px-3 py-2 sm:px-4",
           theme === "eurorack"
             ? "dial-brushed-metal bg-[var(--dial-recessed)]"
             : theme === "oscilloscope"
@@ -89,7 +89,7 @@ export function HardwareRack({
               : "bg-[var(--dial-recessed)]/85",
         )}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           {theme === "eurorack" ? (
             <SlottedScrew />
           ) : theme === "field" ? (
@@ -121,7 +121,7 @@ export function HardwareRack({
           {title && (
             <span
               className={cn(
-                "font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.1em] uppercase",
+                "whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.08em] uppercase",
                 theme === "oscilloscope" ? "text-[var(--dial-screen-fg)]" : "text-[var(--dial-fg)]",
               )}
             >
