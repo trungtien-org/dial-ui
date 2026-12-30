@@ -219,6 +219,24 @@ export function HeroStage({
   const noteTimerRef = React.useRef<number | null>(null);
   const arpStepRef = React.useRef<number>(0);
 
+  // Live snapshot ref so ARP interval & synchronous preset audition never read stale React state
+  const synthParamsRef = React.useRef({
+    waveform,
+    freq,
+    amp,
+    mod,
+    chordMode,
+    overdriveArmed,
+  });
+  synthParamsRef.current = {
+    waveform,
+    freq,
+    amp,
+    mod,
+    chordMode,
+    overdriveArmed,
+  };
+
   React.useEffect(() => {
     return () => {
       if (noteTimerRef.current !== null) {
@@ -228,59 +246,82 @@ export function HeroStage({
   }, []);
 
   const playSynthKey = React.useCallback(
-    (entry: { note: string; hz: number }, forceChord?: boolean) => {
+    (
+      entry: { note: string; hz: number },
+      override?: Partial<{
+        waveform: OscilloscopeWaveform;
+        freq: number;
+        amp: number;
+        mod: number;
+        chord: boolean;
+        overdriveArmed: boolean;
+      }>,
+    ) => {
+      const snap = synthParamsRef.current;
+      const effWave = override?.waveform ?? snap.waveform;
+      const effFreq = override?.freq ?? snap.freq;
+      const effAmp = override?.amp ?? snap.amp;
+      const effMod = override?.mod ?? snap.mod;
+      const effChord = override?.chord ?? snap.chordMode;
+      const effOverdrive = override?.overdriveArmed ?? snap.overdriveArmed;
+
       const oscType: OscillatorType =
-        waveform === "sawtooth"
+        effWave === "sawtooth"
           ? "sawtooth"
-          : waveform === "fm"
+          : effWave === "fm"
             ? "triangle"
-            : waveform === "lissajous"
+            : effWave === "lissajous"
               ? "square"
               : "sine";
-      const pitchHz = overdriveArmed ? entry.hz * 1.5 : entry.hz;
-      const cutoff = 700 + freq * 900 + mod * 1800;
-      const resonance = 2 + mod * 8;
-      const vol = Math.max(0.05, Math.min(0.24, amp * 0.2));
+      const pitchHz = effOverdrive ? entry.hz * 1.5 : entry.hz;
+      const cutoff = 700 + effFreq * 900 + effMod * 1800;
+      const resonance = 2 + effMod * 8;
+      // Honest gain: 0% is truly silent (no forced 0.05 floor)
+      const vol = effAmp <= 0 ? 0 : Math.min(0.24, effAmp * 0.2);
 
-      if (forceChord ?? chordMode) {
-        dialAudio.playChordTone({
-          frequencies: [pitchHz, pitchHz * 1.2599, pitchHz * 1.4983],
-          waveform: oscType,
-          cutoff,
-          resonance,
-          duration: 0.34,
-          volume: vol,
-        });
-      } else {
-        dialAudio.playSynthTone({
-          frequency: pitchHz,
-          waveform: oscType,
-          cutoff,
-          resonance,
-          duration: 0.28,
-          volume: vol,
-          detuneCents: 6,
-          subMix: overdriveArmed ? 0.28 : 0.16,
-        });
+      if (vol > 0) {
+        if (effChord) {
+          dialAudio.playChordTone({
+            frequencies: [pitchHz, pitchHz * 1.2599, pitchHz * 1.4983],
+            waveform: oscType,
+            cutoff,
+            resonance,
+            duration: 0.34,
+            volume: vol,
+          });
+        } else {
+          dialAudio.playSynthTone({
+            frequency: pitchHz,
+            waveform: oscType,
+            cutoff,
+            resonance,
+            duration: 0.28,
+            volume: vol,
+            detuneCents: 6,
+            subMix: effOverdrive ? 0.28 : 0.16,
+          });
+        }
       }
 
       setActiveNote(entry.note);
       setActiveHz(pitchHz);
-      setNoteImpulse(18);
+      setNoteImpulse(vol > 0 ? 18 : 0);
       if (noteTimerRef.current !== null) window.clearTimeout(noteTimerRef.current);
       noteTimerRef.current = window.setTimeout(() => {
         setActiveNote((curr) => (curr === entry.note ? null : curr));
         setNoteImpulse(0);
       }, 220);
     },
-    [amp, chordMode, freq, mod, overdriveArmed, waveform],
+    [],
   );
 
+  // Stable ARP clock: ONLY restarts when arpRunning or preset tempo/id changes.
+  // Twisting CUTOFF / GAIN / MOD or toggling CHORD smoothly shapes the next step without double-firing or jitter.
   React.useEffect(() => {
     if (!arpRunning) return;
+    const pattern = activePreset.arpPattern;
     const stepMs = Math.max(115, Math.round(60_000 / activePreset.bpm / 2));
     const fireStep = () => {
-      const pattern = activePreset.arpPattern;
       const idx = arpStepRef.current % pattern.length;
       const noteName = pattern[idx];
       const entry = NOTE_BY_NAME.get(noteName);
@@ -294,10 +335,19 @@ export function HeroStage({
     fireStep();
     const timer = window.setInterval(fireStep, stepMs);
     return () => window.clearInterval(timer);
-  }, [activePreset, arpRunning, playSynthKey]);
+  }, [activePreset.id, activePreset.bpm, activePreset.arpPattern, arpRunning, playSynthKey]);
 
   const applyPreset = (preset: SynthPatchPreset) => {
     playSound("detent", 0.6);
+    // Synchronously update ref before auditioning so first note ALWAYS uses the new preset's exact voice params
+    synthParamsRef.current = {
+      ...synthParamsRef.current,
+      waveform: preset.waveform,
+      freq: preset.freq,
+      amp: preset.amp,
+      mod: preset.mod,
+      chordMode: preset.chord,
+    };
     setActivePresetId(preset.id);
     setWaveform(preset.waveform);
     setFreq(preset.freq);
@@ -308,7 +358,15 @@ export function HeroStage({
     setArpStep(0);
     if (!arpRunning) {
       const firstNote = NOTE_BY_NAME.get(preset.arpPattern[0]);
-      if (firstNote) playSynthKey(firstNote, preset.chord);
+      if (firstNote) {
+        playSynthKey(firstNote, {
+          waveform: preset.waveform,
+          freq: preset.freq,
+          amp: preset.amp,
+          mod: preset.mod,
+          chord: preset.chord,
+        });
+      }
     }
   };
 
@@ -339,10 +397,11 @@ export function HeroStage({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [playSynthKey]);
 
-  const vuLevel = Math.min(
-    99,
-    Math.round(amp * 66 + (overdriveArmed ? 18 : 0) + mod * 10 + noteImpulse),
-  );
+  // Honest VU output: stays at 0 (-∞ dB) while idle or muted (GAIN = 0%); only meters active synth voice
+  const isAudible = Boolean(activeNote) && amp > 0;
+  const vuLevel = isAudible
+    ? Math.min(99, Math.round(amp * 66 + (overdriveArmed ? 18 : 0) + mod * 10 + noteImpulse))
+    : 0;
   const hzDisplay = (activeHz ?? freq * 165.4).toFixed(1);
 
   const eraScreenLabel =
@@ -455,15 +514,20 @@ export function HeroStage({
               <AcousticSpeakerGrille />
             </div>
 
-            {/* Primary Transport: PLAY ARP & CHORD (stacks cleanly on 1024px tablet so text never truncates) */}
+            {/* Primary Transport: Auto-Play Sequence (ARP) & CHORD */}
             <div className="flex flex-col gap-2">
               <span className="hidden dial-etched lg:inline">
-                {lang === "vi" ? "PHÁT & HỢP ÂM" : "TRANSPORT"}
+                {lang === "vi" ? "TỰ CHẠY NỐT · HỢP ÂM" : "AUTO-PLAY (ARP) · CHORD"}
               </span>
               <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 xl:grid-cols-2">
                 <button
                   type="button"
                   aria-pressed={arpRunning}
+                  title={
+                    lang === "vi"
+                      ? "Tự động phát lặp chuỗi nốt theo mẫu âm (Arpeggiator)"
+                      : "Automatically plays a repeating note pattern (Arpeggiator)"
+                  }
                   onClick={() => {
                     playSound(arpRunning ? "toggle-off" : "toggle-on");
                     setArpRunning((r) => !r);
@@ -583,13 +647,21 @@ export function HeroStage({
               <SevenSegmentDisplay value={hzDisplay} unit="Hz" size="sm" />
             </div>
 
-            {/* Compact Output Bus Meter (desktop tabletop deck; hidden on mobile pocket synth so keyboard stays above fold) */}
+            {/* Honest Output Bus Meter: 0 (-∞ dB) while idle, meters live synth voice on play */}
             <div className="hidden lg:block">
               <VuMeter
                 value={vuLevel}
-                rightValue={Math.max(10, vuLevel - 6)}
+                rightValue={vuLevel === 0 ? 0 : Math.max(4, vuLevel - 6)}
                 mode="led"
-                label={lang === "vi" ? "MỨC RA" : "OUTPUT"}
+                label={
+                  vuLevel === 0
+                    ? lang === "vi"
+                      ? "TÍN HIỆU RA · IM LẶNG"
+                      : "OUTPUT · IDLE"
+                    : lang === "vi"
+                      ? "TÍN HIỆU RA"
+                      : "OUTPUT"
+                }
                 className="border-[var(--dial-border)] bg-[var(--dial-surface)] shadow-none"
               />
             </div>
@@ -625,7 +697,7 @@ export function HeroStage({
               <RotaryKnob
                 label="GAIN"
                 value={amp}
-                min={0.15}
+                min={0}
                 max={1}
                 step={0.02}
                 color="accent-2"

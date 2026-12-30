@@ -121,7 +121,8 @@ export function ThemeConsole({ compact = false, className, ...props }: ThemeCons
             if (next) playSound("click");
           }}
           aria-pressed={sound}
-          aria-label={sound ? "Mute tactile audio" : "Enable tactile audio"}
+          aria-label={sound ? "Mute UI click SFX" : "Enable UI click SFX"}
+          title={sound ? "UI click SFX: ON (separate from synth audio)" : "UI click SFX: OFF (separate from synth audio)"}
           className={cn(
             "dial-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--dial-recessed-inner-radius)] border font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition-colors",
             compact ? "h-7 w-7 justify-center p-0 sm:h-7 sm:w-7" : "h-8 px-2",

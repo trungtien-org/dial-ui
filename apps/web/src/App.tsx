@@ -450,11 +450,11 @@ function ShowcaseShell({
                   <span>
                     {sound
                       ? lang === "vi"
-                        ? "Âm cơ khí: BẬT"
-                        : "Tactile SFX: ON"
+                        ? "Âm bấm nút: BẬT"
+                        : "UI Click SFX: ON"
                       : lang === "vi"
-                        ? "Âm cơ khí: TẮT"
-                        : "Tactile SFX: OFF"}
+                        ? "Âm bấm nút: TẮT"
+                        : "UI Click SFX: OFF"}
                   </span>
                 </button>
               </div>

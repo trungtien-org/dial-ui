@@ -116,7 +116,7 @@ export const COPY: Record<Lang, CopyDict> = {
       installHint:
         "Install any registry item directly via shadcn URL. MIT open-source; CLI and offline MCP ship via GitHub.",
       deckTitle: "DL-02 SYNTH",
-      deckHint: "Drag knobs, press keys A–K, or lift BOOST.",
+      deckHint: "Drag knobs, press keys A–K, or lift BOOST. Synth audio plays independently of header UI click SFX.",
       keysLabel: "KEYBOARD · A–K / W·E·T·Y·U",
       keysIdle: "PRESS ANY KEY OR PLAY ARP",
       playArp: "PLAY ARP",
@@ -209,19 +209,19 @@ export const COPY: Record<Lang, CopyDict> = {
     },
     hero: {
       eyebrow: "Nhạc cụ & Giao diện Phần cứng",
-      title: "Điều khiển phần cứng chơi trực tiếp cho React.",
+      title: "Chơi thử bộ tổng hợp âm thanh.",
       subtitle:
-        "Bấm phím đàn, xoay núm đồng trục hoặc chuyển qua 5 kỷ nguyên phần cứng ở chế độ Sáng và Tối.",
-      ctaPrimary: "Mở Ngăn Module",
-      ctaSecondary: "Vào Phòng Lab",
+        "Bấm phím đàn, xoay núm hoặc đổi 5 phong cách thiết bị cho giao diện React.",
+      ctaPrimary: "Xem thành phần",
+      ctaSecondary: "Mở Phòng Lab",
       installHint:
-        "Cài trực tiếp từng module qua URL shadcn Registry. Mã nguồn mở MIT; gói CLI và MCP offline phân phối qua GitHub.",
+        "Cài trực tiếp từng thành phần qua URL shadcn Registry. Mã nguồn mở MIT; gói CLI và MCP offline phân phối qua GitHub.",
       deckTitle: "DL-02 SYNTH",
-      deckHint: "Xoay núm, bấm phím A–K hoặc mở nắp BOOST.",
+      deckHint: "Xoay núm, bấm phím A–K hoặc mở nắp BOOST. Âm đàn phát khi chơi, tách riêng tiếng bấm nút ở thanh trên.",
       keysLabel: "BÀN PHÍM · A–K / W·E·T·Y·U",
-      keysIdle: "BẤM PHÍM HOẶC CHẠY ARP",
-      playArp: "CHẠY ARP",
-      stopArp: "DỪNG ARP",
+      keysIdle: "BẤM PHÍM HOẶC CHẠY NHỊP",
+      playArp: "CHẠY NHỊP",
+      stopArp: "DỪNG NHỊP",
       chord: "HỢP ÂM",
       inventoryNote:
         "Gồm 1 gói CSS nền tảng (dial-styles), 2 gói lõi (dial-provider, dial-icons), 66 Base UI & vi điều khiển và 49 khối phần cứng/ứng dụng.",

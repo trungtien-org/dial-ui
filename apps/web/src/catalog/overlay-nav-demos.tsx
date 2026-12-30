@@ -23,6 +23,7 @@ import {
   CollapsibleTrigger,
   CommandMenu,
   ContextMenu,
+  DialProvider,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -56,6 +57,7 @@ import {
   TooltipContent,
   TooltipTrigger,
   useDialToast,
+  type DialTheme,
 } from "dial-ui";
 import type { ShowcaseEntry } from "./types";
 
@@ -101,26 +103,74 @@ function BreadcrumbLive() {
 }
 
 function CommandMenuLive() {
-  const [lastCmd, setLastCmd] = React.useState("IDLE");
+  const [stageEra, setStageEra] = React.useState<DialTheme>("rams");
+  const [calibrated, setCalibrated] = React.useState(false);
+  const [patchBank, setPatchBank] = React.useState("INIT · 261.6 Hz");
+  const [audioEnabled, setAudioEnabled] = React.useState(false);
+
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3">
       <CommandMenu
         items={[
-          { id: "cal", label: "Calibrate Oscilloscope", group: "Scope", shortcut: "C", onSelect: () => setLastCmd("Calibrate Oscilloscope") },
-          { id: "era", label: "Switch Era to Eurorack", group: "Theme", shortcut: "E", onSelect: () => setLastCmd("Switch Era to Eurorack") },
-          { id: "patch", label: "Recall Patch Bank A-01", group: "Synth", shortcut: "P", onSelect: () => setLastCmd("Recall Patch Bank A-01") },
-          { id: "mute", label: "Toggle Procedural Audio", group: "Audio", shortcut: "M", onSelect: () => setLastCmd("Toggle Procedural Audio") },
+          {
+            id: "cal",
+            label: "Calibrate Oscilloscope",
+            group: "Scope",
+            shortcut: "C",
+            onSelect: () => setCalibrated(true),
+          },
+          {
+            id: "era",
+            label: "Switch Era to Eurorack",
+            group: "Theme",
+            shortcut: "E",
+            onSelect: () => setStageEra("eurorack"),
+          },
+          {
+            id: "patch",
+            label: "Recall Patch Bank A-01",
+            group: "Synth",
+            shortcut: "P",
+            onSelect: () => setPatchBank("A-01 · 440.0 Hz · SAW"),
+          },
+          {
+            id: "mute",
+            label: "Toggle Procedural Audio",
+            group: "Audio",
+            shortcut: "M",
+            onSelect: () => setAudioEnabled((v) => !v),
+          },
         ]}
       />
-      <div role="status" className="dial-recessed px-3 py-1.5 font-mono text-xs text-[var(--dial-fg)]">
-        LAST COMMAND: {lastCmd}
-      </div>
+      <DialProvider
+        target="self"
+        theme={stageEra}
+        mode={stageEra === "eurorack" ? "dark" : "light"}
+        defaultSound={false}
+        className="dial-panel flex flex-wrap items-center justify-between gap-2 px-3 py-2 font-mono text-xs"
+      >
+        <span data-testid="cmd-era">ERA: {stageEra.toUpperCase()}</span>
+        <span data-testid="cmd-patch">PATCH: {patchBank}</span>
+        <span data-testid="cmd-cal">DC: {calibrated ? "0.00V CAL" : "±0.14V"}</span>
+        <span data-testid="cmd-audio">SFX: {audioEnabled ? "ON" : "OFF"}</span>
+      </DialProvider>
     </div>
   );
 }
 
 function ContextAndMenubarLive({ lang }: { lang: "en" | "vi" }) {
-  const [lastAction, setLastAction] = React.useState("READY");
+  const [modules, setModules] = React.useState<string[]>(["VCO-01", "VCF-02"]);
+  const [scopeMode, setScopeMode] = React.useState<"TIME" | "X-Y">("TIME");
+  const [showGraticule, setShowGraticule] = React.useState(true);
+  const [storedCount, setStoredCount] = React.useState(0);
+
+  const addPatch = () => setModules((prev) => [...prev, `MOD-0${prev.length + 1}`]);
+  const duplicateLast = () =>
+    setModules((prev) =>
+      prev.length > 0 ? [...prev, `${prev[prev.length - 1]}-B`] : ["VCO-01"],
+    );
+  const removeLast = () => setModules((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev));
+
   return (
     <div className="flex flex-col gap-2.5">
       <Menubar
@@ -129,84 +179,184 @@ function ContextAndMenubarLive({ lang }: { lang: "en" | "vi" }) {
             id: "file",
             label: "Patch",
             items: [
-              { id: "new", label: "New Patch", shortcut: "⌘N", onSelect: () => setLastAction("Patch → New Patch") },
-              { id: "save", label: "Store Bank", shortcut: "⌘S", onSelect: () => setLastAction("Patch → Store Bank") },
+              { id: "new", label: "Add Module", shortcut: "⌘N", onSelect: addPatch },
+              {
+                id: "save",
+                label: "Store Bank",
+                shortcut: "⌘S",
+                onSelect: () => setStoredCount(modules.length),
+              },
               { id: "sep", divider: true },
-              { id: "reset", label: "Erase Slot", danger: true, onSelect: () => setLastAction("Patch → Erase Slot") },
+              { id: "reset", label: "Remove Last Slot", danger: true, onSelect: removeLast },
             ],
           },
           {
             id: "view",
             label: "Scope",
             items: [
-              { id: "xy", label: "Lissajous X-Y", onSelect: () => setLastAction("Scope → Lissajous X-Y") },
-              { id: "grid", label: "Toggle Graticule", onSelect: () => setLastAction("Scope → Toggle Graticule") },
+              {
+                id: "xy",
+                label: "Toggle Lissajous X-Y",
+                onSelect: () => setScopeMode((m) => (m === "TIME" ? "X-Y" : "TIME")),
+              },
+              {
+                id: "grid",
+                label: "Toggle Graticule",
+                onSelect: () => setShowGraticule((g) => !g),
+              },
             ],
           },
         ]}
       />
       <ContextMenu
         items={[
-          { id: "cal", label: "Calibrate Channel", shortcut: "C", onSelect: () => setLastAction("Context → Calibrate Channel") },
-          { id: "dup", label: "Duplicate Module", shortcut: "⌘D", onSelect: () => setLastAction("Context → Duplicate Module") },
+          { id: "dup", label: "Duplicate Module", shortcut: "⌘D", onSelect: duplicateLast },
+          {
+            id: "xy",
+            label: "Switch Scope X-Y",
+            shortcut: "X",
+            onSelect: () => setScopeMode((m) => (m === "TIME" ? "X-Y" : "TIME")),
+          },
           { id: "sep", divider: true },
-          { id: "del", label: "Unplug & Remove", danger: true, onSelect: () => setLastAction("Context → Unplug & Remove") },
+          { id: "del", label: "Unplug & Remove", danger: true, onSelect: removeLast },
         ]}
       >
-        <div className="dial-recessed border border-dashed border-[var(--dial-border-strong)] p-4 text-center font-mono text-xs text-[var(--dial-muted)]">
-          {lang === "vi" ? "Nhấn chuột phải tại đây để mở ContextMenu" : "Right-click this rack bay for ContextMenu"}
+        <div
+          className={`dial-recessed flex flex-col gap-2 border border-dashed border-[var(--dial-border-strong)] p-3 font-mono text-xs ${
+            showGraticule ? "dial-graticule" : ""
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--dial-muted)]">
+            <span>
+              {lang === "vi" ? "Chuột phải để mở ContextMenu" : "Right-click rack bay for ContextMenu"}
+            </span>
+            <span data-testid="ctx-scope">
+              MODE: {scopeMode} · GRID: {showGraticule ? "ON" : "OFF"} · SAVED: {storedCount}
+            </span>
+          </div>
+          <div data-testid="ctx-modules" className="flex flex-wrap gap-1.5">
+            {modules.map((m, idx) => (
+              <span
+                key={`${m}-${idx}`}
+                className="rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--dial-fg)]"
+              >
+                {m}
+              </span>
+            ))}
+          </div>
         </div>
       </ContextMenu>
-      <div role="status" className="dial-recessed px-3 py-1.5 font-mono text-xs text-[var(--dial-fg)]">
-        ACTION: {lastAction}
-      </div>
     </div>
   );
 }
 
 function DropdownMenuLive() {
-  const [lastAction, setLastAction] = React.useState("None");
+  const [peakDb, setPeakDb] = React.useState<number | null>(-1.4);
+  const [snapshots, setSnapshots] = React.useState<Array<{ id: number; peak: string }>>([]);
+  const [exportedFile, setExportedFile] = React.useState<string | null>(null);
+
+  const exportCalibrationJson = () => {
+    const payload = {
+      demo: "local-calibration-export",
+      peakDb: peakDb === null ? "-inf" : peakDb,
+      snapshots,
+    };
+    const json = JSON.stringify(payload, null, 2);
+    try {
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dial-calibration.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      setExportedFile(`dial-calibration.json (${blob.size} B)`);
+    } catch {
+      setExportedFile("Export unavailable");
+    }
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button size="sm" variant="hardware" />}>
-          Bus Actions ▾
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem onClick={() => setLastAction("Telemetry snapshot captured")}>
-            Snapshot Telemetry
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setLastAction("Calibration JSON staged")}>
-            Export Calibration JSON
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setLastAction("Peak hold markers cleared")}>
-            Reset Peak Hold
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <span role="status" className="font-mono text-xs text-[var(--dial-muted)]">
-        STATUS: <strong className="text-[var(--dial-fg)]">{lastAction}</strong>
-      </span>
+    <div className="flex flex-col gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button size="sm" variant="hardware" />}>
+            Bus Actions ▾
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem
+              onClick={() =>
+                setSnapshots((prev) => [
+                  ...prev,
+                  { id: prev.length + 1, peak: peakDb === null ? "-∞ dB" : `${peakDb.toFixed(1)} dB` },
+                ])
+              }
+            >
+              Snapshot Telemetry
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={exportCalibrationJson}>
+              Export Calibration JSON
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setPeakDb(null)}>
+              Reset Peak Hold
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {peakDb === null && (
+          <Button size="sm" variant="secondary" onClick={() => setPeakDb(-1.4)}>
+            Drive Peak (-1.4 dB)
+          </Button>
+        )}
+      </div>
+
+      <div className="dial-recessed flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 font-mono text-xs">
+        <span data-testid="dd-peak">
+          PEAK HOLD: <strong>{peakDb === null ? "-∞ dB" : `${peakDb.toFixed(1)} dB`}</strong>
+        </span>
+        <span data-testid="dd-snaps">SNAPSHOTS: {snapshots.length}</span>
+        {exportedFile && <span data-testid="dd-export">FILE: {exportedFile}</span>}
+      </div>
     </div>
   );
 }
 
 function DialogLive() {
   const [open, setOpen] = React.useState(false);
-  const [commits, setCommits] = React.useState(0);
+  const [committedMv, setCommittedMv] = React.useState(0);
+  const [draftMv, setDraftMv] = React.useState("0");
+
+  const openDialog = () => {
+    setDraftMv(String(committedMv));
+    setOpen(true);
+  };
+
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger render={<Button size="sm" variant="hardware" />}>
+        <DialogTrigger render={<Button size="sm" variant="hardware" onClick={openDialog} />}>
           Open Calibration Dialog
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>1V/Octave Calibration</DialogTitle>
             <DialogDescription>
-              Verify voltage tracking across channels 1 through 4 before saving to local EEPROM demo state.
+              Edit CH1 trim offset (mV) and commit to local EEPROM demo state, or cancel to discard.
             </DialogDescription>
           </DialogHeader>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="eeprom-trim-mv" className="dial-etched">
+              CH1 TRIM OFFSET (mV)
+            </label>
+            <input
+              id="eeprom-trim-mv"
+              type="number"
+              min={-50}
+              max={50}
+              value={draftMv}
+              onChange={(e) => setDraftMv(e.target.value)}
+              className="dial-recessed h-9 px-3 font-mono text-xs text-[var(--dial-fg)]"
+            />
+          </div>
           <DialogFooter>
             <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>
               Cancel
@@ -215,7 +365,10 @@ function DialogLive() {
               variant="primary"
               size="sm"
               onClick={() => {
-                setCommits((c) => c + 1);
+                const parsed = Number(draftMv);
+                if (Number.isFinite(parsed)) {
+                  setCommittedMv(Math.max(-50, Math.min(50, parsed)));
+                }
                 setOpen(false);
               }}
             >
@@ -224,8 +377,8 @@ function DialogLive() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <span role="status" className="font-mono text-xs text-[var(--dial-muted)]">
-        EEPROM: <strong className="text-[var(--dial-fg)]">{commits > 0 ? `COMMITTED #${commits}` : "UNSAVED"}</strong>
+      <span data-testid="dialog-eeprom" role="status" className="font-mono text-xs text-[var(--dial-muted)]">
+        EEPROM CH1 TRIM: <strong className="text-[var(--dial-fg)]">{committedMv >= 0 ? `+${committedMv}` : committedMv} mV</strong>
       </span>
     </div>
   );
