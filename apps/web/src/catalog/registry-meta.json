@@ -330,6 +330,49 @@
       }
     ]
   },
+  "avatar-group": {
+    "name": "avatar-group",
+    "type": "registry:ui",
+    "title": "AvatarGroup",
+    "description": "Stacked operator and engineer callsign bezel group with concentric ring overlap and tabular +N overflow counter.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "members",
+        "optional": false,
+        "type": "readonly AvatarGroupMember[]",
+        "description": ""
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "description": "Maximum visible avatars before collapsing into +N badge"
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "size",
+        "optional": true,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": ""
+      },
+      {
+        "interfaceName": "AvatarGroupProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "avatar": {
     "name": "avatar",
     "type": "registry:ui",
@@ -492,6 +535,57 @@
       }
     ]
   },
+  "callout": {
+    "name": "callout",
+    "type": "registry:ui",
+    "title": "TechCallout",
+    "description": "Compact technical instrument callout for voltage rails, signal advisories, and calibration notes with single-layer hairline border.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "TechCalloutProps",
+        "name": "tone",
+        "optional": true,
+        "type": "TechCalloutTone",
+        "description": ""
+      },
+      {
+        "interfaceName": "TechCalloutProps",
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "TechCalloutProps",
+        "name": "code",
+        "optional": true,
+        "type": "string",
+        "description": "Optional etched technical spec tag (e.g. \"±12V RAIL\", \"48V PHANTOM\")"
+      },
+      {
+        "interfaceName": "TechCalloutProps",
+        "name": "dismissible",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "TechCalloutProps",
+        "name": "onDismiss",
+        "optional": true,
+        "type": "() => void",
+        "description": ""
+      }
+    ]
+  },
   "card": {
     "name": "card",
     "type": "registry:ui",
@@ -630,6 +724,64 @@
       "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
     ],
     "props": []
+  },
+  "color-swatch-picker": {
+    "name": "color-swatch-picker",
+    "type": "registry:ui",
+    "title": "ColorSwatchPicker",
+    "description": "Tactile anodized chassis and LED phosphor color swatch picker with milled rings, arrow-key navigation, and Web Audio detent.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "ColorSwatchPickerProps",
+        "name": "swatches",
+        "optional": true,
+        "type": "readonly HardwareSwatch[]",
+        "description": ""
+      },
+      {
+        "interfaceName": "ColorSwatchPickerProps",
+        "name": "value",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "ColorSwatchPickerProps",
+        "name": "defaultValue",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "ColorSwatchPickerProps",
+        "name": "onValueChange",
+        "optional": true,
+        "type": "(swatchId: string, swatch: HardwareSwatch) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ColorSwatchPickerProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "ColorSwatchPickerProps",
+        "name": "silent",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
   },
   "combobox": {
     "name": "combobox",
@@ -802,6 +954,64 @@
         "name": "className",
         "optional": true,
         "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "copy-field": {
+    "name": "copy-field",
+    "type": "registry:ui",
+    "title": "CopyField",
+    "description": "One-tap hardware serial, patch preset, or CLI command copy field with recessed monospace readout and accessible live confirmation.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "value",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": "Optional prefix badge (e.g. \"SN\", \"PRESET\", \"CLI\")"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "copyLabel",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "copiedLabel",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "screen",
+        "optional": true,
+        "type": "boolean",
+        "description": "Render inside a dark OLED/CRT screen surface"
+      },
+      {
+        "interfaceName": "CopyFieldProps",
+        "name": "onCopy",
+        "optional": true,
+        "type": "(value: string) => void",
         "description": ""
       }
     ]
@@ -983,6 +1193,64 @@
         "name": "align",
         "optional": true,
         "type": "\"start\" | \"center\" | \"end\"",
+        "description": ""
+      }
+    ]
+  },
+  "empty-state": {
+    "name": "empty-state",
+    "type": "registry:ui",
+    "title": "EmptyState",
+    "description": "Clean hardware standby empty state surface with status semantics, technical icon bezel, and optional action controls.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "description",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "code",
+        "optional": true,
+        "type": "string",
+        "description": "Optional etched standby telemetry code (e.g. \"STANDBY · NO SIGNAL\")"
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "icon",
+        "optional": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "action",
+        "optional": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "interfaceName": "EmptyStateProps",
+        "name": "secondaryAction",
+        "optional": true,
+        "type": "React.ReactNode",
         "description": ""
       }
     ]
@@ -1210,6 +1478,78 @@
       }
     ]
   },
+  "inline-edit": {
+    "name": "inline-edit",
+    "type": "registry:ui",
+    "title": "InlineEdit",
+    "description": "In-place engraved faceplate label editor with Enter save, Escape cancel, and mobile-safe typography.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "value",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "defaultValue",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "onSave",
+        "optional": true,
+        "type": "(nextValue: string) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "prefix",
+        "optional": true,
+        "type": "string",
+        "description": "Etched prefix legend (e.g. \"CH 01\")"
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "placeholder",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "maxLength",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "InlineEditProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "input-group": {
     "name": "input-group",
     "type": "registry:ui",
@@ -1327,8 +1667,31 @@
   "layout-primitives": {
     "name": "layout-primitives",
     "type": "registry:ui",
-    "title": "AspectRatio & EmptyState",
-    "description": "Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot.",
+    "title": "AspectRatio & Layout Primitives",
+    "description": "Calibrated AspectRatio instrument viewport (with re-exported EmptyState diagnostic bay placeholder).",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+      "https://trungtien-org.github.io/dial-ui/r/empty-state.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "AspectRatioProps",
+        "name": "ratio",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      }
+    ]
+  },
+  "number-stepper": {
+    "name": "number-stepper",
+    "type": "registry:ui",
+    "title": "PrecisionStepper",
+    "description": "Calibrated numeric hardware stepper (- / tabular-nums value / +) with press-and-hold acceleration, Shift 10x stepping, and Web Audio ticks.",
     "dependencies": [
       "clsx",
       "tailwind-merge"
@@ -1339,45 +1702,80 @@
     ],
     "props": [
       {
-        "interfaceName": "AspectRatioProps",
-        "name": "ratio",
+        "interfaceName": "PrecisionStepperProps",
+        "name": "value",
         "optional": true,
         "type": "number",
         "description": ""
       },
       {
-        "interfaceName": "EmptyStateProps",
-        "name": "icon",
+        "interfaceName": "PrecisionStepperProps",
+        "name": "defaultValue",
         "optional": true,
-        "type": "React.ReactNode",
+        "type": "number",
         "description": ""
       },
       {
-        "interfaceName": "EmptyStateProps",
-        "name": "code",
+        "interfaceName": "PrecisionStepperProps",
+        "name": "min",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "PrecisionStepperProps",
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "PrecisionStepperProps",
+        "name": "step",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "PrecisionStepperProps",
+        "name": "precision",
+        "optional": true,
+        "type": "number",
+        "description": "Decimal digits to display in tabular-nums readout"
+      },
+      {
+        "interfaceName": "PrecisionStepperProps",
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "description": "Optional unit suffix (e.g. \"BPM\", \"Hz\", \"dB\", \"%\")"
+      },
+      {
+        "interfaceName": "PrecisionStepperProps",
+        "name": "label",
         "optional": true,
         "type": "string",
         "description": ""
       },
       {
-        "interfaceName": "EmptyStateProps",
-        "name": "title",
-        "optional": false,
-        "type": "string",
+        "interfaceName": "PrecisionStepperProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
         "description": ""
       },
       {
-        "interfaceName": "EmptyStateProps",
-        "name": "description",
+        "interfaceName": "PrecisionStepperProps",
+        "name": "silent",
         "optional": true,
-        "type": "string",
+        "type": "boolean",
         "description": ""
       },
       {
-        "interfaceName": "EmptyStateProps",
-        "name": "action",
+        "interfaceName": "PrecisionStepperProps",
+        "name": "onValueChange",
         "optional": true,
-        "type": "React.ReactNode",
+        "type": "(value: number) => void",
         "description": ""
       }
     ]
@@ -1581,6 +1979,77 @@
       }
     ]
   },
+  "rating": {
+    "name": "rating",
+    "type": "registry:ui",
+    "title": "SignalRating",
+    "description": "1-to-5 LED/dB hardware signal level rating selector with arrow-key navigation, hover preview, tabular readout, and Web Audio detent.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "value",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "defaultValue",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "max",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "onValueChange",
+        "optional": true,
+        "type": "(value: number) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "scaleLabels",
+        "optional": true,
+        "type": "readonly string[]",
+        "description": "Optional scale labels per bar (defaults to dB calibration marks)"
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "readOnly",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "SignalRatingProps",
+        "name": "silent",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
   "resizable": {
     "name": "resizable",
     "type": "registry:ui",
@@ -1696,6 +2165,20 @@
         "description": ""
       }
     ]
+  },
+  "segmented-control": {
+    "name": "segmented-control",
+    "type": "registry:ui",
+    "title": "SegmentedSwitch",
+    "description": "Multi-position hardware selector switch with transform-driven sliding thumb indicator, arrow-key navigation, and optional Web Audio detent.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": []
   },
   "select": {
     "name": "select",
@@ -1822,6 +2305,92 @@
     ],
     "props": []
   },
+  "slide-to-confirm": {
+    "name": "slide-to-confirm",
+    "type": "registry:ui",
+    "title": "SafetySlideSwitch",
+    "description": "Cockpit and modular synth safety slide-to-confirm interlock: 1:1 drag committing at >=82% width with held thumb scale(0.9), spring-back, and keyboard fallback.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "confirmedLabel",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "threshold",
+        "optional": true,
+        "type": "number",
+        "description": "Fraction of travel required to commit (default 0.82)"
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "confirmed",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "defaultConfirmed",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "onConfirm",
+        "optional": true,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "onReset",
+        "optional": true,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "resettable",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "tone",
+        "optional": true,
+        "type": "\"accent\" | \"danger\" | \"warning\"",
+        "description": ""
+      },
+      {
+        "interfaceName": "SafetySlideSwitchProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
   "slider": {
     "name": "slider",
     "type": "registry:ui",
@@ -1843,6 +2412,77 @@
       }
     ]
   },
+  "sparkline": {
+    "name": "sparkline",
+    "type": "registry:ui",
+    "title": "OscSparkline",
+    "description": "Zero-dependency miniature SVG waveform and telemetry sparkline with pointer/keyboard scrub and tabular-nums point readout.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "data",
+        "optional": false,
+        "type": "readonly number[]",
+        "description": ""
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "unit",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "tone",
+        "optional": true,
+        "type": "OscSparklineTone",
+        "description": ""
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "labels",
+        "optional": true,
+        "type": "readonly string[]",
+        "description": "Optional point timestamps or channel indices"
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "showBaseline",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "OscSparklineProps",
+        "name": "interactive",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
   "spinner": {
     "name": "spinner",
     "type": "registry:ui",
@@ -1858,6 +2498,56 @@
         "name": "size",
         "optional": true,
         "type": "number",
+        "description": ""
+      }
+    ]
+  },
+  "status-dot": {
+    "name": "status-dot",
+    "type": "registry:ui",
+    "title": "StatusLed",
+    "description": "Machined hardware bezel status LED (power, signal, clip, standby, fault) with crisp optical dome and non-color state label.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "StatusLedProps",
+        "name": "status",
+        "optional": true,
+        "type": "StatusLedTone",
+        "description": ""
+      },
+      {
+        "interfaceName": "StatusLedProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": "Human-readable status text (ensures state is never conveyed by color alone)"
+      },
+      {
+        "interfaceName": "StatusLedProps",
+        "name": "code",
+        "optional": true,
+        "type": "string",
+        "description": "Optional short telemetry code (e.g. \"48kHz\", \"+4dBu\")"
+      },
+      {
+        "interfaceName": "StatusLedProps",
+        "name": "pulse",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "StatusLedProps",
+        "name": "size",
+        "optional": true,
+        "type": "\"sm\" | \"md\"",
         "description": ""
       }
     ]

@@ -4,6 +4,33 @@ All notable changes to **`dial-ui`** (`@trungtien-org/dial-ui` & `@trungtien-org
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] — 2026-12-30
+
+### Added
+- **12 Tactile Hardware Micro-Components** (standalone `@registry` items, full EN/VI live showcase demos, `/docs/:slug` pages, and Vitest coverage):
+  1. `SegmentedSwitch` (`segmented-control`): Multi-position hardware selector switch with transform-driven sliding thumb, zero first-paint slide, arrow-key navigation, and Web Audio detent.
+  2. `PrecisionStepper` (`number-stepper`): Calibrated numeric stepper (`− / tabular-nums value / +`) with press-and-hold acceleration, Shift 10× stepping, and keyboard spinbutton support.
+  3. `StatusLed` (`status-dot`): Machined hardware bezel status LED (`power`, `signal`, `clip`, `standby`, `fault`) with crisp optical dome and accessible `role="status"` text label.
+  4. `TechCallout` (`callout`): Compact technical annotation and voltage/signal advisory banner with single hairline border and optional dismiss.
+  5. `CopyField` (`copy-field`): One-tap serial / patch preset / CLI command copy field with recessed mono readout and `aria-live="polite"` confirmation.
+  6. `InlineEdit` (`inline-edit`): In-place engraved faceplate label editor supporting `Enter` save, `Escape` cancel, and mobile-safe typography.
+  7. `AvatarGroup` (`avatar-group`): Stacked operator callsign bezel group with concentric rings and `tabular-nums` `+N` overflow counter.
+  8. `SignalRating` (`rating`): 1–5 LED/dB signal level selector with arrow-key navigation, hover preview, and Web Audio detent.
+  9. `OscSparkline` (`sparkline`): Zero-dependency miniature SVG waveform sparkline with pointer & keyboard scrub and `tabular-nums` point readout.
+  10. `SafetySlideSwitch` (`slide-to-confirm`): Cockpit/synth safety slide-to-confirm interlock committing at `>= 82%` travel (or `>= 65%` fast flick), held thumb `scale(0.9)`, spring-back, and full keyboard fallback.
+  11. `ColorSwatchPicker` (`color-swatch-picker`): Tactile anodized chassis and LED phosphor color swatch picker with milled rings and arrow-key navigation.
+  12. `EmptyState` (`empty-state`): Clean hardware standby panel with `role="status"`, icon housing, and optional actions.
+- **Home Micro-Components Hardware Bench (`MicroBenchSection`)**: Interactive live workbench showcasing the 12 new tactile controls on the landing page with clean two-layer surface discipline.
+
+### Changed
+- **Surface Theming, Alignment, Tactile Controls, View Choreography & Responsive Polish**:
+  - Added `color-scheme: light/dark` tokens and one-frame transition-storm suppression in `DialProvider` when switching eras/modes.
+  - Added concentric inner radius (`--dial-inner-radius`), canonical motion duration/easing tokens (`120 / 180 / 280 / 410ms`), and calibrated press detents (`0.97` buttons, `0.94` chips/steppers, `0.90` held drag handles, grounded `1.0` ghost/tabs/rows).
+  - Added asymmetric open/close view choreography for `Dialog`, `AlertDialog`, `Popover`, `Sheet`, and `Drawer` with `prefers-reduced-motion` instant snap.
+  - Refactored `FiveErasShowcase` to 100% semantic `--dial-*` tokens inside scoped `<DialProvider target="self">` machines — eliminating all hardcoded hex classes, fractional pixels, and `transition-all` while preserving all 5 unmistakable physical eras.
+  - Enforced `overflow-x: clip`, `min-h-dvh`, `min-w-0`, coarse-pointer `>= 44px` touch targets, and `>= 16px` mobile inputs across UI primitives and showcase shell.
+  - Expanded registry to **`114` items** (`3` base, `66` UI, `45` blocks) with **`113 / 113` (100.0%)** live showcase coverage and **6 / 6 strict craft checkers = `0` issues** across `packages/ui/src` and `apps/web/src`.
+
 ## [2.3.0] — 2026-12-29
 
 ### Added

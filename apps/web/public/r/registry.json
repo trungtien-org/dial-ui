@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@trungtien-org/dial-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "homepage": "https://trungtien-org.github.io/dial-ui",
   "items": [
     {
@@ -231,6 +231,26 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Stacked operator and engineer callsign bezel group with concentric ring overlap and tabular +N overflow counter.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/avatar-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -324,6 +344,27 @@
           "path": "dial-ui/components/calendar.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/dial/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "TechCallout",
+      "description": "Compact technical instrument callout for voltage rails, signal advisories, and calibration notes with single-layer hairline border.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/callout.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/callout.tsx"
         }
       ]
     },
@@ -423,6 +464,27 @@
       ]
     },
     {
+      "name": "color-swatch-picker",
+      "type": "registry:ui",
+      "title": "ColorSwatchPicker",
+      "description": "Tactile anodized chassis and LED phosphor color swatch picker with milled rings, arrow-key navigation, and Web Audio detent.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/color-swatch-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/color-swatch-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -483,6 +545,27 @@
           "path": "dial-ui/components/context-menu.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/dial/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "CopyField",
+      "description": "One-tap hardware serial, patch preset, or CLI command copy field with recessed monospace readout and accessible live confirmation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/copy-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/copy-field.tsx"
         }
       ]
     },
@@ -569,6 +652,27 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Clean hardware standby empty state surface with status semantics, technical icon bezel, and optional action controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "FileDropzone",
@@ -628,6 +732,27 @@
           "path": "dial-ui/components/hover-card.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/dial/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit",
+      "description": "In-place engraved faceplate label editor with Enter save, Escape cancel, and mobile-safe typography.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/inline-edit.tsx"
         }
       ]
     },
@@ -726,8 +851,29 @@
     {
       "name": "layout-primitives",
       "type": "registry:ui",
-      "title": "AspectRatio & EmptyState",
-      "description": "Calibrated AspectRatio instrument viewport and EmptyState diagnostic bay placeholder with CTA slot.",
+      "title": "AspectRatio & Layout Primitives",
+      "description": "Calibrated AspectRatio instrument viewport (with re-exported EmptyState diagnostic bay placeholder).",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+        "https://trungtien-org.github.io/dial-ui/r/empty-state.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/layout-primitives.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/layout-primitives.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "PrecisionStepper",
+      "description": "Calibrated numeric hardware stepper (- / tabular-nums value / +) with press-and-hold acceleration, Shift 10x stepping, and Web Audio ticks.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -738,9 +884,9 @@
       ],
       "files": [
         {
-          "path": "dial-ui/components/layout-primitives.tsx",
+          "path": "dial-ui/components/number-stepper.tsx",
           "type": "registry:ui",
-          "target": "src/components/ui/dial/layout-primitives.tsx"
+          "target": "src/components/ui/dial/number-stepper.tsx"
         }
       ]
     },
@@ -843,6 +989,26 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "SignalRating",
+      "description": "1-to-5 LED/dB hardware signal level rating selector with arrow-key navigation, hover preview, tabular readout, and Web Audio detent.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/rating.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -900,6 +1066,26 @@
           "path": "dial-ui/components/secret-field.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/dial/secret-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedSwitch",
+      "description": "Multi-position hardware selector switch with transform-driven sliding thumb indicator, arrow-key navigation, and optional Web Audio detent.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/segmented-control.tsx"
         }
       ]
     },
@@ -980,6 +1166,27 @@
       ]
     },
     {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "SafetySlideSwitch",
+      "description": "Cockpit and modular synth safety slide-to-confirm interlock: 1:1 drag committing at >=82% width with held thumb scale(0.9), spring-back, and keyboard fallback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/slide-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/slide-to-confirm.tsx"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -999,6 +1206,26 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "OscSparkline",
+      "description": "Zero-dependency miniature SVG waveform and telemetry sparkline with pointer/keyboard scrub and tabular-nums point readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1012,6 +1239,26 @@
           "path": "dial-ui/components/spinner.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/dial/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "StatusLed",
+      "description": "Machined hardware bezel status LED (power, signal, clip, standby, fault) with crisp optical dome and non-color state label.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+      ],
+      "files": [
+        {
+          "path": "dial-ui/components/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/dial/status-dot.tsx"
         }
       ]
     },

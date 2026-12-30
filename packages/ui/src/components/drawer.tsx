@@ -77,14 +77,14 @@ export function Drawer({
             type="button"
             aria-label="Dismiss drawer"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
+            className="dial-overlay-backdrop fixed inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
           />
           <div
             className={cn(
               "dial-panel-elevated relative z-10 flex flex-col gap-4 p-5",
               side === "bottom"
-                ? "mt-auto w-full rounded-b-none rounded-t-[var(--dial-radius-lg)] border-b-0"
-                : "ml-auto h-full w-[min(92vw,420px)] rounded-r-none border-r-0",
+                ? "dial-drawer-bottom mt-auto w-full rounded-b-none rounded-t-[var(--dial-radius-lg)] border-b-0"
+                : "dial-sheet-right ml-auto h-full w-[min(92vw,420px)] rounded-r-none border-r-0",
               className,
             )}
           >

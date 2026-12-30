@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-field",
+  "type": "registry:ui",
+  "title": "CopyField",
+  "description": "One-tap hardware serial, patch preset, or CLI command copy field with recessed monospace readout and accessible live confirmation.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+    "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/copy-field.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/dial/copy-field.tsx",
+      "content": "/**\n * @registry\n * name=\"copy-field\"\n * type=\"ui\"\n * title=\"CopyField\"\n * description=\"One-tap hardware serial, patch preset, or CLI command copy field with recessed monospace readout and accessible live confirmation.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { CheckIcon, CopyIcon } from \"@/components/ui/dial/icons/DialIcon\";\nimport { cn } from \"@/lib/dial/cn\";\nimport { useDial } from \"@/components/ui/dial/dial-provider\";\n\nexport interface CopyFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onCopy\"> {\n  value: string;\n  /** Optional prefix badge (e.g. \"SN\", \"PRESET\", \"CLI\") */\n  label?: string;\n  copyLabel?: string;\n  copiedLabel?: string;\n  /** Render inside a dark OLED/CRT screen surface */\n  screen?: boolean;\n  onCopy?: (value: string) => void;\n}\n\nexport function CopyField({\n  value,\n  label,\n  copyLabel = \"COPY\",\n  copiedLabel = \"COPIED\",\n  screen = false,\n  onCopy,\n  className,\n  ...props\n}: CopyFieldProps) {\n  const { playSound } = useDial();\n  const [copied, setCopied] = React.useState(false);\n  const timerRef = React.useRef<number | null>(null);\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current !== null && typeof window !== \"undefined\") {\n        window.clearTimeout(timerRef.current);\n      }\n    };\n  }, []);\n\n  const handleCopy = () => {\n    if (typeof navigator !== \"undefined\" && navigator.clipboard?.writeText) {\n      void navigator.clipboard.writeText(value).catch(() => {});\n    }\n    playSound(\"click\");\n    setCopied(true);\n    onCopy?.(value);\n    if (typeof window !== \"undefined\") {\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current);\n      timerRef.current = window.setTimeout(() => setCopied(false), 1600);\n    }\n  };\n\n  return (\n    <div\n      className={cn(\n        \"flex min-w-0 items-center justify-between gap-2 p-1.5 pl-3\",\n        screen ? \"dial-screen\" : \"dial-recessed\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 items-center gap-2\">\n        {label && (\n          <span\n            className={cn(\n              \"shrink-0 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.08em] uppercase\",\n              screen ? \"text-[var(--dial-screen-accent)]\" : \"text-[var(--dial-muted)]\",\n            )}\n          >\n            {label}\n          </span>\n        )}\n        <code\n          className={cn(\n            \"dial-tabular min-w-0 flex-1 truncate font-[family-name:var(--dial-font-mono)] text-xs font-semibold\",\n            screen ? \"text-[var(--dial-screen-fg)]\" : \"text-[var(--dial-fg)]\",\n          )}\n          title={value}\n        >\n          {value}\n        </code>\n      </div>\n\n      <button\n        type=\"button\"\n        onClick={handleCopy}\n        aria-label={copied ? copiedLabel : `${copyLabel} ${label ?? \"value\"}`}\n        className={cn(\n          \"dial-btn dial-tactile dial-focus-ring inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--dial-inner-radius)] border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.06em] uppercase\",\n          copied\n            ? \"border-[var(--dial-success)] bg-[var(--dial-success)] text-white\"\n            : \"border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]\",\n        )}\n      >\n        {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}\n        <span>{copied ? copiedLabel : copyLabel}</span>\n      </button>\n\n      <span className=\"sr-only\" aria-live=\"polite\">\n        {copied ? `${value} copied` : \"\"}\n      </span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

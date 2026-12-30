@@ -23,12 +23,12 @@ export interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof
 export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
   ({ className, side = "right", children, ...props }, ref) => (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
+      <BaseDialog.Backdrop className="dial-overlay-backdrop fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
       <BaseDialog.Popup
         ref={ref}
         className={cn(
           "dial-panel-elevated fixed top-0 bottom-0 z-50 flex w-[min(92vw,400px)] flex-col rounded-none p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]",
-          side === "right" ? "right-0 border-l" : "left-0 border-r",
+          side === "right" ? "dial-sheet-right right-0 border-l" : "dial-sheet-left left-0 border-r",
           className,
         )}
         {...props}

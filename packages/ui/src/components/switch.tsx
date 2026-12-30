@@ -43,7 +43,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           className={cn(
             "pointer-events-none block h-4.5 w-4.5 rounded-full border border-[var(--dial-border-strong)]",
             "bg-[var(--dial-surface-elevated)] shadow-[0_1px_3px_rgba(0,0,0,0.3)]",
-            "transition-transform duration-150 translate-x-0 data-[checked]:translate-x-5",
+            "transition-transform duration-[410ms] [transition-timing-function:var(--dial-ease-glide)] translate-x-0 data-[checked]:translate-x-5 group-active:scale-x-110",
           )}
         />
       </BaseSwitch.Root>

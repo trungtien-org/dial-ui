@@ -279,7 +279,8 @@ export function DetentFader({
           <div
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute left-1/2 flex h-7 w-9 -translate-x-1/2 translate-y-1/2 flex-col items-center justify-between overflow-hidden border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] py-1 transition-shadow duration-150",
+              "pointer-events-none absolute left-1/2 flex h-7 w-9 -translate-x-1/2 translate-y-1/2 flex-col items-center justify-between overflow-hidden border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] py-1 transition-[transform,box-shadow] duration-150",
+              dragging && "scale-[0.9]",
               capRadiusClass,
             )}
             style={{

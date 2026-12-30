@@ -30,7 +30,7 @@ function runCli(args, stdinText = "", cwd = REPO_ROOT) {
   });
 }
 
-test("CLI --version matches package.json (2.3.0)", async () => {
+test("CLI --version matches package.json (2.4.0)", async () => {
   if (!fs.existsSync(CLI_BIN)) return;
   const res = await runCli(["--version"], "", os.tmpdir());
   assert.equal(res.code, 0, res.stderr);
@@ -64,7 +64,7 @@ test("CLI works standalone from /tmp outside monorepo (list, skill list, add dry
   }
 });
 
-test("MCP stdio server works standalone from /tmp and returns 102+ components and 8 skills", async () => {
+test("MCP stdio server works standalone from /tmp and returns 114+ components and 8 skills", async () => {
   if (!fs.existsSync(CLI_BIN)) return;
 
   const messages = [
@@ -107,9 +107,28 @@ test("MCP stdio server works standalone from /tmp and returns 102+ components an
   assert.match(lines[2].result.content[0].text, /oscilloscope/);
 
   const listPayload = JSON.parse(lines[3].result.content[0].text);
-  assert.ok(listPayload.total >= 102, `Expected >= 102 registry items, got ${listPayload.total}`);
+  assert.ok(listPayload.total >= 114, `Expected >= 114 registry items, got ${listPayload.total}`);
   const names = new Set(listPayload.items.map((i) => i.name));
-  for (const expected of ["field-recorder", "action-button", "data-table", "ai-agent-card", "hardware-404", "save-slots"]) {
+  for (const expected of [
+    "field-recorder",
+    "action-button",
+    "data-table",
+    "ai-agent-card",
+    "hardware-404",
+    "save-slots",
+    "segmented-control",
+    "number-stepper",
+    "status-dot",
+    "callout",
+    "copy-field",
+    "inline-edit",
+    "avatar-group",
+    "rating",
+    "sparkline",
+    "slide-to-confirm",
+    "color-swatch-picker",
+    "empty-state",
+  ]) {
     assert.ok(names.has(expected), `Missing registry item: ${expected}`);
   }
 
@@ -124,7 +143,7 @@ test("Registry JSON integrity: 0 relative ../ imports, 100% full-URL registryDep
     .readdirSync(REGISTRY_DIR)
     .filter((f) => f.endsWith(".json") && f !== "registry.json");
 
-  assert.ok(files.length >= 102, `Expected >= 102 registry JSON files, got ${files.length}`);
+  assert.ok(files.length >= 114, `Expected >= 114 registry JSON files, got ${files.length}`);
 
   for (const file of files) {
     const item = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, file), "utf8"));

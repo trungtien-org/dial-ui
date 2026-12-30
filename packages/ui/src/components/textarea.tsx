@@ -19,7 +19,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       ref={ref}
       className={cn(
         screen ? "dial-screen" : "dial-recessed",
-        "min-h-[88px] w-full resize-y px-3 py-2.5 text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] transition-colors",
+        "min-h-[88px] w-full min-w-0 resize-y px-3 py-2.5 text-base sm:text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] transition-colors",
         "focus-visible:border-[var(--dial-accent)] focus-visible:ring-2 focus-within:ring-[var(--dial-accent)]/40",
         "disabled:cursor-not-allowed disabled:opacity-50",
         screen

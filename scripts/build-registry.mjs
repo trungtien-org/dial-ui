@@ -27,7 +27,7 @@ const PUBLIC_SKILLS_DIR = path.join(PUBLIC_DIR, "skills");
 const WEB_CATALOG_META = path.join(ROOT, "apps", "web", "src", "catalog", "registry-meta.json");
 
 const ROOT_PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-const VERSION = ROOT_PKG.version || "2.3.0";
+const VERSION = ROOT_PKG.version || "2.4.0";
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";

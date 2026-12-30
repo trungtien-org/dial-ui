@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-group",
+  "type": "registry:ui",
+  "title": "AvatarGroup",
+  "description": "Stacked operator and engineer callsign bezel group with concentric ring overlap and tabular +N overflow counter.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/avatar-group.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/dial/avatar-group.tsx",
+      "content": "/**\n * @registry\n * name=\"avatar-group\"\n * type=\"ui\"\n * title=\"AvatarGroup\"\n * description=\"Stacked operator and engineer callsign bezel group with concentric ring overlap and tabular +N overflow counter.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/dial/cn\";\n\nexport interface AvatarGroupMember {\n  id: string;\n  name: string;\n  initials: string;\n  role?: string;\n  src?: string;\n  status?: \"online\" | \"busy\" | \"offline\";\n}\n\nexport interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {\n  members: readonly AvatarGroupMember[];\n  /** Maximum visible avatars before collapsing into +N badge */\n  max?: number;\n  size?: \"sm\" | \"md\" | \"lg\";\n  label?: string;\n}\n\nconst SIZE_MAP = {\n  sm: { box: \"h-8 w-8 text-[11px] tracking-tight\", overlap: \"-space-x-1\", dot: \"h-2 w-2\" },\n  md: { box: \"h-9 w-9 text-xs\", overlap: \"-space-x-1.5\", dot: \"h-2.5 w-2.5\" },\n  lg: { box: \"h-11 w-11 text-sm\", overlap: \"-space-x-2\", dot: \"h-3 w-3\" },\n} as const;\n\nexport function AvatarGroup({\n  members,\n  max = 4,\n  size = \"md\",\n  label = \"Active operators\",\n  className,\n  ...props\n}: AvatarGroupProps) {\n  const safeMax = Math.max(1, max);\n  const visible = members.slice(0, safeMax);\n  const overflow = Math.max(0, members.length - visible.length);\n  const dim = SIZE_MAP[size];\n\n  return (\n    <div\n      role=\"group\"\n      aria-label={`${label} (${members.length})`}\n      className={cn(\"inline-flex items-center\", dim.overlap, className)}\n      {...props}\n    >\n      {visible.map((member) => {\n        const statusTone =\n          member.status === \"online\"\n            ? \"bg-[var(--dial-success)]\"\n            : member.status === \"busy\"\n              ? \"bg-[var(--dial-warning)]\"\n              : member.status === \"offline\"\n                ? \"bg-[var(--dial-muted)]\"\n                : null;\n\n        return (\n          <span\n            key={member.id}\n            title={member.role ? `${member.name} — ${member.role}` : member.name}\n            className=\"relative inline-flex shrink-0\"\n          >\n            <span\n              className={cn(\n                \"inline-flex items-center justify-center overflow-hidden rounded-full border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] font-[family-name:var(--dial-font-mono)] font-bold text-[var(--dial-fg)] ring-2 ring-[var(--dial-surface)] shadow-[var(--dial-shadow)]\",\n                dim.box,\n              )}\n            >\n              {member.src ? (\n                <img\n                  src={member.src}\n                  alt={member.name}\n                  className=\"h-full w-full object-cover\"\n                />\n              ) : (\n                <span aria-label={member.name}>{member.initials.slice(0, 2).toUpperCase()}</span>\n              )}\n            </span>\n            {statusTone && (\n              <span\n                aria-hidden=\"true\"\n                className={cn(\n                  \"absolute right-0 bottom-0 rounded-full border border-[var(--dial-surface)]\",\n                  dim.dot,\n                  statusTone,\n                )}\n              />\n            )}\n          </span>\n        );\n      })}\n\n      {overflow > 0 && (\n        <span\n          title={`+${overflow} more`}\n          className={cn(\n            \"dial-tabular relative inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--dial-border-strong)] bg-[var(--dial-recessed)] font-[family-name:var(--dial-font-mono)] font-bold text-[var(--dial-fg)] ring-2 ring-[var(--dial-surface)]\",\n            dim.box,\n          )}\n        >\n          +{overflow}\n        </span>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

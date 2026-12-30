@@ -21,7 +21,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, prefixLabel, unit, screen = false, type = "text", ...props }, ref) => {
     const baseClasses = cn(
-      "h-9 w-full bg-transparent px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]/70 disabled:cursor-not-allowed disabled:opacity-50",
+      "h-9 w-full min-w-0 bg-transparent px-3 text-base sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)] placeholder:text-[var(--dial-muted)]/70 disabled:cursor-not-allowed disabled:opacity-50",
       screen
         ? "font-[family-name:var(--dial-font-mono)] text-[var(--dial-screen-fg)] dial-tabular"
         : "text-[var(--dial-fg)]",
@@ -35,7 +35,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           className={cn(
             "dial-input",
             screen ? "dial-screen" : "dial-recessed",
-            "h-9 w-full px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--dial-accent)] focus-visible:border-[var(--dial-accent)] disabled:cursor-not-allowed disabled:opacity-50",
+            "h-9 w-full min-w-0 px-3 text-base sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--dial-accent)] focus-visible:border-[var(--dial-accent)] disabled:cursor-not-allowed disabled:opacity-50",
             screen
               ? "font-[family-name:var(--dial-font-mono)] text-[var(--dial-screen-fg)] placeholder:text-[var(--dial-screen-fg)]/45 dial-tabular"
               : "text-[var(--dial-fg)] placeholder:text-[var(--dial-muted)]/75",

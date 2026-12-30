@@ -26,7 +26,7 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
       <BasePopover.Positioner sideOffset={sideOffset} align={align} className="z-50">
         <BasePopover.Popup
           ref={ref}
-          className={cn("dial-panel-elevated w-72 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]", className)}
+          className={cn("dial-panel-elevated dial-popover-surface w-72 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]", className)}
           {...props}
         />
       </BasePopover.Positioner>

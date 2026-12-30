@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "EmptyState",
+  "description": "Clean hardware standby empty state surface with status semantics, technical icon bezel, and optional action controls.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+    "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+  ],
+  "files": [
+    {
+      "path": "dial-ui/components/empty-state.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/dial/empty-state.tsx",
+      "content": "/**\n * @registry\n * name=\"empty-state\"\n * type=\"ui\"\n * title=\"EmptyState\"\n * description=\"Clean hardware standby empty state surface with status semantics, technical icon bezel, and optional action controls.\"\n * dependencies=\"clsx,tailwind-merge\"\n */\n\nimport * as React from \"react\";\nimport { OscilloscopeIcon } from \"@/components/ui/dial/icons/DialIcon\";\nimport { cn } from \"@/lib/dial/cn\";\n\nexport interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {\n  title: string;\n  description?: string;\n  /** Optional etched standby telemetry code (e.g. \"STANDBY · NO SIGNAL\") */\n  code?: string;\n  icon?: React.ReactNode;\n  action?: React.ReactNode;\n  secondaryAction?: React.ReactNode;\n}\n\nexport function EmptyState({\n  title,\n  description,\n  code = \"STANDBY · IDLE\",\n  icon,\n  action,\n  secondaryAction,\n  className,\n  ...props\n}: EmptyStateProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-live=\"polite\"\n      className={cn(\n        \"flex w-full flex-col items-center justify-center gap-3 rounded-[var(--dial-panel-radius)] border border-dashed border-[var(--dial-border-strong)] bg-[var(--dial-recessed)]/50 px-6 py-8 text-center\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"flex h-11 w-11 items-center justify-center rounded-full border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-muted)] shadow-[var(--dial-shadow)]\"\n      >\n        {icon ?? <OscilloscopeIcon size={20} />}\n      </div>\n\n      <div className=\"flex max-w-md flex-col items-center gap-1\">\n        {code && <span className=\"dial-etched\">{code}</span>}\n        <h3 className=\"font-[family-name:var(--dial-font-display)] text-base font-bold text-[var(--dial-fg)]\">\n          {title}\n        </h3>\n        {description && (\n          <p className=\"text-xs leading-relaxed text-[var(--dial-muted)]\">{description}</p>\n        )}\n      </div>\n\n      {(action || secondaryAction) && (\n        <div className=\"mt-1 flex flex-wrap items-center justify-center gap-2\">\n          {action}\n          {secondaryAction}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}
