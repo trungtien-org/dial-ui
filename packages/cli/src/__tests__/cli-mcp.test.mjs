@@ -107,10 +107,14 @@ test("MCP stdio server works standalone from /tmp and returns 114+ components an
   assert.match(lines[2].result.content[0].text, /oscilloscope/);
 
   const listPayload = JSON.parse(lines[3].result.content[0].text);
-  assert.ok(listPayload.total >= 114, `Expected >= 114 registry items, got ${listPayload.total}`);
+  assert.ok(listPayload.total >= 118, `Expected >= 118 registry items, got ${listPayload.total}`);
   const names = new Set(listPayload.items.map((i) => i.name));
   for (const expected of [
     "field-recorder",
+    "xy-pad",
+    "channel-strip",
+    "transport-bar",
+    "modulation-matrix",
     "action-button",
     "data-table",
     "ai-agent-card",
@@ -143,7 +147,7 @@ test("Registry JSON integrity: 0 relative ../ imports, 100% full-URL registryDep
     .readdirSync(REGISTRY_DIR)
     .filter((f) => f.endsWith(".json") && f !== "registry.json");
 
-  assert.ok(files.length >= 114, `Expected >= 114 registry JSON files, got ${files.length}`);
+  assert.ok(files.length >= 118, `Expected >= 118 registry JSON files, got ${files.length}`);
 
   for (const file of files) {
     const item = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, file), "utf8"));

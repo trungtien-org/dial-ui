@@ -4,6 +4,22 @@ All notable changes to **`dial-ui`** (`@trungtien-org/dial-ui` & `@trungtien-org
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — Wave 7 Experience & Direct-Link Reliability
+
+### Added
+- **Static HTTP 200 Route Emission (`apps/web/vite.config.ts`) & Verification (`scripts/verify-static-routes.mjs`)**: Emits real static HTML entrypoints (`<route>.html` + `<route>/index.html`) with route-specific `<title>`, `<meta name="description">`, `<link rel="canonical">`, and OpenGraph tags for all public pages and all `118` `/docs/:slug` & `/docs/components/:slug` routes (including `/docs/dial-styles`), plus a non-redirecting hydrated `404.html` so unknown paths return genuine HTTP 404 without SPA fallback hacks.
+- **4 Signature Tactile Hardware Blocks** (bringing registry total to **`118` items**: `3` foundation + `66` UI & micro-components + `49` hardware & app blocks, `117/117` live UI/block demos):
+  1. `XYPad` (`xy-pad`): 2D vector modulation pad with crosshair trail, axis locking (`XY` / `X` / `Y`), optional spring-return, and Arrow/Shift keyboard fine-tuning.
+  2. `ChannelStrip` (`channel-strip`): Mixing console strip combining Trim/Pan rotary knobs, illuminated `M` / `S` / `R` switches, unity-detent vertical fader, and 12-segment LED meter.
+  3. `TransportBar` (`transport-bar`): Standalone DAW/sequencer transport bar with Rewind, Stop, Play/Pause, Record, Loop, Metronome click, live `BAR:BEAT:TICK` timecode, BPM stepper, and Tap Tempo.
+  4. `ModulationMatrix` (`modulation-matrix`): Bipolar synth routing grid (`Sources × Destinations`) with `-100%..+100%` center-zero bars, keyboard arrow adjustments, Bypass, and Clear.
+- **Ranked Catalog Search (`apps/web/src/catalog/search.ts`)**: Strict priority ranking (`exact name/slug > prefix/word/substring > hardware alias > category > description`) with aliases for `PatchBay`, `LevelMeter`, `FrequencyAnalyzer`, `SignalRouter`, `XYPad`, `ChannelStrip`, `TransportBar`, and `ModulationMatrix`, plus full filter reset and `EmptyState`.
+
+### Changed
+- **Single-Tier Desktop Header & Mobile Above-the-Fold Synth**: Removed the redundant top telemetry bar, condensed desktop navigation into a single `61px` topbar and mobile into a `78.5px` header with native era selector, and elevated the playable `HeroStage` synth instrument above the fold on `390×844` mobile with zero clipping across `1440`, `390`, and `320` viewports.
+- **Calm Documentation Surface & Real-Data Inventory Breakdown**: Separated calm technical documentation typography on `/docs/:slug` from the isolated hardware preview stage (adding a Light/Dark preview toggle), added `/docs/dial-styles`, persisted `theme`/`mode`/`lang` in `localStorage`, and replaced all hardcoded counts with live `INVENTORY_STATS` clarifying foundation vs UI vs blocks vs icons.
+- **Upgraded Studios & Templates**: Integrated `XYPad` + `ModulationMatrix` into the Modular Patch Synth Studio and `TransportBar` + 4× `ChannelStrip` into the Audio Mastering Console template.
+
 ## [2.4.0] — 2026-12-30
 
 ### Added

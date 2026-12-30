@@ -2903,6 +2903,188 @@
       }
     ]
   },
+  "channel-strip": {
+    "name": "channel-strip",
+    "type": "registry:block",
+    "title": "ChannelStrip",
+    "description": "Studio mixing console channel strip combining input gain trim, pan encoder, illuminated Mute/Solo/Rec switches, vertical unity-detent fader, and segmented LED peak meter.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/detent-fader.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json",
+      "https://trungtien-org.github.io/dial-ui/r/rotary-knob.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "description": "Channel scribble name (e.g. \"DRUMS\", \"SYNTH 1\")"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "channelNumber",
+        "optional": true,
+        "type": "string",
+        "description": "Channel slot index badge (e.g. \"01\")"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "level",
+        "optional": true,
+        "type": "number",
+        "description": "Fader level in [0..100] (75 = 0 dB unity)"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "defaultLevel",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "onLevelChange",
+        "optional": true,
+        "type": "(level: number) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "pan",
+        "optional": true,
+        "type": "number",
+        "description": "Pan in [-50..50] (0 = Center)"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "defaultPan",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "onPanChange",
+        "optional": true,
+        "type": "(pan: number) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "gainDb",
+        "optional": true,
+        "type": "number",
+        "description": "Input trim in [-12..+24] dB"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "defaultGainDb",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "onGainChange",
+        "optional": true,
+        "type": "(gainDb: number) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "muted",
+        "optional": true,
+        "type": "boolean",
+        "description": "Mute state"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "defaultMuted",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "onMutedChange",
+        "optional": true,
+        "type": "(muted: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "solo",
+        "optional": true,
+        "type": "boolean",
+        "description": "Solo state"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "defaultSolo",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "onSoloChange",
+        "optional": true,
+        "type": "(solo: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "armed",
+        "optional": true,
+        "type": "boolean",
+        "description": "Record-arm state"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "defaultArmed",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "onArmedChange",
+        "optional": true,
+        "type": "(armed: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "meterLevel",
+        "optional": true,
+        "type": "number",
+        "description": "Live meter level [0..100]; defaults to derived level when unmuted"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "color",
+        "optional": true,
+        "type": "\"accent\" | \"accent-2\" | \"accent-3\" | \"accent-4\"",
+        "description": "Accent channel color"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "description": "Disable all strip controls"
+      },
+      {
+        "interfaceName": "ChannelStripProps",
+        "name": "className",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "control-center": {
     "name": "control-center",
     "type": "registry:block",
@@ -3644,6 +3826,81 @@
       {
         "interfaceName": "MarketingShowcaseProps",
         "name": "headline",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "modulation-matrix": {
+    "name": "modulation-matrix",
+    "type": "registry:block",
+    "title": "ModulationMatrix",
+    "description": "Bipolar synth modulation routing matrix mapping modulation sources (LFO, ENV, VEL, XY) to target destinations with click/arrow bipolar depth cells (-100%..+100%), bypass, and clear controls.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "sources",
+        "optional": true,
+        "type": "string[]",
+        "description": "Row labels representing modulation sources"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "destinations",
+        "optional": true,
+        "type": "string[]",
+        "description": "Column labels representing modulation destinations"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "values",
+        "optional": true,
+        "type": "Record<string, number>",
+        "description": "Controlled routing depths keyed by `${source}->${destination}`"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "defaultValues",
+        "optional": true,
+        "type": "Record<string, number>",
+        "description": "Initial uncontrolled depths"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "onValuesChange",
+        "optional": true,
+        "type": "(next: Record<string, number>) => void",
+        "description": "Fired whenever a cell depth changes"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "title",
+        "optional": true,
+        "type": "string",
+        "description": "Matrix header title"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "step",
+        "optional": true,
+        "type": "number",
+        "description": "Step increment for keyboard adjustments (default 10)"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "description": "Disable interaction"
+      },
+      {
+        "interfaceName": "ModulationMatrixProps",
+        "name": "className",
         "optional": true,
         "type": "string",
         "description": ""
@@ -4499,6 +4756,152 @@
       }
     ]
   },
+  "transport-bar": {
+    "name": "transport-bar",
+    "type": "registry:block",
+    "title": "TransportBar",
+    "description": "Standalone DAW and hardware sequencer transport bar with Rewind, Stop, Play/Pause, Record, Loop, Metronome, live tabular timecode, BPM stepper, and Tap Tempo.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "playing",
+        "optional": true,
+        "type": "boolean",
+        "description": "Controlled playing state"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "defaultPlaying",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "onPlayingChange",
+        "optional": true,
+        "type": "(playing: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "recording",
+        "optional": true,
+        "type": "boolean",
+        "description": "Controlled recording state"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "defaultRecording",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "onRecordingChange",
+        "optional": true,
+        "type": "(recording: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "loop",
+        "optional": true,
+        "type": "boolean",
+        "description": "Loop toggle"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "defaultLoop",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "onLoopChange",
+        "optional": true,
+        "type": "(loop: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "metronome",
+        "optional": true,
+        "type": "boolean",
+        "description": "Metronome click toggle"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "defaultMetronome",
+        "optional": true,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "onMetronomeChange",
+        "optional": true,
+        "type": "(enabled: boolean) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "bpm",
+        "optional": true,
+        "type": "number",
+        "description": "Tempo in BPM (40..240)"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "defaultBpm",
+        "optional": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "onBpmChange",
+        "optional": true,
+        "type": "(bpm: number) => void",
+        "description": ""
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "timeSignature",
+        "optional": true,
+        "type": "string",
+        "description": "Time signature label (e.g. \"4/4\")"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "onRewind",
+        "optional": true,
+        "type": "() => void",
+        "description": "Callback when Return-to-Zero / Rewind is pressed"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "description": "Disable controls"
+      },
+      {
+        "interfaceName": "TransportBarProps",
+        "name": "className",
+        "optional": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "uptime-heatmap": {
     "name": "uptime-heatmap",
     "type": "registry:block",
@@ -4601,6 +5004,138 @@
         "name": "stations",
         "optional": true,
         "type": "WeatherStation[]",
+        "description": ""
+      }
+    ]
+  },
+  "xy-pad": {
+    "name": "xy-pad",
+    "type": "registry:block",
+    "title": "XYPad",
+    "description": "Tactile 2D vector modulation pad with pointer-capture drag, phosphor crosshair trail, optional spring-return, axis locking, keyboard arrows with Shift fine-tuning, and Web Audio feedback.",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://trungtien-org.github.io/dial-ui/r/dial-icons.json",
+      "https://trungtien-org.github.io/dial-ui/r/dial-provider.json"
+    ],
+    "props": [
+      {
+        "interfaceName": "XYPadProps",
+        "name": "value",
+        "optional": true,
+        "type": "XYPoint",
+        "description": "Controlled 2D coordinates"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "defaultValue",
+        "optional": true,
+        "type": "XYPoint",
+        "description": "Initial uncontrolled 2D coordinates"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "onValueChange",
+        "optional": true,
+        "type": "(next: XYPoint) => void",
+        "description": "Callback fired when X or Y changes"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "minX",
+        "optional": true,
+        "type": "number",
+        "description": "Minimum X value (default 0)"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "maxX",
+        "optional": true,
+        "type": "number",
+        "description": "Maximum X value (default 100)"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "minY",
+        "optional": true,
+        "type": "number",
+        "description": "Minimum Y value (default 0)"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "maxY",
+        "optional": true,
+        "type": "number",
+        "description": "Maximum Y value (default 100)"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "step",
+        "optional": true,
+        "type": "number",
+        "description": "Step increment for snapping and keyboard nudges (default 1)"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "label",
+        "optional": true,
+        "type": "string",
+        "description": "Panel heading label"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "xLabel",
+        "optional": true,
+        "type": "string",
+        "description": "Label for horizontal X axis"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "yLabel",
+        "optional": true,
+        "type": "string",
+        "description": "Label for vertical Y axis"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "xUnit",
+        "optional": true,
+        "type": "string",
+        "description": "Optional unit suffix for X readout"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "yUnit",
+        "optional": true,
+        "type": "string",
+        "description": "Optional unit suffix for Y readout"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "springReturn",
+        "optional": true,
+        "type": "boolean",
+        "description": "Return smoothly to center on pointer release"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "height",
+        "optional": true,
+        "type": "number",
+        "description": "Surface height in pixels (default 196)"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean",
+        "description": "Disable interaction"
+      },
+      {
+        "interfaceName": "XYPadProps",
+        "name": "className",
+        "optional": true,
+        "type": "string",
         "description": ""
       }
     ]

@@ -1,20 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-dial-theme="rams" data-dial-mode="light">
   <head>
     <meta charset="UTF-8" />
-    <title>dial-ui — Redirecting...</title>
-    <script>
-      (function () {
-        var l = window.location;
-        var base = l.pathname.indexOf("/dial-ui") === 0 ? "/dial-ui/" : "/";
-        var rel = l.pathname.slice(base.length).replace(/^\/+/, "");
-        var target =
-          base +
-          "?spa=" +
-          encodeURIComponent("/" + rel + l.search + l.hash);
-        l.replace(target);
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Not Found · dial-ui</title>
+    <meta name="robots" content="noindex" />
   </head>
-  <body></body>
+  <body>
+    <main style="font-family: system-ui, sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1.25rem;">
+      <h1>404 — Signal Path Not Found</h1>
+      <p>The requested route does not exist on dial-ui.</p>
+      <p><a href="/dial-ui/">Return to dial-ui Overview</a></p>
+    </main>
+  </body>
 </html>

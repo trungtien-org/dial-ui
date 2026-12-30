@@ -1,12 +1,14 @@
 import * as React from "react";
 import {
   AnnunciatorPanel,
+  ChannelStrip,
   DetentFader,
   DialPad,
   EncoderBank,
   FieldRecorder,
   HardwareRack,
   LedIndicator,
+  ModulationMatrix,
   OscilloscopeCanvas,
   PatchCableBoard,
   RotaryKnob,
@@ -15,10 +17,13 @@ import {
   StepSequencer,
   ThemeConsole,
   ToggleGuardSwitch,
+  TransportBar,
   VuMeter,
+  XYPad,
   type EncoderParam,
   type PatchConnection,
   type PatchPort,
+  type XYPoint,
 } from "dial-ui";
 import type { ShowcaseEntry } from "./types";
 
@@ -91,6 +96,20 @@ function EncoderBankLive() {
 function DialPadLive() {
   const [val, setVal] = React.useState("440.0");
   return <DialPad value={val} onChange={setVal} />;
+}
+
+function XYPadLive() {
+  const [pt, setPt] = React.useState<XYPoint>({ x: 62, y: 48 });
+  return <XYPad value={pt} onValueChange={setPt} xLabel="CUTOFF" yLabel="RESO" />;
+}
+
+function ChannelStripLive() {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <ChannelStrip name="SYNTH" channelNumber="01" defaultLevel={78} color="accent" />
+      <ChannelStrip name="DRUMS" channelNumber="02" defaultLevel={66} color="accent-2" />
+    </div>
+  );
 }
 
 export const HARDWARE_DEMOS: ShowcaseEntry[] = [
@@ -282,6 +301,48 @@ export const HARDWARE_DEMOS: ShowcaseEntry[] = [
     descVi: "Máy ghi âm di động lấy cảm hứng TP-7 với cuộn băng quay thật, nút REC/PLAY/STOP, thanh đo VU 16 đoạn và phát lại bản ghi synth Web Audio.",
     jsx: `<FieldRecorder modelLabel="TP-7 FIELD RECORDER" initialMemo="MEMO 01 · TAPE A" />`,
     render: () => <FieldRecorder />,
+  },
+  {
+    slug: "xy-pad",
+    title: "XYPad",
+    type: "block",
+    category: "hardware",
+    descEn: "2D vector modulation pad with crosshair trail, axis locking, optional spring-return, and keyboard fine-tuning.",
+    descVi: "Bàn điều chế vector 2D có tâm ngắm, vệt chuyển động, khóa trục X/Y, hồi tâm lò xo và chỉnh tinh bằng bàn phím.",
+    jsx: `<XYPad xLabel="CUTOFF" yLabel="RESO" defaultValue={{ x: 62, y: 48 }} />`,
+    render: () => <XYPadLive />,
+  },
+  {
+    slug: "channel-strip",
+    title: "ChannelStrip",
+    type: "block",
+    category: "hardware",
+    descEn: "Mixing console strip combining Trim/Pan rotary knobs, Mute/Solo/Rec switches, unity-detent fader, and 12-segment LED meter.",
+    descVi: "Dải kênh bàn trộn âm thanh gồm núm Trim/Pan, công tắc Mute/Solo/Rec, cần trượt detent 0dB và cột LED 12 đoạn.",
+    jsx: `<ChannelStrip name="SYNTH" channelNumber="01" defaultLevel={78} />`,
+    render: () => <ChannelStripLive />,
+  },
+  {
+    slug: "transport-bar",
+    title: "TransportBar",
+    type: "block",
+    category: "hardware",
+    wide: true,
+    descEn: "DAW & sequencer transport bar with Rewind, Stop, Play/Pause, Record, Loop, Metronome, live bar:beat timecode, BPM stepper, and Tap Tempo.",
+    descVi: "Thanh điều khiển phát DAW/sequencer gồm Tua đầu, Dừng, Phát/Tạm dừng, Thu, Lặp, Nhịp click, đồng hồ timecode và Tap Tempo.",
+    jsx: `<TransportBar defaultBpm={124} defaultLoop />`,
+    render: () => <TransportBar defaultBpm={124} />,
+  },
+  {
+    slug: "modulation-matrix",
+    title: "ModulationMatrix",
+    type: "block",
+    category: "hardware",
+    wide: true,
+    descEn: "Bipolar synth modulation matrix mapping sources (LFO, ENV, VEL, XY) to destinations with -100%..+100% depth cells, bypass, and clear.",
+    descVi: "Ma trận điều chế lưỡng cực nối nguồn (LFO, ENV, VEL, XY) tới đích với độ sâu -100%..+100%, nút Bypass và xóa nhanh.",
+    jsx: `<ModulationMatrix title="MODULATION MATRIX" />`,
+    render: () => <ModulationMatrix />,
   },
   {
     slug: "theme-console",

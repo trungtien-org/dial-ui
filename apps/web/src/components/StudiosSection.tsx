@@ -7,6 +7,7 @@ import {
   EncoderBank,
   HardwareRack,
   LedIndicator,
+  ModulationMatrix,
   OscilloscopeCanvas,
   PatchCableBoard,
   RackModule,
@@ -26,10 +27,12 @@ import {
   TabsTrigger,
   ToggleGuardSwitch,
   VuMeter,
+  XYPad,
   type EncoderParam,
   type OscilloscopeWaveform,
   type PatchConnection,
   type PatchPort,
+  type XYPoint,
 } from "dial-ui";
 import type { CopyDict, Lang } from "../i18n";
 
@@ -45,9 +48,11 @@ const SYNTH_PORTS: PatchPort[] = [
 export function StudiosSection({
   copy,
   lang,
+  asPageHeading = false,
 }: {
   copy: CopyDict["studios"];
   lang: Lang;
+  asPageHeading?: boolean;
 }) {
   // Studio 1: AI Model Control Deck state
   const [temperature, setTemperature] = React.useState(0.7);
@@ -78,6 +83,7 @@ export function StudiosSection({
   const [synthBpm, setSynthBpm] = React.useState(122);
   const [synthPlaying, setSynthPlaying] = React.useState(false);
   const [synthPulse, setSynthPulse] = React.useState(45);
+  const [xyVec, setXyVec] = React.useState<XYPoint>({ x: 40, y: 44 });
   const [synthPatch, setSynthPatch] = React.useState<PatchConnection[]>([
     { id: "vco-out->vcf-in", from: "vco-out", to: "vcf-in", color: "#f2541b" },
     { id: "lfo-out->vcf-cv", from: "lfo-out", to: "vcf-cv", color: "#eab308" },
@@ -101,9 +107,15 @@ export function StudiosSection({
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <span className="dial-etched">{copy.eyebrow}</span>
-        <h2 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
-          {copy.title}
-        </h2>
+        {asPageHeading ? (
+          <h1 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
+            {copy.title}
+          </h1>
+        ) : (
+          <h2 className="font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
+            {copy.title}
+          </h2>
+        )}
         <p className="max-w-2xl text-sm text-[var(--dial-muted)] leading-relaxed">
           {copy.subtitle}
         </p>
@@ -123,9 +135,9 @@ export function StudiosSection({
             modelCode="LLM-TUNER"
             status={toolsArmed ? "TOOLS ARMED" : "SANDBOXED"}
           >
-            <div className="grid gap-5 lg:grid-cols-12">
-              <RackModule name="SAMPLING PARAMETERS" hp="24 HP" className="lg:col-span-5">
-                <div className="grid grid-cols-3 place-items-center gap-3 py-1">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <RackModule name="SAMPLING PARAMETERS" hp="24 HP" className="min-w-0 lg:col-span-5">
+                <div className="grid grid-cols-3 place-items-center gap-2 py-1 sm:gap-3">
                   <RotaryKnob
                     label="TEMP"
                     value={temperature}
@@ -157,7 +169,7 @@ export function StudiosSection({
                     onValueChange={setFreqPenalty}
                   />
                 </div>
-                <div className="flex items-center justify-around gap-4 border-t border-[var(--dial-border)] pt-3">
+                <div className="flex flex-wrap items-center justify-around gap-4 border-t border-[var(--dial-border)] pt-3">
                   <DetentFader
                     label="MAX TOKENS"
                     value={maxTokens}
@@ -183,7 +195,7 @@ export function StudiosSection({
                 </div>
               </RackModule>
 
-              <RackModule name="INFERENCE TELEMETRY" hp="32 HP" className="lg:col-span-7">
+              <RackModule name="INFERENCE TELEMETRY" hp="32 HP" className="min-w-0 lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <SevenSegmentDisplay value={tokensPerSec} digits={3} label="THROUGHPUT" unit="tok/s" color="phosphor" />
                   <SevenSegmentDisplay value={maxTokens} digits={4} label="CONTEXT CAP" unit="tok" color="amber" />
@@ -319,6 +331,27 @@ export function StudiosSection({
                   energy={synthPlaying ? synthPulse / 100 : 0.55}
                   tilt={synthCutoff / 4800}
                   peakCenter={Math.min(0.9, synthRes / 13)}
+                />
+              </div>
+
+              <div className="lg:col-span-5">
+                <XYPad
+                  label={lang === "vi" ? "ĐIỀU CHẾ XY · BỘ LỌC" : "FILTER XY VECTOR PAD"}
+                  xLabel="CUTOFF"
+                  yLabel="RESO"
+                  value={xyVec}
+                  height={164}
+                  onValueChange={(next) => {
+                    setXyVec(next);
+                    setSynthCutoff(Math.round(200 + (next.x / 100) * 4600));
+                    setSynthRes(Number((0.5 + (next.y / 100) * 11.5).toFixed(1)));
+                  }}
+                />
+              </div>
+
+              <div className="lg:col-span-7">
+                <ModulationMatrix
+                  title={lang === "vi" ? "MA TRẬN ĐIỀU CHẾ SYNTH" : "SYNTH MODULATION MATRIX"}
                 />
               </div>
             </div>

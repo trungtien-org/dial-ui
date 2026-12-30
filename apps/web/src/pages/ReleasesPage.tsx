@@ -14,9 +14,30 @@ interface ReleaseItem {
 
 const RELEASES: ReleaseItem[] = [
   {
-    version: "v2.4.0",
+    version: "v2.4.0 · Wave 7",
     date: "2026-12-30",
     tag: "LATEST",
+    summaryEn:
+      "Direct-link HTTP 200 static route emission for all 118 registry docs & public pages, single-tier header & mobile above-the-fold playable synth, calm separated documentation pages, ranked alias search, truthful real-data inventory counts, and 4 new hardware blocks (XYPad, ChannelStrip, TransportBar, ModulationMatrix).",
+    summaryVi:
+      "Xuất sẵn trang tĩnh HTTP 200 cho toàn bộ 118 trang tài liệu & đường dẫn public, gộp header 1 tầng & đưa đàn synth chơi trực tiếp lên màn đầu di động, tách bề mặt tài liệu dễ đọc khỏi demo, tìm kiếm xếp hạng kèm alias, đếm minh bạch từ dữ liệu thật và bổ sung 4 khối phần cứng mới (XYPad, ChannelStrip, TransportBar, ModulationMatrix).",
+    highlightsEn: [
+      "Static HTTP 200 route emission for all public routes and 118 /docs/:slug + /docs/components/:slug pages (including /docs/dial-styles) with route-specific canonical/title/meta tags and genuine HTTP 404 on unknown routes.",
+      "Added 4 signature hardware blocks: XYPad (xy-pad), ChannelStrip (channel-strip), TransportBar (transport-bar), and ModulationMatrix (modulation-matrix) — wired live into the Modular Patch Synth Studio and Audio Mastering Console template.",
+      "Streamlined header to a single 61px desktop bar and compact 78.5px mobile header, placing the playable Hero synth instrument above the fold on 390×844 mobile with zero overflow down to 320px.",
+      "Upgraded Catalog with strict ranked search (exact > near > alias > category > description), Reset filters, and truthful breakdown (118 registry items = 3 foundation + 66 Base UI & micro-components + 49 blocks, 117/117 live interactive demos + 1 CSS foundation).",
+    ],
+    highlightsVi: [
+      "Xuất sẵn route tĩnh HTTP 200 cho mọi đường dẫn public và đủ 118 trang /docs/:slug + /docs/components/:slug (kể cả /docs/dial-styles) kèm canonical/title/meta chuẩn, còn đường dẫn không tồn tại trả HTTP 404 thật.",
+      "Bổ sung 4 khối phần cứng đặc trưng: XYPad (xy-pad), ChannelStrip (channel-strip), TransportBar (transport-bar) và ModulationMatrix (modulation-matrix) — tích hợp trực tiếp vào Phòng Synth và Mẫu Bàn Mastering DAW.",
+      "Thu gọn header xuống 1 tầng 61px trên desktop và 78.5px trên di động, đưa đàn synth chơi trực tiếp lên màn đầu 390×844 và không tràn ngang ngay cả ở 320px.",
+      "Nâng cấp Danh mục với bộ tìm kiếm xếp hạng chuẩn (khớp tuyệt đối > gần > alias > nhóm > mô tả), nút đặt lại bộ lọc và bảng giải thích rõ 118 mục registry (3 nền tảng + 66 Base UI & vi thành phần + 49 khối, 117/117 demo trực tiếp + 1 gói CSS).",
+    ],
+  },
+  {
+    version: "v2.4.0",
+    date: "2026-12-30",
+    tag: "CRAFT",
     summaryEn:
       "Tactile UI craft overhaul across all 5 hardware eras (surface theming, concentric alignment, tactile press detents 0.97/0.94/0.90, asymmetric view choreography, responsive mobile ergonomics) plus 12 essential hardware micro-components (114 registry items, 113/113 live).",
     summaryVi:

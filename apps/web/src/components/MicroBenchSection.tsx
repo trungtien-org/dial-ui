@@ -14,6 +14,7 @@ import {
   TechCallout,
 } from "dial-ui";
 import { SineWaveIcon, SquareWaveIcon, TriangleWaveIcon } from "dial-ui/icons";
+import { INVENTORY_STATS } from "../catalog/stats";
 import type { Lang } from "../i18n";
 
 export function MicroBenchSection({
@@ -54,7 +55,9 @@ export function MicroBenchSection({
         </div>
 
         <Button size="sm" variant="secondary" onClick={() => onNavigate("/components")}>
-          {lang === "vi" ? "Xem toàn bộ 113 Mục Live" : "Explore All 113 Live Items"}
+          {lang === "vi"
+            ? `Xem toàn bộ ${INVENTORY_STATS.liveShowcaseCount} Mục Live`
+            : `Explore All ${INVENTORY_STATS.liveShowcaseCount} Live Items`}
         </Button>
       </div>
 

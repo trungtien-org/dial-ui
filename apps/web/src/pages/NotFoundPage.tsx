@@ -1,4 +1,5 @@
 import { Button, Hardware404 } from "dial-ui";
+import { INVENTORY_STATS } from "../catalog/stats";
 import type { Lang } from "../i18n";
 
 export function NotFoundPage({
@@ -35,7 +36,9 @@ export function NotFoundPage({
           {lang === "vi" ? "Về Trang chủ" : "Overview"}
         </Button>
         <Button variant="secondary" size="sm" onClick={() => onNavigate("/components")}>
-          {lang === "vi" ? "Xem 101+ Thành phần" : "Browse 101+ Components"}
+          {lang === "vi"
+            ? `Xem ${INVENTORY_STATS.liveShowcaseCount} mục danh mục`
+            : `Browse ${INVENTORY_STATS.liveShowcaseCount} Catalog Items`}
         </Button>
         <Button variant="secondary" size="sm" onClick={() => onNavigate("/docs/rotary-knob")}>
           {lang === "vi" ? "Tài liệu RotaryKnob" : "RotaryKnob Docs"}

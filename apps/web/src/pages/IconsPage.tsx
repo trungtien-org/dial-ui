@@ -24,8 +24,8 @@ export function IconsPage({ lang }: { lang: Lang }) {
         </div>
         <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] sm:text-3xl">
           {lang === "vi"
-            ? "71 biểu tượng phần cứng vector mượt — không pixel."
-            : "71 smooth geometric hardware vector icons."}
+            ? `${DIAL_ICON_NAMES.length} biểu tượng phần cứng vector mượt — không pixel.`
+            : `${DIAL_ICON_NAMES.length} smooth geometric hardware vector icons.`}
         </h1>
         <p className="max-w-2xl text-sm text-[var(--dial-muted)] leading-relaxed">
           {lang === "vi"

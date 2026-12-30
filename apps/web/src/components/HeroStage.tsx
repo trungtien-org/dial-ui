@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   Button,
   CopyField,
   DIAL_THEME_META,
@@ -16,7 +15,8 @@ import {
   type OscilloscopeWaveform,
 } from "dial-ui";
 import { PlayIcon, SparkIcon, StopIcon } from "dial-ui/icons";
-import type { CopyDict } from "../i18n";
+import { INVENTORY_STATS } from "../catalog/stats";
+import type { CopyDict, Lang } from "../i18n";
 
 const WAVEFORMS: OscilloscopeWaveform[] = ["sine", "fm", "sawtooth", "lissajous"];
 
@@ -108,14 +108,16 @@ const INSTALL_CMD =
 
 export function HeroStage({
   copy,
+  lang,
   onExploreStudios,
   onExploreComponents,
 }: {
   copy: CopyDict["hero"];
+  lang: Lang;
   onExploreStudios: () => void;
   onExploreComponents: () => void;
 }) {
-  const { theme, mode, playSound } = useDial();
+  const { theme, playSound } = useDial();
   const meta = DIAL_THEME_META[theme];
 
   const [activePresetId, setActivePresetId] = React.useState<string>("braun-bell");
@@ -194,7 +196,6 @@ export function HeroStage({
     [amp, chordMode, freq, mod, overdriveArmed, waveform],
   );
 
-  // Live arpeggiator loop (starts strictly on user click; responds live to knob/preset changes)
   React.useEffect(() => {
     if (!arpRunning) return;
     const stepMs = Math.max(115, Math.round((60_000 / activePreset.bpm) / 2));
@@ -225,14 +226,12 @@ export function HeroStage({
     setChordMode(preset.chord);
     arpStepRef.current = 0;
     setArpStep(0);
-    // Audition root note immediately when not already looping
     if (!arpRunning) {
       const firstNote = NOTE_BY_NAME.get(preset.arpPattern[0]);
       if (firstNote) playSynthKey(firstNote, preset.chord);
     }
   };
 
-  // Computer keyboard playback (A S D F G H J K + W E T Y U) when not typing in an input
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -253,121 +252,97 @@ export function HeroStage({
   );
   const hzDisplay = (activeHz ?? freq * 165.4).toFixed(1);
 
-  const specMetrics = [
-    { code: "CH-01", value: "5 × 2", label: copy.stats.themes },
-    { code: "CH-02", value: "66", label: copy.stats.components },
-    { code: "CH-03", value: "45", label: copy.stats.hardware },
-    { code: "CH-04", value: "71", label: copy.stats.icons },
-  ];
-
   const eraScreenLabel =
     theme === "field"
-      ? "OLED · OP-1 SYNTH ENGINE"
+      ? "OLED · OP-1 SYNTH"
       : theme === "rams"
-        ? "BRAUN SK-4 · ANALOG MONITOR"
+        ? "BRAUN SK-4 · MONITOR"
         : theme === "eurorack"
-          ? "3U VCO/VCF · MODULAR BUS"
+          ? "3U VCO/VCF · BUS"
           : theme === "avionics"
-            ? "MFD HUD · SIGNAL VECTOR"
-            : "TEK 2465 · P31 CRT SCOPE";
+            ? "MFD · SIGNAL VECTOR"
+            : "TEK 2465 · P31 SCOPE";
 
   return (
-    <section className="grid items-start gap-7 lg:grid-cols-12">
-      {/* Left Industrial Instrument Nameplate Console */}
-      <div className="dial-panel dial-card relative flex flex-col gap-5 overflow-hidden p-5 sm:p-6 lg:col-span-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--dial-border)] pb-3">
-          <div className="flex items-center gap-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--dial-accent)] shadow-[0_0_8px_var(--dial-accent)]" />
-            <span className="font-[family-name:var(--dial-font-mono)] text-xs font-bold tracking-[0.14em] text-[var(--dial-fg)] uppercase">
-              {meta.modelCode}
-            </span>
-            <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-wider text-[var(--dial-muted)] uppercase">
-              / {meta.name} · {mode}
-            </span>
-          </div>
+    <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      {/* Top-Left Editorial Copy & Primary CTAs (kept compact so Synth stays above fold on mobile) */}
+      <div className="flex min-w-0 flex-col gap-3.5 lg:col-span-5 lg:gap-5 lg:pt-2">
+        <p className="font-[family-name:var(--dial-font-mono)] text-xs font-semibold tracking-[0.04em] text-[var(--dial-accent)]">
+          {copy.eyebrow}
+        </p>
 
-          {theme === "rams" && (
-            <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.12em] text-[var(--dial-muted)] uppercase">
-              BRAUN · 1962
-            </span>
-          )}
-          {theme === "field" && (
-            <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.12em] text-[var(--dial-muted)] uppercase">
-              CNC 6061 · OLED
-            </span>
-          )}
-          {theme === "eurorack" && (
-            <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.12em] text-[var(--dial-accent)] uppercase">
-              ±12V · 3U FACEPLATE
-            </span>
-          )}
-          {theme === "avionics" && (
-            <div className="flex items-center gap-2">
-              <span aria-hidden="true" className="dial-hazard-stripe h-3 w-16 border border-black/40" />
-              <Badge variant="warning">MFD READY</Badge>
-            </div>
-          )}
-          {theme === "oscilloscope" && (
-            <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.12em] text-[var(--dial-accent)] uppercase">
-              P31 BEAM · 10×8 DIV
-            </span>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="accent" dot>
-            {copy.badge}
-          </Badge>
-          <Badge variant="outline">v2.4.0</Badge>
-        </div>
-
-        <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-3xl font-bold tracking-tight text-[var(--dial-fg)] leading-[1.12] sm:text-[2.7rem]">
+        <h1 className="dial-display-title font-[family-name:var(--dial-font-display)] text-2xl font-bold tracking-tight text-[var(--dial-fg)] leading-[1.12] sm:text-4xl lg:text-[2.65rem]">
           {copy.title}
         </h1>
 
-        <p className="max-w-xl text-sm text-[var(--dial-muted)] leading-relaxed sm:text-base">
+        <p className="max-w-lg text-sm text-[var(--dial-muted)] leading-relaxed sm:text-base">
           {copy.subtitle}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Button variant="primary" size="lg" led="active" onClick={onExploreStudios}>
-            <SparkIcon size={16} />
-            {copy.ctaPrimary}
+        <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+          <Button variant="primary" size="md" led="active" onClick={onExploreComponents}>
+            {copy.ctaPrimary} ({INVENTORY_STATS.liveShowcaseCount})
           </Button>
-          <Button variant="hardware" size="lg" onClick={onExploreComponents}>
+          <Button variant="hardware" size="md" onClick={onExploreStudios}>
+            <SparkIcon size={15} />
             {copy.ctaSecondary}
           </Button>
         </div>
 
-        {/* Working shadcn Registry Install Bar (Zero 404s!) */}
-        <div className="flex flex-col gap-1.5 pt-1">
-          <CopyField screen label="$" value={INSTALL_CMD} />
-          <span className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
-            {copy.installHint}
-          </span>
-        </div>
+        {/* Desktop Install + Truthful Registry Breakdown (hidden on mobile above synth, shown below synth on mobile) */}
+        <div className="hidden flex-col gap-4 border-t border-[var(--dial-border)] pt-5 lg:flex">
+          <div className="flex flex-col gap-1.5">
+            <CopyField screen label="$" value={INSTALL_CMD} />
+            <span className="text-xs text-[var(--dial-muted)] leading-relaxed">
+              {copy.installHint}
+            </span>
+          </div>
 
-        {/* Calibrated Instrument Spec Bay */}
-        <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
-          {specMetrics.map((m) => (
-            <div key={m.code} className="dial-recessed flex flex-col gap-1 px-3 py-2.5">
-              <div className="flex items-center justify-between font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-widest text-[var(--dial-muted)]">
-                <span>{m.code}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--dial-accent)]" />
-              </div>
-              <div className="dial-tabular font-[family-name:var(--dial-font-mono)] text-base font-bold text-[var(--dial-fg)] leading-none">
-                {m.value}
-              </div>
-              <div className="text-[11px] font-medium text-[var(--dial-muted)] leading-snug">
-                {m.label}
-              </div>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs">
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-[var(--dial-muted)]">
+                {lang === "vi" ? "Mục Registry" : "Registry Items"}
+              </dt>
+              <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                {INVENTORY_STATS.totalRegistryItems}{" "}
+                <span className="text-xs font-normal text-[var(--dial-muted)]">
+                  ({INVENTORY_STATS.liveShowcaseCount} live + {INVENTORY_STATS.styleFoundationCount} CSS)
+                </span>
+              </dd>
             </div>
-          ))}
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-[var(--dial-muted)]">
+                {lang === "vi" ? "Nền tảng / UI / Khối" : "Foundation / UI / Blocks"}
+              </dt>
+              <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                {INVENTORY_STATS.foundationCount} · {INVENTORY_STATS.uiComponentsCount} · {INVENTORY_STATS.blocksCount}
+              </dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-[var(--dial-muted)]">
+                {lang === "vi" ? "Icon & Phòng Lab" : "Icons & Studios"}
+              </dt>
+              <dd className="dial-tabular font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                {INVENTORY_STATS.iconsCount} SVG · {INVENTORY_STATS.studiosCount} Studios · {INVENTORY_STATS.templatesCount} Apps
+              </dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-[var(--dial-muted)]">
+                {lang === "vi" ? "Kỷ nguyên hiện tại" : "Active Era"}
+              </dt>
+              <dd className="font-[family-name:var(--dial-font-mono)] text-sm font-bold text-[var(--dial-fg)]">
+                {meta.name} · {meta.modelCode}
+              </dd>
+            </div>
+          </dl>
+          <p className="text-xs text-[var(--dial-muted)] leading-relaxed">
+            {copy.inventoryNote}
+          </p>
         </div>
       </div>
 
-      {/* Right Interactive Playable Hardware Synth Bench */}
-      <div className="lg:col-span-6">
+      {/* Right (and Mobile Above-the-Fold!) Playable Hardware Synth Bench */}
+      <div className="min-w-0 lg:col-span-7">
         <HardwareRack
           title={copy.deckTitle}
           modelCode={meta.modelCode}
@@ -381,10 +356,14 @@ export function HeroStage({
                   : activePreset.label
           }
         >
-          <div className="flex flex-col gap-3.5">
-            {/* Instant 3-Second Hook: 4 Quick-Switch Patch Presets + Live PLAY ARP & CHORD */}
+          <div className="flex flex-col gap-3">
+            {/* Quick-Switch Patch Presets + Live PLAY ARP & CHORD */}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="dial-recessed inline-flex flex-wrap gap-1 p-1" role="group" aria-label="Synth patch presets">
+              <div
+                className="dial-recessed inline-flex flex-wrap gap-1 p-1"
+                role="group"
+                aria-label="Synth patch presets"
+              >
                 {PATCH_PRESETS.map((preset) => (
                   <button
                     key={preset.id}
@@ -417,7 +396,7 @@ export function HeroStage({
                       : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]"
                   }`}
                 >
-                  CHORD
+                  {copy.chord}
                 </button>
                 <button
                   type="button"
@@ -434,7 +413,7 @@ export function HeroStage({
                   }`}
                 >
                   {arpRunning ? <StopIcon size={12} /> : <PlayIcon size={12} />}
-                  <span>{arpRunning ? "STOP ARP" : "PLAY ARP"}</span>
+                  <span>{arpRunning ? copy.stopArp : copy.playArp}</span>
                 </button>
               </div>
             </div>
@@ -458,18 +437,18 @@ export function HeroStage({
                     ? `${eraScreenLabel} · ${activeNote}`
                     : eraScreenLabel
               }
-              height={156}
+              height={144}
             />
 
-            {/* Waveform Bank + Readout */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Waveform Bank + Frequency Readout */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="dial-recessed inline-flex flex-wrap gap-1 p-1">
                 {WAVEFORMS.map((w) => (
                   <button
                     key={w}
                     type="button"
                     onClick={() => setWaveform(w)}
-                    className={`dial-btn dial-focus-ring cursor-pointer px-2.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition-colors ${
+                    className={`dial-btn dial-focus-ring cursor-pointer px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold uppercase transition-colors ${
                       waveform === w
                         ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                         : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
@@ -482,18 +461,18 @@ export function HeroStage({
               <SevenSegmentDisplay value={hzDisplay} unit="Hz" size="sm" />
             </div>
 
-            {/* Playable 1-Octave Tactile Synth Keyboard (Mouse + Keyboard A..K / W E T Y U) */}
-            <div className="dial-recessed flex flex-col gap-2 p-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="dial-etched">
-                  PLAYABLE SYNTH KEYS (A–K / W·E·T·Y·U){chordMode ? " · TRIAD CHORD" : ""}
+            {/* Playable 1-Octave Tactile Synth Keyboard */}
+            <div className="dial-recessed flex flex-col gap-1.5 p-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-muted)]">
+                  {copy.keysLabel}
                 </span>
                 <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-accent)]">
                   {arpRunning
                     ? `ARP ${activePreset.bpm} BPM · ${activeNote ?? "LOCK"}`
                     : activeNote
-                      ? `PLAYING ${activeNote}`
-                      : "CLICK KEYS OR PLAY ARP"}
+                      ? `${activeNote} · ${hzDisplay} Hz`
+                      : copy.keysIdle}
                 </span>
               </div>
               <div className="grid grid-cols-8 gap-1">
@@ -506,14 +485,14 @@ export function HeroStage({
                       onPointerDown={() => playSynthKey(k)}
                       aria-label={`Play note ${k.note} (key ${k.keyChar})`}
                       data-variant="hardware"
-                      className={`dial-btn dial-tactile dial-focus-ring flex h-14 cursor-pointer flex-col items-center justify-between border px-1 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold transition-colors ${
+                      className={`dial-btn dial-tactile dial-focus-ring flex h-12 min-w-0 cursor-pointer flex-col items-center justify-between border px-0.5 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold transition-colors sm:h-14 ${
                         pressed
                           ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                           : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
                       }`}
                     >
-                      <span className="opacity-70">{k.keyChar}</span>
-                      <span>{k.note}</span>
+                      <span className="hidden opacity-70 sm:inline">{k.keyChar}</span>
+                      <span className="truncate">{k.note}</span>
                     </button>
                   );
                 })}
@@ -527,14 +506,14 @@ export function HeroStage({
                       type="button"
                       onPointerDown={() => playSynthKey(k)}
                       aria-label={`Play note ${k.note} (key ${k.keyChar})`}
-                      className={`dial-btn dial-tactile dial-focus-ring flex h-8 cursor-pointer items-center justify-center gap-1 border font-[family-name:var(--dial-font-mono)] text-[11px] font-bold transition-colors ${
+                      className={`dial-btn dial-tactile dial-focus-ring flex h-8 min-w-0 cursor-pointer items-center justify-center gap-1 border px-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold transition-colors ${
                         pressed
                           ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)]"
                           : "border-[var(--dial-border-strong)] bg-[var(--dial-screen-bg)] text-[var(--dial-screen-fg)] hover:border-[var(--dial-accent)]"
                       }`}
                     >
-                      <span className="opacity-65">{k.keyChar}</span>
-                      <span>{k.note}</span>
+                      <span className="hidden opacity-65 sm:inline">{k.keyChar}</span>
+                      <span className="truncate">{k.note}</span>
                     </button>
                   );
                 })}
@@ -593,7 +572,7 @@ export function HeroStage({
               label="OUTPUT BUS"
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[var(--dial-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--dial-muted)]">
               <div className="flex items-center gap-3">
                 <LedIndicator on color="green" pulse={arpRunning} label="CLOCK" size="sm" />
                 <LedIndicator on={overdriveArmed} color="red" pulse={overdriveArmed} label="CLIP" size="sm" />
@@ -602,6 +581,22 @@ export function HeroStage({
             </div>
           </div>
         </HardwareRack>
+      </div>
+
+      {/* Mobile-only Install Bar & Real Inventory Summary (positioned cleanly below the playable synth) */}
+      <div className="flex min-w-0 flex-col gap-3 border-t border-[var(--dial-border)] pt-4 lg:hidden">
+        <CopyField screen label="$" value={INSTALL_CMD} />
+        <p className="text-xs text-[var(--dial-muted)] leading-relaxed">
+          {INVENTORY_STATS.totalRegistryItems}{" "}
+          {lang === "vi" ? "mục registry" : "registry items"}:{" "}
+          {INVENTORY_STATS.foundationCount}{" "}
+          {lang === "vi" ? "nền tảng" : "foundation"} ·{" "}
+          {INVENTORY_STATS.uiComponentsCount} UI ·{" "}
+          {INVENTORY_STATS.blocksCount}{" "}
+          {lang === "vi" ? "khối" : "blocks"} ·{" "}
+          {INVENTORY_STATS.iconsCount} SVG icons.{" "}
+          {copy.inventoryNote}
+        </p>
       </div>
     </section>
   );
