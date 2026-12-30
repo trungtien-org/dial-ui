@@ -57,7 +57,46 @@ export function PromptLibrary({
 }: PromptLibraryProps) {
   const { playSound } = useDial();
   const [query, setQuery] = React.useState("");
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [copyState, setCopyState] = React.useState<{
+    id: string;
+    kind: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+  const reqIdRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyPrompt = async (item: PromptTemplateItem) => {
+    playSound("click");
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current !== null && typeof window !== "undefined") {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(item.prompt);
+      if (reqId !== reqIdRef.current) return;
+      setCopyState({ id: item.id, kind: "copied" });
+      onLoadPrompt?.(item);
+      if (typeof window !== "undefined") {
+        timerRef.current = window.setTimeout(() => {
+          if (reqId === reqIdRef.current) setCopyState(null);
+        }, 1300);
+      }
+    } catch {
+      if (reqId !== reqIdRef.current) return;
+      setCopyState({ id: item.id, kind: "error" });
+    }
+  };
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -101,21 +140,31 @@ export function PromptLibrary({
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-1.5">
+            <div className="flex flex-col items-end gap-1">
               <button
                 type="button"
-                onClick={() => {
-                  playSound("click");
-                  void navigator.clipboard?.writeText(item.prompt).catch(() => {});
-                  setCopiedId(item.id);
-                  onLoadPrompt?.(item);
-                  window.setTimeout(() => setCopiedId(null), 1300);
-                }}
+                onClick={() => void handleCopyPrompt(item)}
                 className="dial-tactile inline-flex cursor-pointer items-center gap-1 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
               >
-                {copiedId === item.id ? <CheckIcon size={11} /> : <CopyIcon size={11} />}
-                {copiedId === item.id ? "LOADED" : "COPY"}
+                {copyState?.id === item.id && copyState.kind === "copied" ? (
+                  <CheckIcon size={11} />
+                ) : (
+                  <CopyIcon size={11} />
+                )}
+                {copyState?.id === item.id && copyState.kind === "copied"
+                  ? "COPIED"
+                  : copyState?.id === item.id && copyState.kind === "error"
+                    ? "RETRY"
+                    : "COPY"}
               </button>
+              {copyState?.id === item.id && copyState.kind === "error" && (
+                <span
+                  role="alert"
+                  className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-danger)]"
+                >
+                  Clipboard unavailable — select text manually.
+                </span>
+              )}
             </div>
           </div>
         ))}

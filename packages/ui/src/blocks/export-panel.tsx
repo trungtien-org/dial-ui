@@ -27,6 +27,16 @@ export function ExportPanel({
   const [format, setFormat] = React.useState<ExportFormat>("json");
   const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const [exportNotice, setExportNotice] = React.useState<string | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+  const reqIdRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const snippet = React.useMemo(() => {
     if (format === "css") {
@@ -40,18 +50,29 @@ export function ExportPanel({
 
   const copy = async () => {
     playSound("click");
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current !== null && typeof window !== "undefined") {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     try {
-      if (!navigator.clipboard?.writeText) {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
         throw new Error("Clipboard API unavailable");
       }
       await navigator.clipboard.writeText(snippet);
+      if (reqId !== reqIdRef.current) return;
       setCopyStatus("copied");
       setExportNotice(`Copied ${snippet.length} chars (${format.toUpperCase()})`);
+      if (typeof window !== "undefined") {
+        timerRef.current = window.setTimeout(() => {
+          if (reqId === reqIdRef.current) setCopyStatus("idle");
+        }, 1600);
+      }
     } catch {
+      if (reqId !== reqIdRef.current) return;
       setCopyStatus("error");
-      setExportNotice("Clipboard write unavailable in this context");
+      setExportNotice("Clipboard write unavailable — select snippet to copy manually or retry");
     }
-    window.setTimeout(() => setCopyStatus("idle"), 1600);
   };
 
   const download = () => {

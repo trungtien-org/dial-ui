@@ -24,17 +24,41 @@ export function CodeBlock({
   className,
   ...props
 }: CodeBlockProps) {
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+  const reqIdRef = React.useRef(0);
   const { playSound } = useDial();
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
   const handleCopy = async () => {
+    playSound("click");
+    const reqId = ++reqIdRef.current;
+    if (timerRef.current !== null && typeof window !== "undefined") {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
       await navigator.clipboard.writeText(code);
-      playSound("click");
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      if (reqId !== reqIdRef.current) return;
+      setStatus("copied");
+      if (typeof window !== "undefined") {
+        timerRef.current = window.setTimeout(() => {
+          if (reqId === reqIdRef.current) setStatus("idle");
+        }, 1600);
+      }
     } catch {
-      // Clipboard may be unavailable in non-secure contexts
+      if (reqId !== reqIdRef.current) return;
+      setStatus("error");
     }
   };
 
@@ -49,13 +73,21 @@ export function CodeBlock({
         </div>
         <button
           type="button"
-          onClick={handleCopy}
+          onClick={() => void handleCopy()}
           className="inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium opacity-80 transition hover:bg-[var(--dial-screen-fg)]/10 hover:opacity-100"
         >
-          {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-          <span>{copied ? "COPIED" : "COPY"}</span>
+          {status === "copied" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+          <span>{status === "copied" ? "COPIED" : status === "error" ? "COPY FAILED" : "COPY"}</span>
         </button>
       </div>
+      {status === "error" && (
+        <div
+          role="alert"
+          className="border-b border-white/10 px-3.5 py-1 text-[11px] text-[var(--dial-warning)]"
+        >
+          Clipboard unavailable — select code below to copy manually or retry.
+        </div>
+      )}
       <pre className="dial-scrollbar overflow-x-auto whitespace-pre-wrap break-words p-4 text-xs leading-relaxed">
         <code>{code}</code>
       </pre>

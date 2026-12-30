@@ -111,7 +111,12 @@ describe("v2.4.0 Tactile Hardware Micro-Components", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("CopyField copies value and updates confirmation state", () => {
+  it("CopyField copies value and updates confirmation state when clipboard resolves", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
     const onCopy = vi.fn();
     render(
       <DialProvider>
@@ -120,8 +125,9 @@ describe("v2.4.0 Tactile Hardware Micro-Components", () => {
     );
     const btn = screen.getByRole("button", { name: /COPY SERIAL/i });
     fireEvent.click(btn);
+    expect(writeText).toHaveBeenCalledWith("DIAL-SK4-001");
+    await screen.findByRole("button", { name: "COPIED" });
     expect(onCopy).toHaveBeenCalledWith("DIAL-SK4-001");
-    expect(btn).toHaveTextContent("COPIED");
   });
 
   it("InlineEdit commits on Enter and reverts on Escape", () => {

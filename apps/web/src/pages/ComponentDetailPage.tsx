@@ -20,6 +20,7 @@ import {
 } from "dial-ui/icons";
 import { ALL_SHOWCASE_ITEMS } from "../catalog";
 import registryMeta from "../catalog/registry-meta.json";
+import { copyTextToClipboard } from "../lib/clipboard";
 import type { Lang } from "../i18n";
 
 interface PropRow {
@@ -133,13 +134,22 @@ export function ComponentDetailPage({
   const [stageTheme, setStageTheme] = React.useState<DialTheme | null>(null);
   const [stageMode, setStageMode] = React.useState<DialMode | null>(null);
   const [previewKey, setPreviewKey] = React.useState(0);
-  const [copiedShadcn, setCopiedShadcn] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
+  const copyTimerRef = React.useRef<number | null>(null);
+  const copyReqRef = React.useRef(0);
 
   React.useEffect(() => {
     setStageTheme(null);
     setStageMode(null);
     setPreviewKey(0);
+    setCopyState("idle");
   }, [slug]);
+
+  React.useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const index = ALL_SHOWCASE_ITEMS.findIndex((item) => item.slug === slug);
   const entry = index >= 0 ? ALL_SHOWCASE_ITEMS[index] : null;
@@ -193,15 +203,35 @@ export function ComponentDetailPage({
     return m ? m[1] : url;
   });
 
-  const copyCommand = (cmd: string) => {
-    void navigator.clipboard?.writeText(cmd).catch(() => {});
-    setCopiedShadcn(true);
-    notify({
-      title: lang === "vi" ? "Đã sao chép lệnh cài" : "Install command copied",
-      description: cmd,
-      tone: "success",
-    });
-    window.setTimeout(() => setCopiedShadcn(false), 1400);
+  const copyCommand = async (cmd: string) => {
+    const reqId = ++copyReqRef.current;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    const ok = await copyTextToClipboard(cmd);
+    if (reqId !== copyReqRef.current) return;
+    if (ok) {
+      setCopyState("copied");
+      notify({
+        title: lang === "vi" ? "Đã sao chép lệnh cài" : "Install command copied",
+        description: cmd,
+        tone: "success",
+      });
+      copyTimerRef.current = window.setTimeout(() => {
+        if (reqId === copyReqRef.current) setCopyState("idle");
+      }, 1400);
+    } else {
+      setCopyState("error");
+      notify({
+        title: lang === "vi" ? "Không thể truy cập clipboard" : "Clipboard unavailable",
+        description:
+          lang === "vi"
+            ? "Vui lòng chọn lệnh trong mục Cài đặt bên dưới để sao chép thủ công."
+            : "Select the command in the Installation block below to copy manually.",
+        tone: "warning",
+      });
+    }
   };
 
   const activePreviewMode = stageMode ?? mode;
@@ -260,9 +290,19 @@ export function ComponentDetailPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" variant="primary" onClick={() => copyCommand(shadcnCmd)}>
-              {copiedShadcn ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-              {lang === "vi" ? "Chép lệnh shadcn" : "Copy shadcn add"}
+            <Button size="sm" variant="primary" onClick={() => void copyCommand(shadcnCmd)}>
+              {copyState === "copied" ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+              {copyState === "copied"
+                ? lang === "vi"
+                  ? "Đã chép lệnh"
+                  : "Copied"
+                : copyState === "error"
+                  ? lang === "vi"
+                    ? "Thử chép lại"
+                    : "Retry copy"
+                  : lang === "vi"
+                    ? "Chép lệnh shadcn"
+                    : "Copy shadcn add"}
             </Button>
             <a
               href={`${REGISTRY_BASE}/${slug}.json`}

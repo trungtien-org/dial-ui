@@ -28,6 +28,7 @@ import {
 import { ALL_SHOWCASE_ITEMS, type CatalogCategory, type ShowcaseEntry } from "../catalog";
 import { searchCatalogEntries } from "../catalog/search";
 import { INVENTORY_STATS } from "../catalog/stats";
+import { copyTextToClipboard } from "../lib/clipboard";
 import type { CopyDict, Lang } from "../i18n";
 
 export type FilterTab = "all" | CatalogCategory | "icons";
@@ -168,7 +169,15 @@ export function ComponentsGallery({
   const [auditionMode, setAuditionMode] = React.useState<DialMode | null>(null);
   const [auditionKey, setAuditionKey] = React.useState(0);
   const [showCode, setShowCode] = React.useState(false);
-  const [copiedCli, setCopiedCli] = React.useState(false);
+  const [cliCopyState, setCliCopyState] = React.useState<"idle" | "copied" | "error">("idle");
+  const cliTimerRef = React.useRef<number | null>(null);
+  const cliReqRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (cliTimerRef.current !== null) window.clearTimeout(cliTimerRef.current);
+    };
+  }, []);
 
   React.useEffect(() => {
     if (initialFilter) setFilter(initialFilter);
@@ -243,7 +252,7 @@ export function ComponentsGallery({
   const selectModule = (slug: string) => {
     playSound("detent", 0.5);
     setSelectedSlug(slug);
-    setCopiedCli(false);
+    setCliCopyState("idle");
   };
 
   const stepModule = (delta: number) => {
@@ -253,16 +262,36 @@ export function ComponentsGallery({
     selectModule(filteredItems[nextIdx].slug);
   };
 
-  const copyInstallFor = (slug: string) => {
+  const copyInstallFor = async (slug: string) => {
     const cmd = `npx shadcn@latest add ${REGISTRY_BASE}/${slug}.json`;
-    void navigator.clipboard?.writeText(cmd).catch(() => {});
-    setCopiedCli(true);
-    notify({
-      title: lang === "vi" ? "Đã sao chép lệnh shadcn" : "Copied shadcn command",
-      description: cmd,
-      tone: "info",
-    });
-    window.setTimeout(() => setCopiedCli(false), 1400);
+    const reqId = ++cliReqRef.current;
+    if (cliTimerRef.current !== null) {
+      window.clearTimeout(cliTimerRef.current);
+      cliTimerRef.current = null;
+    }
+    const ok = await copyTextToClipboard(cmd);
+    if (reqId !== cliReqRef.current) return;
+    if (ok) {
+      setCliCopyState("copied");
+      notify({
+        title: lang === "vi" ? "Đã sao chép lệnh shadcn" : "Copied shadcn command",
+        description: cmd,
+        tone: "info",
+      });
+      cliTimerRef.current = window.setTimeout(() => {
+        if (reqId === cliReqRef.current) setCliCopyState("idle");
+      }, 1400);
+    } else {
+      setCliCopyState("error");
+      notify({
+        title: lang === "vi" ? "Không thể sao chép" : "Clipboard unavailable",
+        description:
+          lang === "vi"
+            ? `Clipboard bị chặn — sao chép thủ công: ${cmd}`
+            : `Clipboard blocked — copy manually: ${cmd}`,
+        tone: "warning",
+      });
+    }
   };
 
   const allTabs: Array<{ id: FilterTab; label: string; count: number }> = [
@@ -455,11 +484,24 @@ export function ComponentsGallery({
                   key={name}
                   type="button"
                   onClick={() => {
-                    void navigator.clipboard?.writeText(`<${name} size={18} />`).catch(() => {});
-                    notify({
-                      title: lang === "vi" ? "Đã sao chép JSX icon" : "Copied icon JSX",
-                      description: `<${name} size={18} />`,
-                      tone: "info",
+                    const snippet = `<${name} size={18} />`;
+                    void copyTextToClipboard(snippet).then((ok) => {
+                      if (ok) {
+                        notify({
+                          title: lang === "vi" ? "Đã sao chép JSX icon" : "Copied icon JSX",
+                          description: snippet,
+                          tone: "info",
+                        });
+                      } else {
+                        notify({
+                          title: lang === "vi" ? "Không thể sao chép" : "Clipboard unavailable",
+                          description:
+                            lang === "vi"
+                              ? `Clipboard bị chặn — sao chép thủ công: ${snippet}`
+                              : `Clipboard blocked — copy manually: ${snippet}`,
+                          tone: "warning",
+                        });
+                      }
                     });
                   }}
                   className="dial-focus-ring flex cursor-pointer flex-col items-center gap-2 rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] bg-[var(--dial-surface)] p-3 text-center hover:border-[var(--dial-accent)]"
@@ -781,20 +823,24 @@ export function ComponentsGallery({
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--dial-border)] bg-[var(--dial-surface-elevated)]/55 px-4 py-3 sm:px-5">
                     <button
                       type="button"
-                      onClick={() => copyInstallFor(mountedItem.slug)}
+                      onClick={() => void copyInstallFor(mountedItem.slug)}
                       className="dial-focus-ring inline-flex max-w-full cursor-pointer items-center gap-2 truncate rounded-[var(--dial-radius-sm)] border border-[var(--dial-border)] bg-[var(--dial-recessed)]/80 px-3 py-1.5 font-[family-name:var(--dial-font-mono)] text-xs text-[var(--dial-fg)] hover:border-[var(--dial-accent)]"
                     >
-                      {copiedCli ? (
+                      {cliCopyState === "copied" ? (
                         <CheckIcon size={13} className="shrink-0 text-[var(--dial-success)]" />
                       ) : (
                         <TerminalIcon size={13} className="shrink-0 text-[var(--dial-accent)]" />
                       )}
                       <span className="truncate">
-                        {copiedCli
+                        {cliCopyState === "copied"
                           ? lang === "vi"
                             ? "Đã sao chép lệnh cài"
                             : "Copied install command"
-                          : `npx shadcn@latest add .../r/${mountedItem.slug}.json`}
+                          : cliCopyState === "error"
+                            ? lang === "vi"
+                              ? "Lỗi clipboard — nhấn thử lại"
+                              : "Clipboard unavailable — retry"
+                            : `npx shadcn@latest add .../r/${mountedItem.slug}.json`}
                       </span>
                     </button>
 
