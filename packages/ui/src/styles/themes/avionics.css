@@ -19,7 +19,7 @@
   --dial-screen-fg: #18e07a;
   --dial-screen-accent: #ffb020;
   --dial-fg: #0c1622;
-  --dial-muted: #405266;
+  --dial-muted: #38485b;
   --dial-border: #8fa3b8;
   --dial-border-strong: #496078;
 
@@ -30,8 +30,11 @@
   --dial-accent-4: #cc2929;
 
   --dial-success: #056e46;
-  --dial-warning: #d9820b;
-  --dial-danger: #cc2929;
+  --dial-success-fg: #ffffff;
+  --dial-warning: #945700;
+  --dial-warning-fg: #ffffff;
+  --dial-danger: #b52020;
+  --dial-danger-fg: #ffffff;
   --dial-info: #1c65b8;
 
   /* Angular Tactical Aerospace Geometry */
@@ -138,8 +141,11 @@
   --dial-accent-4: #ff3b30;
 
   --dial-success: #18e07a;
+  --dial-success-fg: #04170e;
   --dial-warning: #ffb020;
+  --dial-warning-fg: #141008;
   --dial-danger: #ff3b30;
+  --dial-danger-fg: #160606;
   --dial-info: #38bdf8;
 
   --dial-bevel-light: rgba(24, 224, 122, 0.12);

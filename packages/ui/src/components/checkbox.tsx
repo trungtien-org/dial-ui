@@ -9,7 +9,6 @@
 
 import * as React from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import { CheckIcon } from "../icons/DialIcon";
 import { cn } from "../lib/cn";
 import { useDial } from "../provider/DialProvider";
 
@@ -40,7 +39,22 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
         {...props}
       >
         <BaseCheckbox.Indicator className="flex items-center justify-center">
-          <CheckIcon size={13} strokeWidth={2.5} />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 14 14"
+            className="h-3.5 w-3.5"
+            fill="none"
+          >
+            <path
+              d="M3 7.5L5.8 10.3L11 4"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              className="dial-check-path"
+            />
+          </svg>
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
     );

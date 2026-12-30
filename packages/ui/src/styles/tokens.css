@@ -36,8 +36,11 @@
 
   /* Operational Status Colors */
   --dial-success: #257a49;
-  --dial-warning: #c97f0a;
-  --dial-danger: #cf2e24;
+  --dial-success-fg: #ffffff;
+  --dial-warning: #9a6000;
+  --dial-warning-fg: #ffffff;
+  --dial-danger: #c6261d;
+  --dial-danger-fg: #ffffff;
   --dial-info: #2a669c;
 
   /* Hardware Lighting, Depth & Geometry */
@@ -45,6 +48,7 @@
   --dial-radius: 10px;
   --dial-radius-lg: 14px;
   --dial-inner-radius: max(2px, calc(var(--dial-panel-radius, var(--dial-radius)) - 4px));
+  --dial-recessed-inner-radius: max(2px, calc(var(--dial-recessed-radius, var(--dial-radius-sm)) - 4px));
   --dial-bevel-light: rgba(255, 255, 255, 0.78);
   --dial-bevel-dark: rgba(20, 18, 15, 0.12);
   --dial-shadow: 0 2px 6px rgba(18, 16, 12, 0.08), 0 1px 0 rgba(18, 16, 12, 0.05);
@@ -489,6 +493,24 @@
   }
 }
 
+@keyframes dial-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dial-toast-item {
+  animation: dial-toast-enter var(--dial-dur-base) var(--dial-ease-out);
+  transition:
+    opacity var(--dial-dur-fast) var(--dial-ease-out),
+    transform var(--dial-dur-fast) var(--dial-ease-out);
+}
+
 .dial-overlay-backdrop {
   animation: dial-fade-in var(--dial-dur-fast) var(--dial-ease-out);
   transition: opacity var(--dial-dur-fast) var(--dial-ease-out);
@@ -510,6 +532,21 @@
   transform: scale(0.96) translateY(4px);
 }
 
+@keyframes dial-popover-enter-top {
+  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes dial-popover-enter-left {
+  from { opacity: 0; transform: scale(0.96) translateX(4px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+@keyframes dial-popover-enter-right {
+  from { opacity: 0; transform: scale(0.96) translateX(-4px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
 .dial-popover-surface {
   transform-origin: top center;
   animation: dial-popover-enter var(--dial-dur-base) var(--dial-ease-out);
@@ -518,9 +555,41 @@
     transform var(--dial-dur-fast) var(--dial-ease-out);
 }
 
+.dial-popover-surface[data-side="top"] {
+  transform-origin: bottom center;
+  animation-name: dial-popover-enter-top;
+}
+
+.dial-popover-surface[data-side="bottom"] {
+  transform-origin: top center;
+  animation-name: dial-popover-enter;
+}
+
+.dial-popover-surface[data-side="left"] {
+  transform-origin: right center;
+  animation-name: dial-popover-enter-left;
+}
+
+.dial-popover-surface[data-side="right"] {
+  transform-origin: left center;
+  animation-name: dial-popover-enter-right;
+}
+
 .dial-popover-surface[data-ending-style] {
   opacity: 0;
   transform: scale(0.96) translateY(-4px);
+}
+
+.dial-popover-surface[data-side="top"][data-ending-style] {
+  transform: scale(0.96) translateY(4px);
+}
+
+.dial-popover-surface[data-side="left"][data-ending-style] {
+  transform: scale(0.96) translateX(4px);
+}
+
+.dial-popover-surface[data-side="right"][data-ending-style] {
+  transform: scale(0.96) translateX(-4px);
 }
 
 .dial-sheet-right {
@@ -549,6 +618,47 @@
 
 .dial-drawer-bottom {
   animation: dial-drawer-bottom-enter var(--dial-dur-slow) var(--dial-ease-out);
+  transition:
+    opacity var(--dial-dur-fast) var(--dial-ease-out),
+    transform var(--dial-dur-fast) var(--dial-ease-out);
+}
+
+.dial-drawer-bottom[data-ending-style] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Smooth SVG checkmark stroke draw */
+@keyframes dial-check-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.dial-check-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: dial-check-draw var(--dial-dur-base) var(--dial-ease-out) 40ms backwards;
+}
+
+/* Hover-gated lift for inner dock icon (keeps hit-target stationary) */
+.dial-dock-lift {
+  transition: transform var(--dial-dur-base) var(--dial-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .dial-dock-lift {
+    transform: translateY(-4px);
+  }
+}
+
+/* Pointer-safe gentle LED breathing */
+@keyframes dial-led-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.dial-led-pulse {
+  animation: dial-led-breathe 1800ms var(--dial-ease-out) infinite;
 }
 
 /* Layout-shift-free grid-row fold */
@@ -561,9 +671,18 @@
     opacity var(--dial-dur-fast) var(--dial-ease-out);
 }
 
-.dial-fold[data-open="true"] {
+.dial-fold[hidden] {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dial-fold[data-open="true"],
+.dial-fold[data-open=""] {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   transition:
     grid-template-rows var(--dial-dur-slow) var(--dial-ease-out),
     opacity var(--dial-dur-base) var(--dial-ease-out);
@@ -579,10 +698,23 @@
   position: relative;
 }
 
+/* Invisible 44px touch hit area without expanding visible control box */
+.dial-hit-44 {
+  position: relative;
+}
+
 @media (pointer: coarse) {
   .dial-touch-target {
     min-height: 44px;
     min-width: 44px;
+  }
+
+  .dial-hit-44::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   [data-dial-theme] input,
@@ -603,6 +735,10 @@
   .dial-sheet-right,
   .dial-sheet-left,
   .dial-drawer-bottom,
+  .dial-toast-item,
+  .dial-check-path,
+  .dial-dock-lift,
+  .dial-led-pulse,
   .dial-fold {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

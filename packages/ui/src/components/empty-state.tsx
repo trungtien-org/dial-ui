@@ -43,7 +43,7 @@ export function EmptyState({
     >
       <div
         aria-hidden="true"
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-muted)] shadow-[var(--dial-shadow)]"
+        className="flex h-11 w-11 items-center justify-center rounded-[var(--dial-radius-sm)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-muted)] shadow-[var(--dial-shadow)]"
       >
         {icon ?? <OscilloscopeIcon size={20} />}
       </div>

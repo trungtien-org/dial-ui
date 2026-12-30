@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dial-ui — Tactile Hardware &amp; Synth UI Library (v2.2)</title>
+    <title>dial-ui — Tactile Hardware &amp; Synth UI Library (v2.4)</title>
     <meta
       name="description"
-      content="Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 across 5 hardware eras (Rams, Field, Eurorack, Avionics, Oscilloscope). 102 shadcn-compatible registry items."
+      content="Tactile hardware, industrial design & analog synth component library for React 19 & Tailwind CSS v4 across 5 hardware eras (Rams, Field, Eurorack, Avionics, Oscilloscope). 114 shadcn-compatible registry items."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="dial-ui" />
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="dial-ui — Tactile Hardware &amp; Synth UI Library" />
     <meta
       name="twitter:description"
-      content="Tactile hardware & analog synth React 19 + Tailwind v4 UI library across 5 eras with playable synth instruments and 102 shadcn registry items."
+      content="Tactile hardware & analog synth React 19 + Tailwind v4 UI library across 5 eras with playable synth instruments and 114 shadcn registry items."
     />
     <meta name="twitter:image" content="https://trungtien-org.github.io/dial-ui/og.png" />
     <meta name="theme-color" content="#eae6dc" />
@@ -43,11 +43,26 @@
             var base = window.location.pathname.replace(/\/+$/, "");
             window.history.replaceState(null, "", base + spa);
           }
+          var themes = ["rams", "field", "eurorack", "avionics", "oscilloscope"];
+          var theme = params.get("theme");
+          var mode = params.get("mode");
+          var lang = params.get("lang");
+          var root = document.documentElement;
+          if (theme && themes.indexOf(theme) !== -1) {
+            root.setAttribute("data-dial-theme", theme);
+          }
+          if (mode === "dark" || mode === "light") {
+            root.setAttribute("data-dial-mode", mode);
+            root.style.colorScheme = mode;
+          }
+          if (lang === "vi" || lang === "en") {
+            root.setAttribute("lang", lang);
+          }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="dial-chassis min-h-screen antialiased">
+  <body class="dial-chassis min-h-dvh antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

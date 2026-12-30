@@ -49,6 +49,7 @@ export function SafetySlideSwitch({
     controlledConfirmed !== undefined ? controlledConfirmed : uncontrolledConfirmed;
 
   const trackRef = React.useRef<HTMLDivElement | null>(null);
+  const [trackWidth, setTrackWidth] = React.useState(240);
   const [progress, setProgress] = React.useState(isConfirmed ? 1 : 0);
   const [dragging, setDragging] = React.useState(false);
 
@@ -62,8 +63,23 @@ export function SafetySlideSwitch({
     setProgress(isConfirmed ? 1 : 0);
   }, [isConfirmed]);
 
+  React.useLayoutEffect(() => {
+    const node = trackRef.current;
+    if (!node) return;
+    const update = () => {
+      const w = node.clientWidth || 240;
+      setTrackWidth(w);
+      maxTravelRef.current = Math.max(40, w - THUMB_WIDTH - 8);
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(update);
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, []);
+
   const measureTravel = () => {
-    const w = trackRef.current?.clientWidth ?? 240;
+    const w = trackRef.current?.clientWidth || trackWidth;
     const travel = Math.max(40, w - THUMB_WIDTH - 8);
     maxTravelRef.current = travel;
     return travel;
@@ -144,10 +160,11 @@ export function SafetySlideSwitch({
         ? "bg-[var(--dial-warning)]"
         : "bg-[var(--dial-accent)]";
 
-  const travelPx = Math.round(progress * (trackRef.current ? Math.max(40, trackRef.current.clientWidth - THUMB_WIDTH - 8) : 180));
+  const maxTravel = Math.max(40, trackWidth - THUMB_WIDTH - 8);
+  const travelPx = Math.round(progress * maxTravel);
 
   return (
-    <div className={cn("flex w-full max-w-sm flex-col gap-1.5 select-none", className)} {...props}>
+    <div className={cn("flex w-full flex-col gap-1.5 select-none", className)} {...props}>
       <div
         ref={trackRef}
         className={cn(
@@ -166,7 +183,12 @@ export function SafetySlideSwitch({
         />
 
         {/* Centered etched instruction */}
-        <div className="pointer-events-none relative z-10 flex w-full items-center justify-center gap-1.5 px-12 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.1em] uppercase">
+        <div
+          className={cn(
+            "pointer-events-none relative z-10 flex w-full items-center justify-center gap-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.1em] uppercase",
+            isConfirmed && resettable ? "pl-16 pr-14" : "px-12",
+          )}
+        >
           {isConfirmed ? (
             <>
               <CheckIcon size={13} className="shrink-0 text-[var(--dial-success)]" />
@@ -194,13 +216,13 @@ export function SafetySlideSwitch({
           onKeyDown={handleKeyDown}
           data-dragging={dragging ? "true" : undefined}
           className={cn(
-            "dial-focus-ring absolute top-1 left-1 z-20 flex h-10 w-11 cursor-grab items-center justify-center rounded-[var(--dial-inner-radius)] border shadow-[var(--dial-shadow)] touch-none active:cursor-grabbing",
+            "dial-focus-ring absolute top-1 left-1 z-20 flex h-10 w-11 cursor-grab items-center justify-center rounded-[var(--dial-recessed-inner-radius)] border shadow-[var(--dial-shadow)] touch-none active:cursor-grabbing",
             isConfirmed
-              ? "border-[var(--dial-success)] bg-[var(--dial-success)] text-white"
+              ? "border-[var(--dial-success)] bg-[var(--dial-success)] text-[var(--dial-success-fg)]"
               : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)]",
           )}
           style={{
-            transform: `translateX(${isConfirmed ? travelPx : travelPx}px) scale(${dragging ? 0.9 : 1})`,
+            transform: `translateX(${travelPx}px) scale(${dragging ? 0.9 : 1})`,
             transition:
               dragging || reducedMotion
                 ? "none"
@@ -214,7 +236,7 @@ export function SafetySlideSwitch({
           <button
             type="button"
             onClick={handleReset}
-            className="dial-tactile-chip dial-focus-ring absolute left-2 z-20 cursor-pointer rounded-[var(--dial-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
+            className="dial-tactile-chip dial-focus-ring absolute left-2 z-20 cursor-pointer rounded-[var(--dial-recessed-inner-radius)] border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 py-1 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"
           >
             RESET
           </button>

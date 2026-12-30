@@ -92,7 +92,7 @@ export function TechCallout({
       </span>
 
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-baseline gap-2">
           <span className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.08em] text-[var(--dial-muted)] uppercase">
             {code ?? cfg.defaultCode}
           </span>
@@ -114,7 +114,7 @@ export function TechCallout({
             setDismissed(true);
             onDismiss?.();
           }}
-          className="dial-tactile dial-focus-ring inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-inner-radius)] text-[var(--dial-muted)] hover:bg-[var(--dial-surface)] hover:text-[var(--dial-fg)]"
+          className="dial-focus-ring inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[var(--dial-inner-radius)] text-[var(--dial-muted)] transition-colors hover:bg-[var(--dial-surface)] hover:text-[var(--dial-fg)]"
         >
           <CloseIcon size={14} />
         </button>

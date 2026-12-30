@@ -94,11 +94,12 @@ export function CopyField({
         onClick={handleCopy}
         aria-label={copied ? copiedLabel : `${copyLabel} ${label ?? "value"}`}
         className={cn(
-          "dial-btn dial-tactile dial-focus-ring inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--dial-inner-radius)] border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.06em] uppercase",
+          "dial-btn dial-tactile dial-focus-ring inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--dial-recessed-inner-radius)] border px-2.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.06em] uppercase",
           copied
-            ? "border-[var(--dial-success)] bg-[var(--dial-success)] text-white"
+            ? "border-[var(--dial-success)] bg-[var(--dial-success)] text-[var(--dial-success-fg)]"
             : "border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] text-[var(--dial-fg)] hover:border-[var(--dial-accent)]",
         )}
+        style={{ borderRadius: "var(--dial-recessed-inner-radius)" }}
       >
         {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
         <span>{copied ? copiedLabel : copyLabel}</span>

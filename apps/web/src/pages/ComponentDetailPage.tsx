@@ -198,7 +198,9 @@ export function ComponentDetailPage({
             {entry.render(lang)}
           </DialProvider>
         ) : (
-          <div className="dial-recessed p-5">{entry.render(lang)}</div>
+          <div className="rounded-[var(--dial-inner-radius)] bg-[var(--dial-bg)]/60 p-5 sm:p-6">
+            {entry.render(lang)}
+          </div>
         )}
       </section>
 

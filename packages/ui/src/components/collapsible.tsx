@@ -17,7 +17,16 @@ export const CollapsibleTrigger = BaseCollapsible.Trigger;
 export const CollapsibleContent = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>
->(({ className, ...props }, ref) => (
-  <BaseCollapsible.Panel ref={ref} className={cn("pt-2", className)} {...props} />
+>(({ className, children, ...props }, ref) => (
+  <BaseCollapsible.Panel
+    ref={ref}
+    keepMounted
+    className={cn("dial-fold", className)}
+    {...props}
+  >
+    <div>
+      <div className="pt-2">{children}</div>
+    </div>
+  </BaseCollapsible.Panel>
 ));
 CollapsibleContent.displayName = "CollapsibleContent";

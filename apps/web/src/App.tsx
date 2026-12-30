@@ -144,9 +144,9 @@ function ShowcaseShell({
     <div className="dial-chassis flex min-h-dvh flex-col overflow-x-clip">
       {/* Sticky Machined Hardware Instrument Console Topbar */}
       <header className="sticky top-0 z-40 border-b border-[var(--dial-border-strong)] bg-[var(--dial-surface)]/95 backdrop-blur-md">
-        {/* Era-Adaptive Top Instrument Telemetry Rail */}
+        {/* Era-Adaptive Top Instrument Telemetry Rail (desktop/tablet) */}
         <div
-          className={`border-b border-[var(--dial-border)] px-4 py-1 sm:px-6 ${
+          className={`hidden border-b border-[var(--dial-border)] px-3 py-0.5 sm:block sm:px-6 sm:py-1 ${
             theme === "eurorack"
               ? "dial-brushed-metal bg-[var(--dial-recessed)]"
               : theme === "oscilloscope"
@@ -154,11 +154,11 @@ function ShowcaseShell({
                 : "bg-[var(--dial-recessed)]/85"
           }`}
         >
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold tracking-[0.1em] uppercase">
-            <div className="flex min-w-0 items-center gap-2.5 truncate">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold leading-tight tracking-[0.08em] uppercase sm:tracking-[0.1em]">
+            <div className="flex min-w-0 items-center gap-2 truncate sm:gap-2.5">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 shrink-0 rounded-full bg-[var(--dial-success)] shadow-[0_0_7px_var(--dial-success)]"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--dial-success)] shadow-[0_0_7px_var(--dial-success)] sm:h-2 sm:w-2"
               />
               <span className={theme === "oscilloscope" ? "text-[var(--dial-screen-fg)]" : "text-[var(--dial-fg)]"}>
                 PWR ON
@@ -203,7 +203,7 @@ function ShowcaseShell({
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-1.5 sm:flex-nowrap sm:gap-2.5 sm:px-6 sm:py-2">
           {/* Brand */}
           <a
             href={buildHref("/")}
@@ -212,47 +212,49 @@ function ShowcaseShell({
               playSound("click");
               navigate("/");
             }}
-            className="dial-focus-ring flex shrink-0 cursor-pointer items-center gap-2.5 text-left"
+            className="dial-focus-ring order-1 flex shrink-0 cursor-pointer items-center gap-2 text-left sm:gap-2.5"
           >
-            <span className="dial-btn flex h-8 w-8 items-center justify-center border border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]">
-              <DialKnobIcon size={18} />
+            <span className="dial-btn flex h-7 w-7 items-center justify-center border border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)] sm:h-8 sm:w-8">
+              <DialKnobIcon size={16} />
             </span>
-            <span className="flex shrink-0 flex-col leading-none">
-              <span className="font-[family-name:var(--dial-font-display)] text-base font-bold tracking-tight text-[var(--dial-fg)]">
+            <span className="flex shrink-0 items-baseline gap-1.5 leading-none sm:flex-col sm:items-start sm:gap-0">
+              <span className="font-[family-name:var(--dial-font-display)] text-sm font-bold tracking-tight text-[var(--dial-fg)] sm:text-base">
                 dial-ui
               </span>
-              <span className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] tracking-[0.08em] text-[var(--dial-muted)] uppercase">
-                v2.4 · {meta.modelCode}
+              <span className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] tracking-[0.06em] text-[var(--dial-muted)] uppercase sm:tracking-[0.08em]">
+                v2.4<span className="hidden sm:inline"> · {meta.modelCode}</span>
               </span>
             </span>
           </a>
 
-          {/* Right Hardware Controls: ThemeConsole + EN/VI toggle */}
-          <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:flex-nowrap">
-            <ThemeConsole compact className="min-w-0 flex-1 sm:flex-initial" />
+          {/* Era Switcher Toolbar (full-width row 2 on mobile, inline on desktop) */}
+          <ThemeConsole
+            compact
+            className="order-3 w-full min-w-0 sm:order-2 sm:ml-auto sm:w-auto sm:flex-initial"
+          />
 
-            <button
-              type="button"
-              onClick={() => {
-                playSound("detent", lang === "en" ? 0.8 : 0.3);
-                setLang(lang === "en" ? "vi" : "en");
-              }}
-              aria-label="Switch language EN / VI"
-              data-variant="secondary"
-              className="dial-btn dial-tactile dial-focus-ring inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2.5 font-[family-name:var(--dial-font-mono)] text-xs font-bold text-[var(--dial-fg)]"
-            >
-              <GlobeIcon size={14} />
-              <span>{lang === "en" ? "VI" : "EN"}</span>
-            </button>
-          </div>
+          {/* EN/VI Toggle (row 1 right on mobile, far right on desktop) */}
+          <button
+            type="button"
+            onClick={() => {
+              playSound("detent", lang === "en" ? 0.8 : 0.3);
+              setLang(lang === "en" ? "vi" : "en");
+            }}
+            aria-label="Switch language EN / VI"
+            data-variant="secondary"
+            className="dial-btn dial-tactile dial-focus-ring order-2 inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 border border-[var(--dial-border-strong)] bg-[var(--dial-surface-elevated)] px-2 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-fg)] sm:order-3 sm:h-9 sm:gap-1.5 sm:px-2.5 sm:text-xs"
+          >
+            <GlobeIcon size={13} />
+            <span>{lang === "en" ? "VI" : "EN"}</span>
+          </button>
         </div>
 
-        {/* Dedicated Primary Navigation Rail (clean, zero overlap on desktop & mobile 390px) */}
+        {/* Dedicated Primary Navigation Rail (single scrollable row on mobile 390px) */}
         <nav
           aria-label="Primary sections"
-          className="border-t border-[var(--dial-border)] bg-[var(--dial-surface)]/80 px-4 py-1.5 sm:px-6"
+          className="border-t border-[var(--dial-border)] bg-[var(--dial-surface)]/80 px-3 py-1 sm:px-6 sm:py-1.5"
         >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1">
+          <div className="mx-auto flex max-w-7xl flex-nowrap items-center gap-1 overflow-x-auto">
             {navItems.map((item) => {
               const isCurrent =
                 route.page === item.page ||
@@ -267,7 +269,7 @@ function ShowcaseShell({
                     playSound("click");
                     navigate(item.path);
                   }}
-                  className={`dial-btn dial-focus-ring shrink-0 cursor-pointer px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`dial-btn dial-focus-ring shrink-0 cursor-pointer whitespace-nowrap px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     isCurrent
                       ? "border-[var(--dial-accent)] bg-[var(--dial-accent)] text-[var(--dial-accent-fg)] shadow-[var(--dial-shadow)]"
                       : "border-transparent bg-transparent text-[var(--dial-muted)] hover:text-[var(--dial-fg)]"

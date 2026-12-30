@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   Badge,
   Button,
+  CopyField,
   DIAL_THEME_META,
   HardwareRack,
   LedIndicator,
@@ -14,7 +15,7 @@ import {
   useDial,
   type OscilloscopeWaveform,
 } from "dial-ui";
-import { CheckIcon, CopyIcon, PlayIcon, SparkIcon, StopIcon } from "dial-ui/icons";
+import { PlayIcon, SparkIcon, StopIcon } from "dial-ui/icons";
 import type { CopyDict } from "../i18n";
 
 const WAVEFORMS: OscilloscopeWaveform[] = ["sine", "fm", "sawtooth", "lissajous"];
@@ -126,7 +127,6 @@ export function HeroStage({
   const [arpRunning, setArpRunning] = React.useState(false);
   const [arpStep, setArpStep] = React.useState(0);
   const [overdriveArmed, setOverdriveArmed] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
   const [activeNote, setActiveNote] = React.useState<string | null>(null);
   const [activeHz, setActiveHz] = React.useState<number | null>(null);
   const [noteImpulse, setNoteImpulse] = React.useState(0);
@@ -253,16 +253,6 @@ export function HeroStage({
   );
   const hzDisplay = (activeHz ?? freq * 165.4).toFixed(1);
 
-  const handleCopyInstall = async () => {
-    try {
-      await navigator.clipboard.writeText(INSTALL_CMD);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // ignore
-    }
-  };
-
   const specMetrics = [
     { code: "CH-01", value: "5 × 2", label: copy.stats.themes },
     { code: "CH-02", value: "66", label: copy.stats.components },
@@ -351,20 +341,7 @@ export function HeroStage({
 
         {/* Working shadcn Registry Install Bar (Zero 404s!) */}
         <div className="flex flex-col gap-1.5 pt-1">
-          <div className="dial-screen flex items-center justify-between gap-3 px-4 py-2.5 text-xs">
-            <code className="break-all font-semibold leading-snug">
-              <span className="opacity-55">$ </span>
-              {INSTALL_CMD}
-            </code>
-            <button
-              type="button"
-              onClick={handleCopyInstall}
-              className="dial-btn dial-focus-ring inline-flex shrink-0 cursor-pointer items-center gap-1 border border-[var(--dial-screen-fg)]/20 bg-[var(--dial-screen-fg)]/10 px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-[var(--dial-screen-fg)]/20"
-            >
-              {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-              {copied ? "OK" : "COPY"}
-            </button>
-          </div>
+          <CopyField screen label="$" value={INSTALL_CMD} />
           <span className="font-[family-name:var(--dial-font-mono)] text-[11px] text-[var(--dial-muted)]">
             {copy.installHint}
           </span>

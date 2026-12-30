@@ -27,7 +27,7 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       <BaseMenu.Positioner sideOffset={sideOffset} align={align} className="z-50">
         <BaseMenu.Popup
           ref={ref}
-          className={cn("dial-panel-elevated min-w-44 p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]", className)}
+          className={cn("dial-panel-elevated dial-popover-surface min-w-44 p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dial-accent)]", className)}
           {...props}
         />
       </BaseMenu.Positioner>

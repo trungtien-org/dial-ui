@@ -73,6 +73,7 @@ export function FiveErasShowcase({
   const [fieldEncoder, setFieldEncoder] = React.useState([72, 48, 64, 86]);
   const [euroCableB, setEuroCableB] = React.useState(false);
   const [avionicsArmed, setAvionicsArmed] = React.useState(true);
+  const [cautionAck, setCautionAck] = React.useState(false);
   const [scopeMode, setScopeMode] = React.useState<"fm" | "xy" | "ch2">("fm");
 
   const activateEra = (eraId: DialTheme, idx: number) => {
@@ -135,18 +136,18 @@ export function FiveErasShowcase({
           }`}
         >
           {/* Perforated Braun Speaker Dot Grille */}
-          <div className="flex items-center justify-between border-b border-[var(--dial-border)] bg-[var(--dial-surface)] px-3.5 py-2.5">
-            <div>
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--dial-border)] bg-[var(--dial-surface)] px-3.5 py-2">
+            <div className="min-w-0">
               <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.14em] text-[var(--dial-fg)] uppercase">
                 01 · RAMS
               </div>
-              <div className="font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent)]">
-                SK-4 / ET-66 · 1962
+              <div className="whitespace-nowrap font-[family-name:var(--dial-font-mono)] text-[11px] font-semibold text-[var(--dial-accent)]">
+                SK-4 · 1962
               </div>
             </div>
             <div
               aria-hidden="true"
-              className="dial-grille h-6 w-20 rounded-[4px] opacity-85"
+              className="dial-grille h-6 w-14 shrink-0 rounded-[4px] opacity-85"
             />
           </div>
 
@@ -387,7 +388,7 @@ export function FiveErasShowcase({
                 </div>
               </div>
 
-              {/* 3.5mm Chrome Patch Jacks + Smooth Catenary Cable */}
+              {/* 3.5mm Chrome Patch Jacks + Gravity Catenary Cable */}
               <button
                 type="button"
                 onClick={() => {
@@ -395,7 +396,7 @@ export function FiveErasShowcase({
                   setEuroCableB((v) => !v);
                 }}
                 title="Click to re-patch 3.5mm CV cable"
-                className="dial-recessed relative mt-1 flex cursor-pointer items-center justify-between px-2.5 py-2"
+                className="dial-recessed relative mt-1 grid cursor-pointer grid-cols-4 px-0 py-2"
               >
                 {["CV", "FM", "OUT", "CLK"].map((j) => (
                   <div key={j} className="flex flex-col items-center gap-0.5">
@@ -407,25 +408,25 @@ export function FiveErasShowcase({
                     </span>
                   </div>
                 ))}
-                {/* Draped smooth catenary vector patch cable */}
+                {/* Draped smooth catenary vector patch cable (sags downward into jack holes) */}
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 180 38"
+                  viewBox="0 0 180 46"
                   className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
                 >
                   <path
                     d={
                       euroCableB
-                        ? "M 22 14 Q 90 -8 158 14"
-                        : "M 64 14 Q 111 -6 158 14"
+                        ? "M 22.5 16 Q 90 48 157.5 16"
+                        : "M 67.5 16 Q 112.5 44 157.5 16"
                     }
                     fill="none"
                     stroke={euroCableB ? "var(--dial-accent-2)" : "var(--dial-accent)"}
                     strokeWidth="2.6"
                     strokeLinecap="round"
                   />
-                  <circle cx={euroCableB ? 22 : 64} cy="14" r="3" fill={euroCableB ? "var(--dial-accent-2)" : "var(--dial-accent)"} />
-                  <circle cx="158" cy="14" r="3" fill={euroCableB ? "var(--dial-accent-2)" : "var(--dial-accent)"} />
+                  <circle cx={euroCableB ? 22.5 : 67.5} cy="16" r="3" fill={euroCableB ? "var(--dial-accent-2)" : "var(--dial-accent)"} />
+                  <circle cx="157.5" cy="16" r="3" fill={euroCableB ? "var(--dial-accent-2)" : "var(--dial-accent)"} />
                 </svg>
               </button>
             </div>
@@ -458,11 +459,9 @@ export function FiveErasShowcase({
               : "border-[var(--dial-border-strong)]"
           }`}
         >
-          {/* 4 Glowing HUD Corner Targeting Brackets [ ] */}
-          <HudBracket corner="tl" />
+          {/* Unclipped HUD Corner Targeting Brackets (only non-chamfered corners) */}
           <HudBracket corner="tr" />
           <HudBracket corner="bl" />
-          <HudBracket corner="br" />
 
           {/* Diagonal Yellow-Black Master Caution Hazard Strip */}
           <div className="dial-hazard-stripe h-2 w-full" />
@@ -522,9 +521,21 @@ export function FiveErasShowcase({
                   <span>GUARD</span>
                   <span className="h-2.5 w-4 rounded-[2px] bg-[var(--dial-danger)] shadow-[0_0_8px_var(--dial-danger)]" />
                 </button>
-                <div className="flex items-center gap-1 border border-[var(--dial-warning)]/60 bg-[var(--dial-warning)]/15 px-2 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold text-[var(--dial-warning)]">
-                  <span>▲ CAUT</span>
-                </div>
+                <button
+                  type="button"
+                  aria-pressed={cautionAck}
+                  onClick={() => {
+                    playSound("click");
+                    setCautionAck((v) => !v);
+                  }}
+                  className={`dial-tactile dial-focus-ring flex cursor-pointer items-center gap-1 border px-2 py-1.5 font-[family-name:var(--dial-font-mono)] text-[11px] font-bold transition-colors ${
+                    cautionAck
+                      ? "border-[var(--dial-accent)]/70 bg-[var(--dial-accent)]/15 text-[var(--dial-accent)]"
+                      : "border-[var(--dial-warning)]/60 bg-[var(--dial-warning)]/15 text-[var(--dial-warning)]"
+                  }`}
+                >
+                  <span>{cautionAck ? "✓ ACK" : "▲ CAUT"}</span>
+                </button>
               </div>
             </div>
 
@@ -561,7 +572,7 @@ export function FiveErasShowcase({
           }`}
         >
           {/* Curved CRT Lab Header */}
-          <div className="flex items-center justify-between border-b border-[var(--dial-border)] bg-[var(--dial-surface-elevated)]/70 px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-[var(--dial-border)] bg-[var(--dial-surface-elevated)]/70 px-4 py-2">
             <div>
               <div className="dial-display-title font-[family-name:var(--dial-font-mono)] text-[11px] font-bold tracking-[0.12em] text-[var(--dial-fg)] uppercase">
                 05 · OSCILLOSCOPE
@@ -623,10 +634,10 @@ export function FiveErasShowcase({
                       strokeWidth="1"
                     />
                   ))}
-                  {/* Luminous Smooth Vector P31 Phosphor Trace */}
+                  {/* Luminous Smooth Vector P31 Phosphor Trace (kept clear of CH1 readout) */}
                   {scopeMode === "xy" ? (
                     <path
-                      d="M100 10 C150 10 164 62 100 62 C36 62 50 10 100 10 M100 16 C140 36 140 36 100 56 C60 36 60 36 100 16"
+                      d="M100 22 C142 22 152 60 100 60 C48 60 58 22 100 22 M100 26 C132 41 132 41 100 56 C68 41 68 41 100 26"
                       fill="none"
                       stroke="var(--dial-accent)"
                       strokeWidth="2.1"
@@ -635,7 +646,7 @@ export function FiveErasShowcase({
                   ) : (
                     <>
                       <path
-                        d="M0 36 C16 8, 28 8, 42 36 C56 64, 68 64, 82 36 C96 8, 108 8, 122 36 C136 64, 148 64, 162 36 C176 8, 188 8, 200 36"
+                        d="M0 41 C16 22, 28 22, 42 41 C56 60, 68 60, 82 41 C96 22, 108 22, 122 41 C136 60, 148 60, 162 41 C176 22, 188 22, 200 41"
                         fill="none"
                         stroke="var(--dial-accent)"
                         strokeWidth="2.2"
@@ -643,7 +654,7 @@ export function FiveErasShowcase({
                       />
                       {scopeMode === "ch2" && (
                         <path
-                          d="M0 44 C24 14, 48 58, 72 28 C96 6, 120 62, 144 32 C168 12, 184 52, 200 28"
+                          d="M0 48 C24 26, 48 56, 72 34 C96 22, 120 60, 144 38 C168 24, 184 54, 200 36"
                           fill="none"
                           stroke="var(--dial-accent-2)"
                           strokeWidth="1.7"

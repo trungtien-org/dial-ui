@@ -22,10 +22,12 @@ export interface OscSparklineProps extends React.HTMLAttributes<HTMLDivElement> 
   labels?: readonly string[];
   showBaseline?: boolean;
   interactive?: boolean;
+  /** Wrap sparkline in outer recessed frame (set false inside already-bordered panels) */
+  framed?: boolean;
 }
 
 const TONE_COLOR: Record<OscSparklineTone, string> = {
-  accent: "var(--dial-accent)",
+  accent: "var(--dial-screen-accent)",
   success: "var(--dial-success)",
   warning: "var(--dial-warning)",
   danger: "var(--dial-danger)",
@@ -41,6 +43,7 @@ export function OscSparkline({
   labels,
   showBaseline = true,
   interactive = true,
+  framed = true,
   className,
   ...props
 }: OscSparklineProps) {
@@ -71,7 +74,14 @@ export function OscSparkline({
   const activePoint = points[displayIdx];
   const firstVal = safeData[0];
   const delta = activePoint.val - firstVal;
-  const strokeColor = TONE_COLOR[tone];
+  const deltaUnit = unit === "%" ? " pp" : unit ? ` ${unit}` : "";
+  const formattedDelta = `${delta >= 0 ? "+" : "\u2212"}${Math.abs(delta).toFixed(1)}${deltaUnit}`;
+  const dotLeftPct = (activePoint.x / width) * 100;
+  const dotTopPct = (activePoint.y / height) * 100;
+  const strokeColor =
+    tone === "success"
+      ? "var(--dial-screen-fg)"
+      : TONE_COLOR[tone];
 
   const handlePointer = (clientX: number) => {
     if (!interactive || !svgRef.current) return;
@@ -103,7 +113,8 @@ export function OscSparkline({
   return (
     <div
       className={cn(
-        "dial-recessed flex min-w-0 flex-col gap-1.5 p-2.5 select-none",
+        "flex min-w-0 flex-col gap-1.5 select-none",
+        framed ? "dial-recessed p-2.5" : "p-0",
         className,
       )}
       {...props}
@@ -124,8 +135,7 @@ export function OscSparkline({
               delta >= 0 ? "text-[var(--dial-success)]" : "text-[var(--dial-danger)]",
             )}
           >
-            {delta >= 0 ? "+" : ""}
-            {delta.toFixed(1)}
+            {formattedDelta}
           </span>
         </div>
       </div>
@@ -144,53 +154,66 @@ export function OscSparkline({
         onPointerLeave={() => setActiveIndex(null)}
         className="dial-screen dial-focus-ring relative overflow-hidden px-1 py-1"
       >
-        <svg
-          ref={svgRef}
-          viewBox={`0 0 ${width} ${height}`}
-          preserveAspectRatio="none"
-          className="block w-full"
-          style={{ height }}
-          aria-hidden="true"
-        >
-          {showBaseline && (
-            <line
-              x1={padX}
-              y1={height / 2}
-              x2={width - padX}
-              y2={height / 2}
-              stroke="var(--dial-border-strong)"
-              strokeDasharray="3 3"
-              strokeWidth="1"
-              opacity="0.45"
-            />
-          )}
-          <path d={areaPath} fill={strokeColor} opacity="0.14" />
-          <path
-            d={linePath}
-            fill="none"
-            stroke={strokeColor}
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {activeIndex !== null && (
-            <line
-              x1={activePoint.x}
-              y1={padY}
-              x2={activePoint.x}
-              y2={height - padY}
+        <div className="relative w-full" style={{ height }}>
+          <svg
+            ref={svgRef}
+            viewBox={`0 0 ${width} ${height}`}
+            preserveAspectRatio="none"
+            className="block h-full w-full"
+            aria-hidden="true"
+          >
+            {showBaseline && (
+              <line
+                x1={padX}
+                y1={height / 2}
+                x2={width - padX}
+                y2={height / 2}
+                stroke="var(--dial-border-strong)"
+                strokeDasharray="3 3"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+                opacity="0.45"
+              />
+            )}
+            <path d={areaPath} fill={strokeColor} opacity="0.16" />
+            <path
+              d={linePath}
+              fill="none"
               stroke={strokeColor}
-              strokeWidth="1"
-              opacity="0.55"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          {activeIndex !== null && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 w-px opacity-55"
+              style={{
+                left: `${dotLeftPct}%`,
+                backgroundColor: strokeColor,
+              }}
             />
           )}
-          <circle
-            cx={activePoint.x}
-            cy={activePoint.y}
-            r={activeIndex !== null ? 3.5 : 2.5}
-            fill={strokeColor}
+
+          {/* Crisp 1:1 circular indicator rendered outside stretched SVG */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute rounded-full"
+            style={{
+              left: `${dotLeftPct}%`,
+              top: `${dotTopPct}%`,
+              width: activeIndex !== null ? 8 : 6,
+              height: activeIndex !== null ? 8 : 6,
+              marginLeft: activeIndex !== null ? -4 : -3,
+              marginTop: activeIndex !== null ? -4 : -3,
+              backgroundColor: strokeColor,
+              boxShadow: "0 0 0 2px var(--dial-screen-bg)",
+            }}
           />
-        </svg>
+        </div>
       </div>
     </div>
   );

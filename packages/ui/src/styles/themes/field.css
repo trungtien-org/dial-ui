@@ -30,9 +30,12 @@
   --dial-accent-3: #e5a93b;
   --dial-accent-4: #9ca3af;
 
-  --dial-success: #109457;
-  --dial-warning: #d99116;
-  --dial-danger: #e03131;
+  --dial-success: #0d7a47;
+  --dial-success-fg: #ffffff;
+  --dial-warning: #9a6000;
+  --dial-warning-fg: #ffffff;
+  --dial-danger: #cc2222;
+  --dial-danger-fg: #ffffff;
   --dial-info: #2e86ff;
 
   /* Ultra-crisp CNC Machined Geometry */
@@ -134,8 +137,11 @@
   --dial-accent-4: #9ca3af;
 
   --dial-success: #22d37c;
+  --dial-success-fg: #08120c;
   --dial-warning: #f2b73b;
+  --dial-warning-fg: #141008;
   --dial-danger: #ff4d4d;
+  --dial-danger-fg: #160606;
   --dial-info: #3b8eff;
 
   --dial-bevel-light: rgba(255, 255, 255, 0.06);
